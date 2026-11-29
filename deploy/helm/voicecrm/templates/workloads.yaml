@@ -1,0 +1,110 @@
+{{- range $name, $w := .Values.workloads }}
+{{- $pool := index $.Values.pools $w.pool }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+  labels:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+    app.kubernetes.io/part-of: voicecrm
+spec:
+  replicas: {{ $w.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ $name }}
+      app.kubernetes.io/instance: {{ $.Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ $name }}
+        app.kubernetes.io/instance: {{ $.Release.Name }}
+        app.kubernetes.io/part-of: voicecrm
+    spec:
+      automountServiceAccountToken: false
+      {{- with $w.serviceAccountName }}
+      serviceAccountName: {{ . }}
+      {{- end }}
+      {{- with $pool.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $pool.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ if eq $w.kind "web" }}1000{{ else }}65532{{ end }}
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.image.registry }}/{{ $w.image }}:{{ $.Values.image.tag }}"
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}
+          ports:
+            - containerPort: {{ $w.port }}
+            {{- with $w.grpcPort }}
+            - containerPort: {{ . }}
+            {{- end }}
+          env:
+            - {name: PORT, value: "{{ $w.port }}"}
+            {{- with $w.grpcPort }}
+            - {name: GRPC_PORT, value: "{{ . }}"}
+            {{- end }}
+            {{- range $key, $value := $w.env }}
+            - {name: {{ $key }}, value: {{ $value | quote }}}
+            {{- end }}
+            {{- if $w.crmClient }}
+            - {name: CRM_ADDR, value: "{{ $.Release.Name }}-crm:{{ $.Values.workloads.crm.grpcPort }}"}
+            {{- end }}
+            {{- if eq $w.kind "grpc" }}
+            - {name: ML_BACKEND, value: fake}
+            {{- end }}
+            {{- if eq $name "web-catalog" }}
+            - {name: SITE_URL, value: {{ $.Values.site.url | quote }}}
+            - {name: SITE_INDEXABLE, value: {{ $.Values.site.indexable | quote }}}
+            {{- end }}
+          {{- with $w.secret }}
+          envFrom:
+            - secretRef: {name: {{ . }}}
+          {{- end }}
+          readinessProbe:
+            {{- if eq $w.kind "grpc" }}
+            grpc: {port: {{ $w.port }}}
+            {{- else }}
+            httpGet: {path: {{ if eq $w.kind "web" }}/api/healthz{{ else }}/healthz{{ end }}, port: {{ $w.port }}}
+            {{- end }}
+          livenessProbe:
+            {{- if eq $w.kind "grpc" }}
+            grpc: {port: {{ $w.port }}}
+            {{- else }}
+            httpGet: {path: {{ if eq $w.kind "web" }}/api/healthz{{ else }}/healthz{{ end }}, port: {{ $w.port }}}
+            {{- end }}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits:
+              memory: 512Mi
+              {{- if and $.Values.gpu.enabled (eq $w.pool "gpu") }}
+              nvidia.com/gpu: 1
+              {{- end }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+spec:
+  selector:
+    app.kubernetes.io/name: {{ $name }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+  ports:
+    - name: main
+      port: {{ $w.port }}
+      targetPort: {{ $w.port }}
+    {{- with $w.grpcPort }}
+    - name: grpc
+      port: {{ . }}
+      targetPort: {{ . }}
+    {{- end }}
+{{- end }}

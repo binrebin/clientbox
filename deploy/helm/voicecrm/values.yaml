@@ -1,0 +1,50 @@
+# Mumbai only (data residency): GKE asia-south1 or EKS ap-south-1.
+image:
+  registry: ghcr.io/voicecrm
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+pools:
+  cpu: {nodeSelector: {}, tolerations: []}
+  gpu: {nodeSelector: {}, tolerations: []}
+
+# Off while pods run fake backends; M1 turns it on for the gpu pool.
+gpu:
+  enabled: false
+
+site:
+  url: https://example.invalid
+  indexable: false
+
+# kind: http (Go), grpc (ML) or web (Next.js)
+workloads:
+  gateway: {kind: http, image: gateway, port: 8081, pool: cpu, replicas: 1}
+  orchestrator: {kind: http, image: orchestrator, port: 8082, pool: cpu, replicas: 1}
+  # secret: a Secret you create, with DATABASE_URL, CALLER_HASH_KEY and PHONE_ENC_KEY.
+  # migrateSecret: one with MIGRATE_DATABASE_URL (the database owner).
+  crm: {kind: http, image: crm, port: 8083, grpcPort: 9083, pool: cpu, replicas: 1,
+        secret: voicecrm-crm, migrateSecret: voicecrm-migrate}
+  # secret: DATABASE_URL for the reviews login.
+  reviews: {kind: http, image: reviews, port: 8084, grpcPort: 9084, pool: cpu, replicas: 1,
+            secret: voicecrm-reviews, migrateSecret: voicecrm-migrate, crmClient: true}
+  catalog-api: {kind: http, image: catalog-api, port: 8085, pool: cpu, replicas: 1}
+  notifier: {kind: http, image: notifier, port: 8086, pool: cpu, replicas: 1}
+  ml-vad: {kind: grpc, image: ml-vad, port: 50051, pool: cpu, replicas: 1}
+  ml-denoise: {kind: grpc, image: ml-denoise, port: 50051, pool: cpu, replicas: 1}
+  ml-lid: {kind: grpc, image: ml-lid, port: 50051, pool: cpu, replicas: 1}
+  ml-asr: {kind: grpc, image: ml-asr, port: 50051, pool: gpu, replicas: 1}
+  # To rate calls with Bedrock: FEEDBACK_BACKEND: bedrock, and serviceAccountName set to
+  # an account whose IAM role may call bedrock:InvokeModel on the in. Haiku 4.5 profile
+  # and its model in ap-south-1 and ap-south-2 (EKS IRSA). No access keys in the chart.
+  ml-nlu:
+    kind: grpc
+    image: ml-nlu
+    port: 50051
+    pool: cpu
+    replicas: 1
+    serviceAccountName: ""
+    env: {FEEDBACK_BACKEND: fake, BEDROCK_REGION: ap-south-1}
+  ml-llm: {kind: grpc, image: ml-llm, port: 50051, pool: gpu, replicas: 1}
+  ml-tts: {kind: grpc, image: ml-tts, port: 50051, pool: gpu, replicas: 1}
+  web-catalog: {kind: web, image: web-catalog, port: 3000, pool: cpu, replicas: 1}
+  web-vendor: {kind: web, image: web-vendor, port: 3000, pool: cpu, replicas: 1}

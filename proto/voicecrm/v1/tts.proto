@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/audio.proto";
+
+service TtsService {
+  rpc Synthesize(SynthesizeRequest) returns (stream SynthesizeResponse);
+}
+
+message SynthesizeRequest {
+  string call_id = 1;
+  string text = 2;
+  string lang = 3;
+  string voice = 4;
+  string cache_key = 5;
+}
+
+message SynthesizeResponse {
+  AudioChunk chunk = 1;
+}

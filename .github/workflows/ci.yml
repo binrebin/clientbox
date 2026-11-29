@@ -1,0 +1,74 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27", cache: false}
+      - run: make lint-go test-go
+
+  ml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: make lint-ml test-ml
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: web/.nvmrc}
+      - run: make test-web build-web
+
+  proto:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27"}
+      - uses: astral-sh/setup-uv@v5
+      - run: make proto-lint
+      - name: Generated code is current
+        run: |
+          make proto
+          git diff --exit-code -- gen ml/common/gen
+          test -z "$(git status --porcelain -- gen ml/common/gen)"
+      - name: No breaking proto changes
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git cat-file -e "$base:buf.yaml" 2>/dev/null; then
+            go run github.com/bufbuild/buf/cmd/buf@v1.57.2 breaking --against ".git#ref=$(git rev-parse "$base")"
+          else
+            echo "base branch has no protos yet; skipping"
+          fi
+
+  helm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27"}
+      - run: make helm-check
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: [go, ml, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: make up
+      - if: failure()
+        run: docker compose ps && docker compose logs --tail=100
+      - if: always()
+        run: make down

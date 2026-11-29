@@ -1,0 +1,211 @@
+# Local development. Every ML pod runs the fake backend; no GPU is needed.
+name: voicecrm
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 20
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: voicecrm
+      POSTGRES_DB: voicecrm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-voicecrm-local}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      <<: *health
+      test: [CMD-SHELL, "pg_isready -U voicecrm -h 127.0.0.1"]
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      <<: *health
+      test: [CMD, redis-cli, ping]
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    volumes: [natsdata:/data]
+    healthcheck:
+      <<: *health
+      test: [CMD, wget, -qO-, "http://127.0.0.1:8222/healthz"]
+  # S3-compatible storage for call audio. Local only: no auth, not published to the host.
+  objectstore:
+    image: chrislusf/seaweedfs:latest
+    command: [server, -dir=/data, -s3, -ip.bind=0.0.0.0]
+    volumes: [objectdata:/data]
+  mqtt:
+    image: eclipse-mosquitto:2
+    volumes: [./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro]
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    ports: ["127.0.0.1:${JAEGER_UI_PORT:-16686}:16686"]
+  otel-collector:
+    image: otel/opentelemetry-collector:0.111.0
+    command: [--config=/etc/otel/collector.yaml]
+    volumes: [./deploy/otel/collector.yaml:/etc/otel/collector.yaml:ro]
+    depends_on: [jaeger]
+
+  gateway:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: gateway}}
+    ports: ["127.0.0.1:${GATEWAY_PORT:-8081}:8081"]
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  orchestrator:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: orchestrator}}
+    ports: ["127.0.0.1:${ORCHESTRATOR_PORT:-8082}:8082"]
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  # Applies the schema as the database owner and creates the restricted login.
+  crm-migrate:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: crm}}
+    command: [-migrate]
+    environment:
+      MIGRATE_DATABASE_URL: postgres://voicecrm:${POSTGRES_PASSWORD:-voicecrm-local}@postgres:5432/voicecrm?sslmode=disable
+      APP_DB_USER: crm_svc
+      APP_DB_PASSWORD: ${CRM_DB_PASSWORD:-crm-local}
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  crm:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: crm}}
+    # 9083 is unauthenticated gRPC: keep it bound to localhost.
+    ports: ["127.0.0.1:${CRM_PORT:-8083}:8083", "127.0.0.1:${CRM_GRPC_PORT:-9083}:9083"]
+    environment:
+      DATABASE_URL: postgres://crm_svc:${CRM_DB_PASSWORD:-crm-local}@postgres:5432/voicecrm?sslmode=disable
+      # LOCAL DEVELOPMENT KEYS ONLY. Real deployments must supply their own.
+      CALLER_HASH_KEY: ${CALLER_HASH_KEY:-dm9pY2Vjcm0tbG9jYWwtaGFzaC1rZXktMDAwMDAwMDA=}
+      PHONE_ENC_KEY: ${PHONE_ENC_KEY:-dm9pY2Vjcm0tbG9jYWwtcGhvbmUta2V5LTAwMDAwMDA=}
+    depends_on:
+      crm-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  reviews-migrate:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: reviews}}
+    command: [-migrate]
+    environment:
+      MIGRATE_DATABASE_URL: postgres://voicecrm:${POSTGRES_PASSWORD:-voicecrm-local}@postgres:5432/voicecrm?sslmode=disable
+      APP_DB_USER: reviews_svc
+      APP_DB_PASSWORD: ${REVIEWS_DB_PASSWORD:-reviews-local}
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  reviews:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: reviews}}
+    # 9084 is unauthenticated gRPC: keep it bound to localhost.
+    ports: ["127.0.0.1:${REVIEWS_PORT:-8084}:8084", "127.0.0.1:${REVIEWS_GRPC_PORT:-9084}:9084"]
+    environment:
+      DATABASE_URL: postgres://reviews_svc:${REVIEWS_DB_PASSWORD:-reviews-local}@postgres:5432/voicecrm?sslmode=disable
+      CRM_ADDR: crm:9083
+    depends_on:
+      reviews-migrate: {condition: service_completed_successfully}
+      crm: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  catalog-api:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: catalog-api}}
+    ports: ["127.0.0.1:${CATALOG_API_PORT:-8085}:8085"]
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  notifier:
+    build: {context: ., dockerfile: services/Dockerfile, args: {SERVICE: notifier}}
+    ports: ["127.0.0.1:${NOTIFIER_PORT:-8086}:8086"]
+    healthcheck:
+      <<: *health
+      test: [CMD, /app, -healthcheck]
+
+  ml-vad:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: vad}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-denoise:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: denoise}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-lid:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: lid}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-asr:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: asr}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-nlu:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: nlu}}
+    environment:
+      ML_BACKEND: fake
+      # fake (keyword rules) or bedrock (Claude Haiku 4.5, billed to your AWS account).
+      FEEDBACK_BACKEND: ${FEEDBACK_BACKEND:-fake}
+      BEDROCK_REGION: ${BEDROCK_REGION:-ap-south-1}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-}
+      # With no value, each of these is passed only if set in your shell or .env.
+      AWS_ACCESS_KEY_ID:
+      AWS_SECRET_ACCESS_KEY:
+      AWS_SESSION_TOKEN:
+      AWS_BEARER_TOKEN_BEDROCK:
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-llm:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: llm}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  ml-tts:
+    build: {context: ., dockerfile: ml/Dockerfile, args: {POD: tts}}
+    environment: {ML_BACKEND: fake}
+    healthcheck:
+      <<: *health
+      test: [CMD, python, -m, common.healthcheck]
+
+  web-catalog:
+    build: {context: ., dockerfile: web/Dockerfile, args: {APP: catalog}}
+    ports: ["${CATALOG_WEB_BIND:-127.0.0.1}:${CATALOG_WEB_PORT:-3000}:3000"]
+    environment:
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
+      MAP_TILE_URL: ${MAP_TILE_URL:-}
+      # Manual test page (/test). Off unless set in .env.
+      TEST_PAGE_ENABLED: ${TEST_PAGE_ENABLED:-false}
+      TEST_CALL_NUMBER: ${TEST_CALL_NUMBER:-}
+      TEST_HEALTH_TARGETS: gateway=http://gateway:8081/readyz,orchestrator=http://orchestrator:8082/readyz,crm=http://crm:8083/readyz,reviews=http://reviews:8084/readyz,catalog-api=http://catalog-api:8085/readyz,notifier=http://notifier:8086/readyz,web-vendor=http://web-vendor:3000/api/healthz
+    healthcheck:
+      <<: *health
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
+  web-vendor:
+    build: {context: ., dockerfile: web/Dockerfile, args: {APP: vendor}}
+    ports: ["127.0.0.1:${VENDOR_WEB_PORT:-3001}:3000"]
+    healthcheck:
+      <<: *health
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
+volumes:
+  pgdata:
+  natsdata:
+  objectdata:

@@ -1,0 +1,98 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/feedback.proto";
+
+service ReviewsService {
+  rpc SubmitSignal(SubmitSignalRequest) returns (SubmitSignalResponse);
+  rpc GetBranchRating(GetBranchRatingRequest) returns (GetBranchRatingResponse);
+  // Internal moderation only: returns caller hashes. Never expose publicly.
+  rpc ListVotes(ListVotesRequest) returns (ListVotesResponse);
+  rpc Recompute(RecomputeRequest) returns (RecomputeResponse);
+  // The owner's daily conclusion. Anonymous.
+  rpc GetDailyDigest(GetDailyDigestRequest) returns (GetDailyDigestResponse);
+}
+
+message SubmitSignalRequest {
+  string call_id = 1; // idempotency key
+  string branch_id = 2;
+  string caller_hash = 3;
+  reserved 4, 5, 6;
+  // What the owner hears, and the evidence a rating must rest on.
+  repeated Opinion opinions = 11;
+  uint32 call_seconds = 7;
+  bool had_speech = 8;
+  uint64 at_ms = 9; // call start, Unix milliseconds
+  // Set at ingestion, which sees the raw number; a hash cannot reveal this.
+  bool suspect_number = 10;
+  // The rating model's reading of the caller's words (from ExtractFeedback).
+  uint32 rating = 12; // 1..5; 0 means no opinion
+  float rating_confidence = 13;
+  string rated_by = 14; // required with a rating
+}
+
+message SubmitSignalResponse {
+  bool counted = 1;
+  string excluded_reason = 2; // why the call does not affect the rating
+  // Anonymous summary for the owner; empty when there is nothing to tell.
+  string owner_conclusion = 3;
+}
+
+message GetBranchRatingRequest {
+  string branch_id = 1;
+}
+
+message GetBranchRatingResponse {
+  // Absent until enough distinct callers have expressed an opinion.
+  optional float rating = 1;
+  uint32 votes = 2; // distinct callers who expressed an opinion
+  repeated uint32 distribution = 3; // five buckets, 1..5 stars
+  reserved 4;
+}
+
+message ListVotesRequest {
+  string branch_id = 1;
+}
+
+message Vote {
+  string caller_hash = 1;
+  double value = 2;
+  double strength = 3; // strongest signal weight
+  double trust = 4; // fraud multiplier
+  uint32 calls = 5;
+  uint64 last_call_at_ms = 6;
+  repeated string flags = 7; // fraud rules that lowered trust
+  reserved 8;
+}
+
+message ListVotesResponse {
+  repeated Vote votes = 1;
+}
+
+message RecomputeRequest {
+  string branch_id = 1;
+}
+
+message RecomputeResponse {
+  GetBranchRatingResponse rating = 1;
+}
+
+message GetDailyDigestRequest {
+  string branch_id = 1;
+  string date = 2; // YYYY-MM-DD, India time
+}
+
+message DigestItem {
+  OpinionKind kind = 1;
+  Aspect aspect = 2;
+  uint32 callers = 3;
+}
+
+message GetDailyDigestResponse {
+  uint32 calls = 1; // calls with feedback that day
+  repeated DigestItem items = 2;
+  string spoken_text = 3; // English template until the LLM and TTS stubs exist
+}

@@ -1,0 +1,16 @@
+.bin/
+.env
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# model weights and call audio never go into git
+models/**/*.onnx
+models/**/*.data
+*.wav
+!**/testdata/**/*.wav
+eval/reports/

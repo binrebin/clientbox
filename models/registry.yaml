@@ -1,0 +1,16 @@
+# Model registry. sha256 and onnx_path are filled in by the M1 download/export scripts.
+# licence is the licence we believe applies; licence_verified turns true only after
+# someone has read the actual model card and terms. Releases require all true.
+models:
+  - {name: silero-vad, pod: vad, source: "github.com/snakers4/silero-vad", licence: MIT, quant: fp32}
+  - {name: deepfilternet3, pod: denoise, source: "github.com/Rikorose/DeepFilterNet", licence: "MIT OR Apache-2.0", quant: fp32}
+  - {name: voxlingua107-ecapa, pod: lid, source: "hf:speechbrain/lang-id-voxlingua107-ecapa", licence: Apache-2.0, quant: fp32}
+  - {name: indic-conformer-600m, pod: asr, source: "hf:ai4bharat/indic-conformer-600m-multilingual", licence: MIT, quant: int8, gated: true}
+  - {name: whisper-large-v3-turbo, pod: asr, source: "hf:openai/whisper-large-v3-turbo", licence: MIT, quant: int8}
+  - {name: indicxlit, pod: nlu, source: "github.com/AI4Bharat/IndicXlit", licence: MIT, quant: int8}
+  - {name: muril-codemixed, pod: nlu, source: "hf:google/muril-base-cased", licence: Apache-2.0, quant: int8}
+  - {name: gemma-3-4b-it, pod: llm, source: "hf:google/gemma-3-4b-it", licence: Gemma-Terms-of-Use, quant: int4, gated: true}
+  - {name: svara-tts-v1, pod: tts, source: "hf:kenpath/svara-tts-v1", licence: "to-confirm (Llama 3.2 derivative)", quant: q4f16}
+  - {name: snac-decoder, pod: tts, source: "hf:hubertsiuzdak/snac_24khz", licence: MIT, quant: fp32}
+  - {name: indicf5, pod: tts, source: "hf:ai4bharat/IndicF5", licence: MIT, quant: fp32}
+defaults: {sha256: null, onnx_path: null, licence_verified: false, gated: false}

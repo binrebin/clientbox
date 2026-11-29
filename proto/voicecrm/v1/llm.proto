@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+service LlmService {
+  rpc Generate(GenerateRequest) returns (stream GenerateResponse);
+  rpc Summarize(SummarizeRequest) returns (SummarizeResponse);
+}
+
+message GenerateRequest {
+  string call_id = 1;
+  string prompt = 2;
+  uint32 max_tokens = 3;
+}
+
+message GenerateResponse {
+  string token = 1;
+}
+
+message SummarizeRequest {
+  string call_id = 1;
+  string transcript = 2;
+  string lang = 3;
+  uint32 max_seconds = 4;
+}
+
+message SummarizeResponse {
+  string text = 1;
+  string lang = 2;
+}

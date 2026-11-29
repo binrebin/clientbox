@@ -1,0 +1,33 @@
+[project]
+name = "voicecrm-ml"
+version = "0.1.0"
+description = "VoiceCRM ML inference pods (gRPC, ONNX Runtime)"
+requires-python = ">=3.11"
+dependencies = [
+  "grpcio>=1.66",
+  "grpcio-health-checking>=1.66",
+  "protobuf>=5",
+]
+
+[project.optional-dependencies]
+# Stay below 2.0: from 2.0 the SDK sends API version 2026-10-21, which Bedrock
+# rejects for models numbered below 4.7, including Claude Haiku 4.5.
+bedrock = ["anthropic[bedrock]>=1,<2"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8", "ruff>=0.6", "pyyaml>=6", "grpcio-tools>=1.66",
+  "anthropic[bedrock]>=1,<2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../scripts"]
+testpaths = ["tests", "../scripts/tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["common/gen"]
+
+[tool.ruff.lint.isort]
+# "voicecrm" is generated code that "common" puts on the path, so it must be imported after it.
+known-first-party = ["common", "nlu", "voicecrm"]

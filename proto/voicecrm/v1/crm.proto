@@ -1,0 +1,157 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+service CrmService {
+  rpc ResolveNumber(ResolveNumberRequest) returns (ResolveNumberResponse);
+  // found=false means "I'll check with the owner"; never a guess.
+  rpc AnswerFromKnowledgeBase(AnswerFromKnowledgeBaseRequest) returns (AnswerFromKnowledgeBaseResponse);
+  rpc CreateTicket(CreateTicketRequest) returns (CreateTicketResponse);
+  // For the reviews service only: crosses all vendors.
+  rpc GetReviewDirectory(GetReviewDirectoryRequest) returns (GetReviewDirectoryResponse);
+}
+
+// Setup and ticket handling. It has no authentication yet, so the caller picks
+// the vendor: keep it on the private network.
+service CrmAdminService {
+  rpc CreateVendor(CreateVendorRequest) returns (CreateVendorResponse);
+  rpc CreateBranch(CreateBranchRequest) returns (CreateBranchResponse);
+  rpc AssignNumber(AssignNumberRequest) returns (AssignNumberResponse);
+  rpc AddStaffNumber(AddStaffNumberRequest) returns (AddStaffNumberResponse);
+  rpc CreateFaq(CreateFaqRequest) returns (CreateFaqResponse);
+  rpc ListTickets(ListTicketsRequest) returns (ListTicketsResponse);
+  rpc UpdateTicketStatus(UpdateTicketStatusRequest) returns (UpdateTicketStatusResponse);
+}
+
+message ResolveNumberRequest {
+  string dialed_number = 1;
+}
+
+message ResolveNumberResponse {
+  string vendor_id = 1;
+  string branch_id = 2;
+  string default_lang = 3;
+  string display_name = 4;
+}
+
+message AnswerFromKnowledgeBaseRequest {
+  string vendor_id = 1;
+  string lang = 2;
+  string question = 3;
+}
+
+message AnswerFromKnowledgeBaseResponse {
+  bool found = 1;
+  string answer = 2;
+  string source_id = 3;
+}
+
+message CreateTicketRequest {
+  string vendor_id = 1;
+  string call_id = 2;
+  string kind = 3;
+  string product = 4;
+  string purchase_date = 5;
+  string issue = 6;
+  bool priority = 7;
+  string branch_id = 8;
+  // Raw caller ID, empty if withheld. Stored encrypted and never returned.
+  string caller_number = 9;
+}
+
+message CreateTicketResponse {
+  string ticket_id = 1;
+  string number = 2; // digits only, spoken one by one
+}
+
+message GetReviewDirectoryRequest {}
+
+message BranchDirectory {
+  string branch_id = 1;
+  string vendor_id = 2;
+  repeated string staff_caller_hashes = 3;
+}
+
+message GetReviewDirectoryResponse {
+  repeated BranchDirectory branches = 1;
+}
+
+message CreateVendorRequest {
+  string name = 1;
+  string default_lang = 2;
+}
+
+message CreateVendorResponse {
+  string vendor_id = 1;
+}
+
+message CreateBranchRequest {
+  string vendor_id = 1;
+  string name = 2;
+  string category = 3;
+  string address = 4;
+}
+
+message CreateBranchResponse {
+  string branch_id = 1;
+}
+
+message AssignNumberRequest {
+  string vendor_id = 1;
+  string branch_id = 2;
+  string did = 3;
+  string provider = 4;
+}
+
+message AssignNumberResponse {}
+
+message AddStaffNumberRequest {
+  string vendor_id = 1;
+  string phone_number = 2; // only its hash is stored
+}
+
+message AddStaffNumberResponse {}
+
+message CreateFaqRequest {
+  string vendor_id = 1;
+  string lang = 2;
+  repeated string questions = 3; // different phrasings of one question
+  string answer = 4;
+}
+
+message CreateFaqResponse {
+  string faq_id = 1;
+}
+
+// A ticket as the vendor sees it. It deliberately has no caller name or number:
+// follow-up is by ticket number.
+message Ticket {
+  string ticket_id = 1;
+  string number = 2;
+  string branch_id = 3;
+  string kind = 4;
+  string product = 5;
+  string purchase_date = 6;
+  string issue = 7;
+  bool priority = 8;
+  string status = 9;
+  uint64 created_at_ms = 10;
+}
+
+message ListTicketsRequest {
+  string vendor_id = 1;
+}
+
+message ListTicketsResponse {
+  repeated Ticket tickets = 1;
+}
+
+message UpdateTicketStatusRequest {
+  string vendor_id = 1;
+  string number = 2;
+  string status = 3; // open, in_progress or closed
+}
+
+message UpdateTicketStatusResponse {}

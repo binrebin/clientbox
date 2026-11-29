@@ -1,0 +1,4474 @@
+{
+  "staff": {
+    "kochi": {
+      "staff": true
+    }
+  },
+  "owner": {
+    "aluva": "v1",
+    "chennai": "v2",
+    "kochi": "v1",
+    "quiet": "v3",
+    "thrissur": "v1"
+  },
+  "signals": [
+    {
+      "call_id": "call000",
+      "branch_id": "kochi",
+      "caller_hash": "staff",
+      "at": "2026-01-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 188,
+      "had_speech": true
+    },
+    {
+      "call_id": "call001",
+      "branch_id": "kochi",
+      "caller_hash": "",
+      "at": "2026-01-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 228,
+      "had_speech": true
+    },
+    {
+      "call_id": "call002",
+      "branch_id": "kochi",
+      "caller_hash": "short",
+      "at": "2026-01-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 1
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 5,
+      "had_speech": true
+    },
+    {
+      "call_id": "call003",
+      "branch_id": "kochi",
+      "caller_hash": "mute",
+      "at": "2026-01-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 201,
+      "had_speech": false
+    },
+    {
+      "call_id": "call004",
+      "branch_id": "kochi",
+      "caller_hash": "blank",
+      "at": "2026-01-06T00:00:00Z",
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 102,
+      "had_speech": true
+    },
+    {
+      "call_id": "call005",
+      "branch_id": "chennai",
+      "caller_hash": "voip",
+      "at": "2026-01-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 45,
+      "had_speech": true,
+      "suspect_number": true
+    },
+    {
+      "call_id": "call006",
+      "branch_id": "kochi",
+      "caller_hash": "fan",
+      "at": "2026-01-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 85,
+      "had_speech": true
+    },
+    {
+      "call_id": "call007",
+      "branch_id": "aluva",
+      "caller_hash": "fan",
+      "at": "2026-01-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 222,
+      "had_speech": true
+    },
+    {
+      "call_id": "call008",
+      "branch_id": "thrissur",
+      "caller_hash": "fan",
+      "at": "2026-01-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call009",
+      "branch_id": "aluva",
+      "caller_hash": "wave0",
+      "at": "2026-02-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 74,
+      "had_speech": true
+    },
+    {
+      "call_id": "call010",
+      "branch_id": "aluva",
+      "caller_hash": "wave1",
+      "at": "2026-02-20T00:01:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 91,
+      "had_speech": true
+    },
+    {
+      "call_id": "call011",
+      "branch_id": "aluva",
+      "caller_hash": "wave2",
+      "at": "2026-02-20T00:02:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 219,
+      "had_speech": true
+    },
+    {
+      "call_id": "call012",
+      "branch_id": "aluva",
+      "caller_hash": "wave3",
+      "at": "2026-02-20T00:03:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 59,
+      "had_speech": true
+    },
+    {
+      "call_id": "call013",
+      "branch_id": "aluva",
+      "caller_hash": "wave4",
+      "at": "2026-02-20T00:04:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 139,
+      "had_speech": true
+    },
+    {
+      "call_id": "call014",
+      "branch_id": "aluva",
+      "caller_hash": "wave5",
+      "at": "2026-02-20T00:05:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 143,
+      "had_speech": true
+    },
+    {
+      "call_id": "call015",
+      "branch_id": "aluva",
+      "caller_hash": "wave6",
+      "at": "2026-02-20T00:06:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call016",
+      "branch_id": "aluva",
+      "caller_hash": "wave7",
+      "at": "2026-02-20T00:07:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 223,
+      "had_speech": true
+    },
+    {
+      "call_id": "call017",
+      "branch_id": "aluva",
+      "caller_hash": "wave8",
+      "at": "2026-02-20T00:08:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 95,
+      "had_speech": true
+    },
+    {
+      "call_id": "call018",
+      "branch_id": "aluva",
+      "caller_hash": "wave9",
+      "at": "2026-02-20T00:09:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 59,
+      "had_speech": true
+    },
+    {
+      "call_id": "call019",
+      "branch_id": "aluva",
+      "caller_hash": "wave10",
+      "at": "2026-02-20T00:10:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 124,
+      "had_speech": true
+    },
+    {
+      "call_id": "call020",
+      "branch_id": "aluva",
+      "caller_hash": "wave11",
+      "at": "2026-02-20T00:11:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 193,
+      "had_speech": true
+    },
+    {
+      "call_id": "call021",
+      "branch_id": "quiet",
+      "caller_hash": "q0",
+      "at": "2026-01-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 146,
+      "had_speech": true
+    },
+    {
+      "call_id": "call022",
+      "branch_id": "quiet",
+      "caller_hash": "q1",
+      "at": "2026-01-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 207,
+      "had_speech": true
+    },
+    {
+      "call_id": "call023",
+      "branch_id": "quiet",
+      "caller_hash": "q2",
+      "at": "2026-01-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 153,
+      "had_speech": true
+    },
+    {
+      "call_id": "call024",
+      "branch_id": "kochi",
+      "caller_hash": "p47",
+      "at": "2026-05-29T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 52,
+      "had_speech": true
+    },
+    {
+      "call_id": "call025",
+      "branch_id": "kochi",
+      "caller_hash": "p59",
+      "at": "2026-05-31T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 180,
+      "had_speech": true
+    },
+    {
+      "call_id": "call026",
+      "branch_id": "kochi",
+      "caller_hash": "p24",
+      "at": "2026-06-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 220,
+      "had_speech": true
+    },
+    {
+      "call_id": "call027",
+      "branch_id": "aluva",
+      "caller_hash": "p26",
+      "at": "2026-06-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 209,
+      "had_speech": true
+    },
+    {
+      "call_id": "call028",
+      "branch_id": "thrissur",
+      "caller_hash": "p70",
+      "at": "2026-06-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 78,
+      "had_speech": true
+    },
+    {
+      "call_id": "call029",
+      "branch_id": "aluva",
+      "caller_hash": "p56",
+      "at": "2026-06-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 136,
+      "had_speech": true
+    },
+    {
+      "call_id": "call030",
+      "branch_id": "kochi",
+      "caller_hash": "p25",
+      "at": "2026-06-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 65,
+      "had_speech": true
+    },
+    {
+      "call_id": "call031",
+      "branch_id": "aluva",
+      "caller_hash": "p85",
+      "at": "2026-06-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 227,
+      "had_speech": true
+    },
+    {
+      "call_id": "call032",
+      "branch_id": "thrissur",
+      "caller_hash": "p51",
+      "at": "2026-06-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 169,
+      "had_speech": true
+    },
+    {
+      "call_id": "call033",
+      "branch_id": "aluva",
+      "caller_hash": "p46",
+      "at": "2026-06-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 189,
+      "had_speech": true
+    },
+    {
+      "call_id": "call034",
+      "branch_id": "aluva",
+      "caller_hash": "p48",
+      "at": "2026-06-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 175,
+      "had_speech": true
+    },
+    {
+      "call_id": "call035",
+      "branch_id": "thrissur",
+      "caller_hash": "p56",
+      "at": "2026-06-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 203,
+      "had_speech": true
+    },
+    {
+      "call_id": "call036",
+      "branch_id": "kochi",
+      "caller_hash": "p34",
+      "at": "2026-06-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 101,
+      "had_speech": true
+    },
+    {
+      "call_id": "call037",
+      "branch_id": "thrissur",
+      "caller_hash": "p8",
+      "at": "2026-06-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 113,
+      "had_speech": true
+    },
+    {
+      "call_id": "call038",
+      "branch_id": "thrissur",
+      "caller_hash": "p48",
+      "at": "2026-06-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 176,
+      "had_speech": true
+    },
+    {
+      "call_id": "call039",
+      "branch_id": "thrissur",
+      "caller_hash": "p86",
+      "at": "2026-06-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 36,
+      "had_speech": true
+    },
+    {
+      "call_id": "call040",
+      "branch_id": "chennai",
+      "caller_hash": "p73",
+      "at": "2026-06-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 132,
+      "had_speech": true
+    },
+    {
+      "call_id": "call041",
+      "branch_id": "kochi",
+      "caller_hash": "p63",
+      "at": "2026-07-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 41,
+      "had_speech": true
+    },
+    {
+      "call_id": "call042",
+      "branch_id": "aluva",
+      "caller_hash": "p50",
+      "at": "2026-07-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 32,
+      "had_speech": true
+    },
+    {
+      "call_id": "call043",
+      "branch_id": "kochi",
+      "caller_hash": "p35",
+      "at": "2026-07-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 77,
+      "had_speech": true
+    },
+    {
+      "call_id": "call044",
+      "branch_id": "chennai",
+      "caller_hash": "p29",
+      "at": "2026-07-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 212,
+      "had_speech": true
+    },
+    {
+      "call_id": "call045",
+      "branch_id": "kochi",
+      "caller_hash": "p14",
+      "at": "2026-07-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 229,
+      "had_speech": true
+    },
+    {
+      "call_id": "call046",
+      "branch_id": "aluva",
+      "caller_hash": "p10",
+      "at": "2026-07-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 90,
+      "had_speech": true
+    },
+    {
+      "call_id": "call047",
+      "branch_id": "thrissur",
+      "caller_hash": "p70",
+      "at": "2026-07-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 37,
+      "had_speech": true
+    },
+    {
+      "call_id": "call048",
+      "branch_id": "chennai",
+      "caller_hash": "p21",
+      "at": "2026-07-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 187,
+      "had_speech": true
+    },
+    {
+      "call_id": "call049",
+      "branch_id": "thrissur",
+      "caller_hash": "p63",
+      "at": "2026-07-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 174,
+      "had_speech": true
+    },
+    {
+      "call_id": "call050",
+      "branch_id": "aluva",
+      "caller_hash": "p64",
+      "at": "2026-07-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 149,
+      "had_speech": true
+    },
+    {
+      "call_id": "call051",
+      "branch_id": "kochi",
+      "caller_hash": "p43",
+      "at": "2026-07-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 116,
+      "had_speech": true
+    },
+    {
+      "call_id": "call052",
+      "branch_id": "chennai",
+      "caller_hash": "p73",
+      "at": "2026-07-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.9
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 0.7
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 102,
+      "had_speech": true
+    },
+    {
+      "call_id": "call053",
+      "branch_id": "kochi",
+      "caller_hash": "p39",
+      "at": "2026-07-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 202,
+      "had_speech": true
+    },
+    {
+      "call_id": "call054",
+      "branch_id": "aluva",
+      "caller_hash": "p66",
+      "at": "2026-07-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 210,
+      "had_speech": true
+    },
+    {
+      "call_id": "call055",
+      "branch_id": "thrissur",
+      "caller_hash": "p27",
+      "at": "2026-07-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.7
+        },
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 45,
+      "had_speech": true
+    },
+    {
+      "call_id": "call056",
+      "branch_id": "kochi",
+      "caller_hash": "p16",
+      "at": "2026-08-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 111,
+      "had_speech": true
+    },
+    {
+      "call_id": "call057",
+      "branch_id": "chennai",
+      "caller_hash": "p57",
+      "at": "2026-08-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 118,
+      "had_speech": true
+    },
+    {
+      "call_id": "call058",
+      "branch_id": "chennai",
+      "caller_hash": "p37",
+      "at": "2026-08-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 142,
+      "had_speech": true
+    },
+    {
+      "call_id": "call059",
+      "branch_id": "aluva",
+      "caller_hash": "p50",
+      "at": "2026-08-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 180,
+      "had_speech": true
+    },
+    {
+      "call_id": "call060",
+      "branch_id": "thrissur",
+      "caller_hash": "p9",
+      "at": "2026-08-09T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 75,
+      "had_speech": true
+    },
+    {
+      "call_id": "call061",
+      "branch_id": "chennai",
+      "caller_hash": "p63",
+      "at": "2026-08-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 168,
+      "had_speech": true
+    },
+    {
+      "call_id": "call062",
+      "branch_id": "kochi",
+      "caller_hash": "p49",
+      "at": "2026-08-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.9,
+          "confidence": 0.7
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 165,
+      "had_speech": true
+    },
+    {
+      "call_id": "call063",
+      "branch_id": "thrissur",
+      "caller_hash": "p44",
+      "at": "2026-08-15T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 128,
+      "had_speech": true
+    },
+    {
+      "call_id": "call064",
+      "branch_id": "thrissur",
+      "caller_hash": "p25",
+      "at": "2026-08-17T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 98,
+      "had_speech": true
+    },
+    {
+      "call_id": "call065",
+      "branch_id": "kochi",
+      "caller_hash": "p84",
+      "at": "2026-08-19T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 141,
+      "had_speech": true
+    },
+    {
+      "call_id": "call066",
+      "branch_id": "chennai",
+      "caller_hash": "p85",
+      "at": "2026-08-21T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 210,
+      "had_speech": true
+    },
+    {
+      "call_id": "call067",
+      "branch_id": "aluva",
+      "caller_hash": "p29",
+      "at": "2026-08-23T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 150,
+      "had_speech": true
+    },
+    {
+      "call_id": "call068",
+      "branch_id": "thrissur",
+      "caller_hash": "p35",
+      "at": "2026-08-25T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 212,
+      "had_speech": true
+    },
+    {
+      "call_id": "call069",
+      "branch_id": "chennai",
+      "caller_hash": "p58",
+      "at": "2026-08-27T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 85,
+      "had_speech": true
+    },
+    {
+      "call_id": "call070",
+      "branch_id": "chennai",
+      "caller_hash": "p28",
+      "at": "2026-08-29T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 195,
+      "had_speech": true
+    },
+    {
+      "call_id": "call071",
+      "branch_id": "chennai",
+      "caller_hash": "p35",
+      "at": "2026-08-31T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 213,
+      "had_speech": true
+    },
+    {
+      "call_id": "call072",
+      "branch_id": "aluva",
+      "caller_hash": "p52",
+      "at": "2026-09-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 154,
+      "had_speech": true
+    },
+    {
+      "call_id": "call073",
+      "branch_id": "kochi",
+      "caller_hash": "p89",
+      "at": "2026-09-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 113,
+      "had_speech": true
+    },
+    {
+      "call_id": "call074",
+      "branch_id": "chennai",
+      "caller_hash": "p55",
+      "at": "2026-09-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 59,
+      "had_speech": true
+    },
+    {
+      "call_id": "call075",
+      "branch_id": "kochi",
+      "caller_hash": "p58",
+      "at": "2026-09-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 119,
+      "had_speech": true
+    },
+    {
+      "call_id": "call076",
+      "branch_id": "thrissur",
+      "caller_hash": "p41",
+      "at": "2026-09-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 115,
+      "had_speech": true
+    },
+    {
+      "call_id": "call077",
+      "branch_id": "kochi",
+      "caller_hash": "p60",
+      "at": "2026-09-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 185,
+      "had_speech": true
+    },
+    {
+      "call_id": "call078",
+      "branch_id": "thrissur",
+      "caller_hash": "p36",
+      "at": "2026-09-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 50,
+      "had_speech": true
+    },
+    {
+      "call_id": "call079",
+      "branch_id": "thrissur",
+      "caller_hash": "p47",
+      "at": "2026-09-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 68,
+      "had_speech": true
+    },
+    {
+      "call_id": "call080",
+      "branch_id": "chennai",
+      "caller_hash": "p13",
+      "at": "2026-09-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 134,
+      "had_speech": true
+    },
+    {
+      "call_id": "call081",
+      "branch_id": "thrissur",
+      "caller_hash": "p26",
+      "at": "2026-09-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 33,
+      "had_speech": true
+    },
+    {
+      "call_id": "call082",
+      "branch_id": "aluva",
+      "caller_hash": "p59",
+      "at": "2026-09-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 160,
+      "had_speech": true
+    },
+    {
+      "call_id": "call083",
+      "branch_id": "kochi",
+      "caller_hash": "p59",
+      "at": "2026-09-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 168,
+      "had_speech": true
+    },
+    {
+      "call_id": "call084",
+      "branch_id": "kochi",
+      "caller_hash": "p46",
+      "at": "2026-09-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 122,
+      "had_speech": true
+    },
+    {
+      "call_id": "call085",
+      "branch_id": "kochi",
+      "caller_hash": "p55",
+      "at": "2026-09-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 204,
+      "had_speech": true
+    },
+    {
+      "call_id": "call086",
+      "branch_id": "aluva",
+      "caller_hash": "p78",
+      "at": "2026-09-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 207,
+      "had_speech": true
+    },
+    {
+      "call_id": "call087",
+      "branch_id": "thrissur",
+      "caller_hash": "p30",
+      "at": "2026-10-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 217,
+      "had_speech": true
+    },
+    {
+      "call_id": "call088",
+      "branch_id": "chennai",
+      "caller_hash": "p89",
+      "at": "2026-10-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 196,
+      "had_speech": true
+    },
+    {
+      "call_id": "call089",
+      "branch_id": "aluva",
+      "caller_hash": "p16",
+      "at": "2026-10-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 197,
+      "had_speech": true
+    },
+    {
+      "call_id": "call090",
+      "branch_id": "kochi",
+      "caller_hash": "p44",
+      "at": "2026-10-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 122,
+      "had_speech": true
+    },
+    {
+      "call_id": "call091",
+      "branch_id": "aluva",
+      "caller_hash": "p13",
+      "at": "2026-10-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 158,
+      "had_speech": true
+    },
+    {
+      "call_id": "call092",
+      "branch_id": "chennai",
+      "caller_hash": "p43",
+      "at": "2026-10-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 56,
+      "had_speech": true
+    },
+    {
+      "call_id": "call093",
+      "branch_id": "thrissur",
+      "caller_hash": "p78",
+      "at": "2026-10-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 98,
+      "had_speech": true
+    },
+    {
+      "call_id": "call094",
+      "branch_id": "thrissur",
+      "caller_hash": "p19",
+      "at": "2026-10-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 223,
+      "had_speech": true
+    },
+    {
+      "call_id": "call095",
+      "branch_id": "thrissur",
+      "caller_hash": "p24",
+      "at": "2026-10-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 175,
+      "had_speech": true
+    },
+    {
+      "call_id": "call096",
+      "branch_id": "kochi",
+      "caller_hash": "p63",
+      "at": "2026-10-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 126,
+      "had_speech": true
+    },
+    {
+      "call_id": "call097",
+      "branch_id": "aluva",
+      "caller_hash": "p62",
+      "at": "2026-10-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 190,
+      "had_speech": true
+    },
+    {
+      "call_id": "call098",
+      "branch_id": "thrissur",
+      "caller_hash": "p75",
+      "at": "2026-10-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 54,
+      "had_speech": true
+    },
+    {
+      "call_id": "call099",
+      "branch_id": "thrissur",
+      "caller_hash": "p10",
+      "at": "2026-10-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 227,
+      "had_speech": true
+    },
+    {
+      "call_id": "call100",
+      "branch_id": "kochi",
+      "caller_hash": "p81",
+      "at": "2026-10-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 1
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 82,
+      "had_speech": true
+    },
+    {
+      "call_id": "call101",
+      "branch_id": "thrissur",
+      "caller_hash": "p71",
+      "at": "2026-10-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 62,
+      "had_speech": true
+    },
+    {
+      "call_id": "call102",
+      "branch_id": "kochi",
+      "caller_hash": "p44",
+      "at": "2026-11-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 89,
+      "had_speech": true
+    },
+    {
+      "call_id": "call103",
+      "branch_id": "aluva",
+      "caller_hash": "p6",
+      "at": "2026-11-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 138,
+      "had_speech": true
+    },
+    {
+      "call_id": "call104",
+      "branch_id": "aluva",
+      "caller_hash": "p45",
+      "at": "2026-11-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 131,
+      "had_speech": true
+    },
+    {
+      "call_id": "call105",
+      "branch_id": "chennai",
+      "caller_hash": "p70",
+      "at": "2026-11-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.9
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 168,
+      "had_speech": true
+    },
+    {
+      "call_id": "call106",
+      "branch_id": "chennai",
+      "caller_hash": "p80",
+      "at": "2026-11-09T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 201,
+      "had_speech": true
+    },
+    {
+      "call_id": "call107",
+      "branch_id": "chennai",
+      "caller_hash": "p22",
+      "at": "2026-11-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 91,
+      "had_speech": true
+    },
+    {
+      "call_id": "call108",
+      "branch_id": "kochi",
+      "caller_hash": "p17",
+      "at": "2026-11-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 39,
+      "had_speech": true
+    },
+    {
+      "call_id": "call109",
+      "branch_id": "thrissur",
+      "caller_hash": "p29",
+      "at": "2026-11-15T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 39,
+      "had_speech": true
+    },
+    {
+      "call_id": "call110",
+      "branch_id": "kochi",
+      "caller_hash": "p70",
+      "at": "2026-11-17T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 167,
+      "had_speech": true
+    },
+    {
+      "call_id": "call111",
+      "branch_id": "aluva",
+      "caller_hash": "p83",
+      "at": "2026-11-19T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 210,
+      "had_speech": true
+    },
+    {
+      "call_id": "call112",
+      "branch_id": "kochi",
+      "caller_hash": "p69",
+      "at": "2026-11-21T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call113",
+      "branch_id": "chennai",
+      "caller_hash": "p25",
+      "at": "2026-11-23T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 175,
+      "had_speech": true
+    },
+    {
+      "call_id": "call114",
+      "branch_id": "chennai",
+      "caller_hash": "p5",
+      "at": "2026-11-25T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 226,
+      "had_speech": true
+    },
+    {
+      "call_id": "call115",
+      "branch_id": "thrissur",
+      "caller_hash": "p46",
+      "at": "2026-11-27T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 134,
+      "had_speech": true
+    },
+    {
+      "call_id": "call116",
+      "branch_id": "chennai",
+      "caller_hash": "p26",
+      "at": "2026-11-29T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 154,
+      "had_speech": true
+    },
+    {
+      "call_id": "call117",
+      "branch_id": "chennai",
+      "caller_hash": "p5",
+      "at": "2026-12-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 182,
+      "had_speech": true
+    },
+    {
+      "call_id": "call118",
+      "branch_id": "thrissur",
+      "caller_hash": "p69",
+      "at": "2026-12-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 165,
+      "had_speech": true
+    },
+    {
+      "call_id": "call119",
+      "branch_id": "chennai",
+      "caller_hash": "p74",
+      "at": "2026-12-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 159,
+      "had_speech": true
+    },
+    {
+      "call_id": "call120",
+      "branch_id": "thrissur",
+      "caller_hash": "p72",
+      "at": "2026-12-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 199,
+      "had_speech": true
+    },
+    {
+      "call_id": "call121",
+      "branch_id": "aluva",
+      "caller_hash": "p77",
+      "at": "2026-12-09T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 172,
+      "had_speech": true
+    },
+    {
+      "call_id": "call122",
+      "branch_id": "thrissur",
+      "caller_hash": "p70",
+      "at": "2026-12-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 53,
+      "had_speech": true
+    },
+    {
+      "call_id": "call123",
+      "branch_id": "aluva",
+      "caller_hash": "p81",
+      "at": "2026-12-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 51,
+      "had_speech": true
+    },
+    {
+      "call_id": "call124",
+      "branch_id": "aluva",
+      "caller_hash": "p43",
+      "at": "2026-12-15T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 174,
+      "had_speech": true
+    },
+    {
+      "call_id": "call125",
+      "branch_id": "aluva",
+      "caller_hash": "p58",
+      "at": "2026-12-17T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 83,
+      "had_speech": true
+    },
+    {
+      "call_id": "call126",
+      "branch_id": "aluva",
+      "caller_hash": "p70",
+      "at": "2026-12-19T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 49,
+      "had_speech": true
+    },
+    {
+      "call_id": "call127",
+      "branch_id": "aluva",
+      "caller_hash": "p7",
+      "at": "2026-12-21T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 129,
+      "had_speech": true
+    },
+    {
+      "call_id": "call128",
+      "branch_id": "thrissur",
+      "caller_hash": "p61",
+      "at": "2026-12-23T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 156,
+      "had_speech": true
+    },
+    {
+      "call_id": "call129",
+      "branch_id": "thrissur",
+      "caller_hash": "p1",
+      "at": "2026-12-25T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 133,
+      "had_speech": true
+    },
+    {
+      "call_id": "call130",
+      "branch_id": "kochi",
+      "caller_hash": "p22",
+      "at": "2026-12-27T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 184,
+      "had_speech": true
+    },
+    {
+      "call_id": "call131",
+      "branch_id": "chennai",
+      "caller_hash": "p6",
+      "at": "2026-12-29T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 36,
+      "had_speech": true
+    },
+    {
+      "call_id": "call132",
+      "branch_id": "chennai",
+      "caller_hash": "p31",
+      "at": "2026-12-31T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 98,
+      "had_speech": true
+    },
+    {
+      "call_id": "call133",
+      "branch_id": "kochi",
+      "caller_hash": "p9",
+      "at": "2027-01-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 43,
+      "had_speech": true
+    },
+    {
+      "call_id": "call134",
+      "branch_id": "kochi",
+      "caller_hash": "p6",
+      "at": "2027-01-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 94,
+      "had_speech": true
+    },
+    {
+      "call_id": "call135",
+      "branch_id": "kochi",
+      "caller_hash": "p8",
+      "at": "2027-01-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 133,
+      "had_speech": true
+    },
+    {
+      "call_id": "call136",
+      "branch_id": "chennai",
+      "caller_hash": "p61",
+      "at": "2027-01-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 89,
+      "had_speech": true
+    },
+    {
+      "call_id": "call137",
+      "branch_id": "chennai",
+      "caller_hash": "p44",
+      "at": "2027-01-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.6,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.9,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 179,
+      "had_speech": true
+    },
+    {
+      "call_id": "call138",
+      "branch_id": "kochi",
+      "caller_hash": "p37",
+      "at": "2027-01-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 75,
+      "had_speech": true
+    },
+    {
+      "call_id": "call139",
+      "branch_id": "thrissur",
+      "caller_hash": "p10",
+      "at": "2027-01-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 111,
+      "had_speech": true
+    },
+    {
+      "call_id": "call140",
+      "branch_id": "thrissur",
+      "caller_hash": "p39",
+      "at": "2027-01-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call141",
+      "branch_id": "chennai",
+      "caller_hash": "p37",
+      "at": "2027-01-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 0.7
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 208,
+      "had_speech": true
+    },
+    {
+      "call_id": "call142",
+      "branch_id": "chennai",
+      "caller_hash": "p42",
+      "at": "2027-01-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 188,
+      "had_speech": true
+    },
+    {
+      "call_id": "call143",
+      "branch_id": "aluva",
+      "caller_hash": "p15",
+      "at": "2027-01-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 155,
+      "had_speech": true
+    },
+    {
+      "call_id": "call144",
+      "branch_id": "thrissur",
+      "caller_hash": "p43",
+      "at": "2027-01-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 129,
+      "had_speech": true
+    },
+    {
+      "call_id": "call145",
+      "branch_id": "aluva",
+      "caller_hash": "p71",
+      "at": "2027-01-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.6,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 52,
+      "had_speech": true
+    },
+    {
+      "call_id": "call146",
+      "branch_id": "chennai",
+      "caller_hash": "p3",
+      "at": "2027-01-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 207,
+      "had_speech": true
+    },
+    {
+      "call_id": "call147",
+      "branch_id": "kochi",
+      "caller_hash": "p33",
+      "at": "2027-01-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.5,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 220,
+      "had_speech": true
+    },
+    {
+      "call_id": "call148",
+      "branch_id": "kochi",
+      "caller_hash": "p74",
+      "at": "2027-02-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 78,
+      "had_speech": true
+    },
+    {
+      "call_id": "call149",
+      "branch_id": "kochi",
+      "caller_hash": "p83",
+      "at": "2027-02-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 162,
+      "had_speech": true
+    },
+    {
+      "call_id": "call150",
+      "branch_id": "chennai",
+      "caller_hash": "p6",
+      "at": "2027-02-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 88,
+      "had_speech": true
+    },
+    {
+      "call_id": "call151",
+      "branch_id": "chennai",
+      "caller_hash": "p1",
+      "at": "2027-02-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 70,
+      "had_speech": true
+    },
+    {
+      "call_id": "call152",
+      "branch_id": "chennai",
+      "caller_hash": "p19",
+      "at": "2027-02-09T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call153",
+      "branch_id": "aluva",
+      "caller_hash": "p21",
+      "at": "2027-02-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 98,
+      "had_speech": true
+    },
+    {
+      "call_id": "call154",
+      "branch_id": "aluva",
+      "caller_hash": "p27",
+      "at": "2027-02-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 42,
+      "had_speech": true
+    },
+    {
+      "call_id": "call155",
+      "branch_id": "kochi",
+      "caller_hash": "p73",
+      "at": "2027-02-15T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 190,
+      "had_speech": true
+    },
+    {
+      "call_id": "call156",
+      "branch_id": "chennai",
+      "caller_hash": "p5",
+      "at": "2027-02-17T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.5,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 105,
+      "had_speech": true
+    },
+    {
+      "call_id": "call157",
+      "branch_id": "aluva",
+      "caller_hash": "p33",
+      "at": "2027-02-19T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 126,
+      "had_speech": true
+    },
+    {
+      "call_id": "call158",
+      "branch_id": "thrissur",
+      "caller_hash": "p72",
+      "at": "2027-02-21T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.7,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 194,
+      "had_speech": true
+    },
+    {
+      "call_id": "call159",
+      "branch_id": "kochi",
+      "caller_hash": "p55",
+      "at": "2027-02-23T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 1
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 56,
+      "had_speech": true
+    },
+    {
+      "call_id": "call160",
+      "branch_id": "aluva",
+      "caller_hash": "p24",
+      "at": "2027-02-25T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 168,
+      "had_speech": true
+    },
+    {
+      "call_id": "call161",
+      "branch_id": "kochi",
+      "caller_hash": "p3",
+      "at": "2027-02-27T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 51,
+      "had_speech": true
+    },
+    {
+      "call_id": "call162",
+      "branch_id": "aluva",
+      "caller_hash": "p63",
+      "at": "2027-03-01T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 203,
+      "had_speech": true
+    },
+    {
+      "call_id": "call163",
+      "branch_id": "thrissur",
+      "caller_hash": "p77",
+      "at": "2027-03-03T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 220,
+      "had_speech": true
+    },
+    {
+      "call_id": "call164",
+      "branch_id": "thrissur",
+      "caller_hash": "p36",
+      "at": "2027-03-05T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 1
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 73,
+      "had_speech": true
+    },
+    {
+      "call_id": "call165",
+      "branch_id": "aluva",
+      "caller_hash": "p66",
+      "at": "2027-03-07T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 147,
+      "had_speech": true
+    },
+    {
+      "call_id": "call166",
+      "branch_id": "thrissur",
+      "caller_hash": "p85",
+      "at": "2027-03-09T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 56,
+      "had_speech": true
+    },
+    {
+      "call_id": "call167",
+      "branch_id": "chennai",
+      "caller_hash": "p68",
+      "at": "2027-03-11T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call168",
+      "branch_id": "chennai",
+      "caller_hash": "p72",
+      "at": "2027-03-13T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 203,
+      "had_speech": true
+    },
+    {
+      "call_id": "call169",
+      "branch_id": "kochi",
+      "caller_hash": "p79",
+      "at": "2027-03-15T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 70,
+      "had_speech": true
+    },
+    {
+      "call_id": "call170",
+      "branch_id": "chennai",
+      "caller_hash": "p29",
+      "at": "2027-03-17T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.5,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 66,
+      "had_speech": true
+    },
+    {
+      "call_id": "call171",
+      "branch_id": "chennai",
+      "caller_hash": "p47",
+      "at": "2027-03-19T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 1
+        },
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 160,
+      "had_speech": true
+    },
+    {
+      "call_id": "call172",
+      "branch_id": "aluva",
+      "caller_hash": "p81",
+      "at": "2027-03-21T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 173,
+      "had_speech": true
+    },
+    {
+      "call_id": "call173",
+      "branch_id": "kochi",
+      "caller_hash": "p12",
+      "at": "2027-03-23T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 55,
+      "had_speech": true
+    },
+    {
+      "call_id": "call174",
+      "branch_id": "aluva",
+      "caller_hash": "p58",
+      "at": "2027-03-25T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 94,
+      "had_speech": true
+    },
+    {
+      "call_id": "call175",
+      "branch_id": "kochi",
+      "caller_hash": "p62",
+      "at": "2027-03-27T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 1,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 144,
+      "had_speech": true
+    },
+    {
+      "call_id": "call176",
+      "branch_id": "aluva",
+      "caller_hash": "p9",
+      "at": "2027-03-29T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 203,
+      "had_speech": true
+    },
+    {
+      "call_id": "call177",
+      "branch_id": "thrissur",
+      "caller_hash": "p81",
+      "at": "2027-03-31T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.8,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 137,
+      "had_speech": true
+    },
+    {
+      "call_id": "call178",
+      "branch_id": "aluva",
+      "caller_hash": "p11",
+      "at": "2027-04-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 72,
+      "had_speech": true
+    },
+    {
+      "call_id": "call179",
+      "branch_id": "aluva",
+      "caller_hash": "p61",
+      "at": "2027-04-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 112,
+      "had_speech": true
+    },
+    {
+      "call_id": "call180",
+      "branch_id": "chennai",
+      "caller_hash": "p49",
+      "at": "2027-04-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 191,
+      "had_speech": true
+    },
+    {
+      "call_id": "call181",
+      "branch_id": "aluva",
+      "caller_hash": "p68",
+      "at": "2027-04-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.7,
+          "confidence": 0.7
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 194,
+      "had_speech": true
+    },
+    {
+      "call_id": "call182",
+      "branch_id": "thrissur",
+      "caller_hash": "p71",
+      "at": "2027-04-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.6
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.4,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 43,
+      "had_speech": true
+    },
+    {
+      "call_id": "call183",
+      "branch_id": "kochi",
+      "caller_hash": "p75",
+      "at": "2027-04-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 220,
+      "had_speech": true
+    },
+    {
+      "call_id": "call184",
+      "branch_id": "chennai",
+      "caller_hash": "p41",
+      "at": "2027-04-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.7,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 92,
+      "had_speech": true
+    },
+    {
+      "call_id": "call185",
+      "branch_id": "aluva",
+      "caller_hash": "p59",
+      "at": "2027-04-16T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 217,
+      "had_speech": true
+    },
+    {
+      "call_id": "call186",
+      "branch_id": "kochi",
+      "caller_hash": "p71",
+      "at": "2027-04-18T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 1
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 170,
+      "had_speech": true
+    },
+    {
+      "call_id": "call187",
+      "branch_id": "thrissur",
+      "caller_hash": "p18",
+      "at": "2027-04-20T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.8,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 193,
+      "had_speech": true
+    },
+    {
+      "call_id": "call188",
+      "branch_id": "chennai",
+      "caller_hash": "p50",
+      "at": "2027-04-22T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 0.8
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.5,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 43,
+      "had_speech": true
+    },
+    {
+      "call_id": "call189",
+      "branch_id": "chennai",
+      "caller_hash": "p27",
+      "at": "2027-04-24T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.4,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.8,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 102,
+      "had_speech": true
+    },
+    {
+      "call_id": "call190",
+      "branch_id": "thrissur",
+      "caller_hash": "p88",
+      "at": "2027-04-26T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 0.8
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 130,
+      "had_speech": true
+    },
+    {
+      "call_id": "call191",
+      "branch_id": "chennai",
+      "caller_hash": "p54",
+      "at": "2027-04-28T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 1,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 3,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 134,
+      "had_speech": true
+    },
+    {
+      "call_id": "call192",
+      "branch_id": "kochi",
+      "caller_hash": "p74",
+      "at": "2027-04-30T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "timeliness",
+          "intensity": 0.8,
+          "confidence": 1
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "price",
+          "intensity": 0.9,
+          "confidence": 1
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 104,
+      "had_speech": true
+    },
+    {
+      "call_id": "call193",
+      "branch_id": "kochi",
+      "caller_hash": "p48",
+      "at": "2027-05-02T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        },
+        {
+          "kind": "liked",
+          "aspect": "price",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 106,
+      "had_speech": true
+    },
+    {
+      "call_id": "call194",
+      "branch_id": "thrissur",
+      "caller_hash": "p14",
+      "at": "2027-05-04T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "quality",
+          "intensity": 0.3,
+          "confidence": 0.6
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 50,
+      "had_speech": true
+    },
+    {
+      "call_id": "call195",
+      "branch_id": "kochi",
+      "caller_hash": "p16",
+      "at": "2027-05-06T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 1,
+          "confidence": 1
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 121,
+      "had_speech": true
+    },
+    {
+      "call_id": "call196",
+      "branch_id": "kochi",
+      "caller_hash": "p84",
+      "at": "2027-05-08T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 5,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 107,
+      "had_speech": true
+    },
+    {
+      "call_id": "call197",
+      "branch_id": "aluva",
+      "caller_hash": "p30",
+      "at": "2027-05-10T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.9
+        },
+        {
+          "kind": "disliked",
+          "aspect": "price",
+          "intensity": 0.6,
+          "confidence": 0.9
+        }
+      ],
+      "rating": 2,
+      "rating_confidence": 0.9,
+      "rated_by": "fixture",
+      "call_seconds": 134,
+      "had_speech": true
+    },
+    {
+      "call_id": "call198",
+      "branch_id": "aluva",
+      "caller_hash": "p66",
+      "at": "2027-05-12T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "disliked",
+          "aspect": "staff",
+          "intensity": 0.4,
+          "confidence": 0.6
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.4,
+          "confidence": 0.7
+        },
+        {
+          "kind": "suggestion",
+          "aspect": "quality",
+          "intensity": 0.9,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 4,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 161,
+      "had_speech": true
+    },
+    {
+      "call_id": "call199",
+      "branch_id": "chennai",
+      "caller_hash": "p56",
+      "at": "2027-05-14T00:00:00Z",
+      "opinions": [
+        {
+          "kind": "liked",
+          "aspect": "staff",
+          "intensity": 0.3,
+          "confidence": 0.7
+        },
+        {
+          "kind": "disliked",
+          "aspect": "timeliness",
+          "intensity": 0.3,
+          "confidence": 0.8
+        }
+      ],
+      "rating": 1,
+      "rating_confidence": 0.7,
+      "rated_by": "fixture",
+      "call_seconds": 111,
+      "had_speech": true
+    }
+  ]
+}

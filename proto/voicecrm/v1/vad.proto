@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/audio.proto";
+
+service VadService {
+  rpc Stream(stream StreamRequest) returns (stream StreamResponse);
+}
+
+message StreamRequest {
+  AudioChunk chunk = 1;
+}
+
+message StreamResponse {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_SPEECH_START = 1;
+    KIND_SPEECH_END = 2;
+  }
+  Kind kind = 1;
+  float probability = 2;
+  uint64 t_ms = 3;
+}

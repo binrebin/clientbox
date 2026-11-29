@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/audio.proto";
+
+service LidService {
+  rpc Detect(DetectRequest) returns (DetectResponse);
+}
+
+message DetectRequest {
+  AudioClip clip = 1;
+}
+
+message LanguageScore {
+  string lang = 1; // BCP-47
+  float score = 2;
+}
+
+message DetectResponse {
+  repeated LanguageScore top = 1; // sorted, best first
+}

@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+// What a caller said about a shop, extracted from the caller's own words.
+
+enum OpinionKind {
+  OPINION_KIND_UNSPECIFIED = 0;
+  OPINION_KIND_LIKED = 1;
+  OPINION_KIND_DISLIKED = 2;
+  OPINION_KIND_SUGGESTION = 3;
+}
+
+enum Aspect {
+  ASPECT_UNSPECIFIED = 0;
+  ASPECT_SERVICE = 1;
+  ASPECT_STAFF = 2;
+  ASPECT_PRICE = 3;
+  ASPECT_QUALITY = 4;
+  ASPECT_TIMELINESS = 5;
+  ASPECT_DELIVERY = 6;
+  ASPECT_STOCK = 7;
+  ASPECT_HOURS = 8;
+  ASPECT_CLEANLINESS = 9;
+  ASPECT_OTHER = 10;
+}
+
+message Opinion {
+  OpinionKind kind = 1;
+  Aspect aspect = 2;
+  float intensity = 3; // 0..1, how strongly it was said
+  float confidence = 4; // 0..1, how sure the extractor is
+  // Short owner-only phrase. It must not name or identify the caller.
+  string detail = 5;
+}

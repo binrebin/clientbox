@@ -1,0 +1,71 @@
+{
+  "ratings": {
+    "aluva": {
+      "rating": 3.4261280967512016,
+      "votes": 50,
+      "distribution": [
+        7,
+        3,
+        11,
+        7,
+        22
+      ]
+    },
+    "chennai": {
+      "rating": 3.0353599358437298,
+      "votes": 39,
+      "distribution": [
+        9,
+        7,
+        8,
+        8,
+        7
+      ]
+    },
+    "kochi": {
+      "rating": 3.0981196601209073,
+      "votes": 40,
+      "distribution": [
+        7,
+        7,
+        10,
+        13,
+        3
+      ]
+    },
+    "quiet": {
+      "rating": null,
+      "votes": 3,
+      "distribution": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    "thrissur": {
+      "rating": 2.9503331516593647,
+      "votes": 38,
+      "distribution": [
+        10,
+        6,
+        11,
+        5,
+        6
+      ]
+    }
+  },
+  "excluded_by_reason": {
+    "call_too_short": 1,
+    "no_caller_id": 1,
+    "no_opinion": 1,
+    "no_speech": 1,
+    "staff_number": 1
+  },
+  "flags_by_rule": {
+    "burst_of_new_callers": 12,
+    "suspect_number": 1,
+    "top_praise_across_one_owner": 3
+  }
+}

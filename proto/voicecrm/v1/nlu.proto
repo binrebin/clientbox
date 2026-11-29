@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/feedback.proto";
+
+service NluService {
+  rpc Analyze(AnalyzeRequest) returns (AnalyzeResponse);
+  rpc ExtractFeedback(ExtractFeedbackRequest) returns (ExtractFeedbackResponse);
+}
+
+enum Intent {
+  INTENT_UNSPECIFIED = 0;
+  INTENT_ENQUIRY = 1;
+  INTENT_COMPLAINT = 2;
+  INTENT_FEEDBACK = 3;
+  INTENT_SERVICE_REQUEST = 4;
+  INTENT_WANTS_PERSON = 5;
+}
+
+message AnalyzeRequest {
+  string text = 1;
+  string lang = 2;
+}
+
+message Entity {
+  string type = 1; // product, date, phone, number, rating
+  string value = 2; // normalised
+  string surface = 3; // as spoken
+}
+
+message AnalyzeResponse {
+  Intent intent = 1;
+  float intent_confidence = 2;
+  float sentiment = 3; // -1..1
+  float anger = 4; // 0..1
+  repeated Entity entities = 5;
+  string normalized_text = 6;
+}
+
+message ExtractFeedbackRequest {
+  string transcript = 1; // the caller's words only, never the agent's prompts
+  string lang = 2;
+}
+
+message ExtractFeedbackResponse {
+  repeated Opinion opinions = 1;
+  uint32 rating = 2; // 1..5; 0 when the caller expressed no opinion
+  float rating_confidence = 3;
+  string rated_by = 4; // model and prompt version, kept for audit
+  uint32 input_tokens = 5; // for the per-call cost ledger
+  uint32 output_tokens = 6;
+}

@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+import "voicecrm/v1/audio.proto";
+
+service CallControlService {
+  rpc Open(stream OpenRequest) returns (stream OpenResponse);
+}
+
+message CallStart {
+  string call_id = 1;
+  string dialed_number = 2; // platform DID, used for vendor routing
+  string caller_number = 3; // may be empty when caller ID is withheld
+}
+
+message OpenRequest {
+  oneof event {
+    CallStart start = 1;
+    AudioChunk audio = 2;
+    DtmfEvent dtmf = 3;
+    bool hangup = 4;
+  }
+}
+
+message CollectDtmf {
+  uint32 max_digits = 1;
+  uint32 timeout_ms = 2;
+}
+
+message OpenResponse {
+  oneof command {
+    AudioChunk play = 1;
+    bool stop_playback = 2; // barge-in
+    CollectDtmf collect_dtmf = 3;
+    bool hangup = 4;
+  }
+}

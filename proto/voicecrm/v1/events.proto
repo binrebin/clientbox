@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+// Payloads published on NATS JetStream. Consumers are idempotent on call_id.
+
+message CallStarted {
+  string call_id = 1;
+  string vendor_id = 2;
+  string branch_id = 3;
+  uint64 at_ms = 4;
+}
+
+message TurnCompleted {
+  string call_id = 1;
+  uint32 turn = 2;
+}
+
+message CallEnded {
+  string call_id = 1;
+  string vendor_id = 2;
+  uint32 duration_seconds = 3;
+  string outcome = 4;
+}
+
+message TicketCreated {
+  string call_id = 1;
+  string ticket_id = 2;
+  bool priority = 3;
+}
+
+message ReviewSignalRecorded {
+  string call_id = 1;
+  string branch_id = 2;
+}
+
+message RatingUpdated {
+  string branch_id = 1;
+}
+
+message VendorNotify {
+  string vendor_id = 1;
+  string item_id = 2;
+  bool urgent = 3;
+  string audio_uri = 4;
+}

@@ -1,0 +1,11 @@
+.git
+.bin
+.env
+**/node_modules
+**/.next
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+models/**/*.onnx
+models/**/*.data
