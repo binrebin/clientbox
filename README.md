@@ -12,7 +12,7 @@
 **Contents:** [What it is](#what-it-is) · [Why](#why) · [How ratings work](#how-ratings-work) ·
 [Architecture](#architecture) · [Project status](#project-status) · [How we build it](#how-we-build-it) ·
 [Run it](#run-it) · [Keys and settings](#keys-and-settings) · [Web interfaces and ports](#web-interfaces-and-ports) ·
-[Test it](#test-it) · [Troubleshooting](#troubleshooting) · [Security](#security-and-privacy) · [Docs](#documentation)
+[Test it](#test-it) · [Troubleshooting](#troubleshooting) · [Security](#security-and-privacy) · [Docs](#documentation) · [Licence](#licence)
 
 ---
 
@@ -109,7 +109,7 @@ flowchart TB
 | Services | Go, gRPC, Protocol Buffers (`buf`) |
 | Language processing | Python gRPC servers. ONNX Runtime is planned; the Haiku rater is a hosted exception. |
 | Data | Postgres 16 with row-level security. Redis, NATS and S3-style storage run locally but **no service uses them yet**. |
-| Web | React 19, Next.js 16, MapLibre with OpenStreetMap tiles |
+| Web | React 19, Next.js 16, Tailwind CSS 4, MapLibre with OpenStreetMap tiles. Shared theme, components and SVG icons in `web/ui` |
 | Deploy | Docker Compose (local), Helm (cloud, not yet installed on a cluster) |
 
 ```text
@@ -319,7 +319,8 @@ temporary credentials. Never commit keys. In the cloud, use an IAM role.
 | QR scan link | <http://localhost:3000/q/demo2kc> | Redirects to the call page |
 | Manual test page | <http://localhost:3000/test> | **404 unless enabled** |
 | AI and search files | `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Crawling is blocked by default |
-| **Shop-owner app** | <http://localhost:3001> | Placeholder |
+| **Shop-owner app** | <http://localhost:3001> | Dashboard preview with made-up sample data; not connected |
+| Design system | <http://localhost:3001/design> | Colours, gradients, type, components and all icons |
 | Jaeger | <http://localhost:16686> | Tracing UI; services send no traces yet |
 
 | Service | HTTP health | gRPC | `.env` port variables |
@@ -483,4 +484,8 @@ With the keyword fake, expect 5 votes and a rating of about 3.7. These ratings d
 | [docs/adr/](docs/adr/) | Decision records. 0011 replaces 0002 and 0010; 0012 changes how 0011 computes the score. |
 | [proto/voicecrm/v1/](proto/voicecrm/v1/) | API contracts |
 
-**Licence:** no licence file has been added yet.
+## Licence
+
+**Copyright © 2026 binrebin. All rights reserved.** This is proprietary software, not open source. The code is
+public to read, but using, changing, sharing or hosting it needs written permission. Third-party libraries, models
+and map data keep their own licences. See [LICENSE](LICENSE).

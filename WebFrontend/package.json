@@ -1,0 +1,17 @@
+{
+  "name": "voicecrm-web",
+  "private": true,
+  "workspaces": [
+    "ui",
+    "catalog",
+    "vendor"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

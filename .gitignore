@@ -9,8 +9,20 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 # model weights and call audio never go into git
-models/**/*.onnx
-models/**/*.data
+Backend/models/**/*.onnx
+Backend/models/**/*.data
 *.wav
 !**/testdata/**/*.wav
-eval/reports/
+Backend/eval/reports/
+
+# Android and Apple build output
+Android/.gradle/
+Android/**/build/
+Android/local.properties
+Android/.kotlin/
+Apple/.build/
+Apple/**/xcuserdata/
+Apple/**/DerivedData/
+
+# investor material: the repository is public
+pitch/

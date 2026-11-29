@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "../../ui/theme.css";
+@source "../../ui/src";
+
+/* App-specific pieces that are not utilities. */
+@layer components {
+  .map { @apply h-[26rem] w-full overflow-hidden rounded-card border border-line shadow-soft; }
+  .qr svg { display: block; width: 100%; height: auto; }
+  .maplibregl-popup-content { @apply rounded-xl font-sans font-bold shadow-lift; }
+}

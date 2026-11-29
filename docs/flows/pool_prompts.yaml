@@ -1,0 +1,20 @@
+# Prompts for the number pool (ADR 0014). Pre-rendered to audio per language.
+# hi, ta and ml are not written yet: they need native speakers, not machine translation.
+pool.scan_and_call:
+  used_when: a call reaches a pool number that is not linked to a shop, or while its linked call is in progress
+  en: "Please scan the ClientBox QR code at the shop and call again."
+  hi: null
+  ta: null
+  ml: null
+
+# Shown on the call page, not spoken.
+page.dial_within:
+  en: "Start your call within 30 seconds."
+  hi: null
+  ta: null
+  ml: null
+page.link_expired:
+  en: "Time is up. Tap Call again to get a number."
+  hi: null
+  ta: null
+  ml: null

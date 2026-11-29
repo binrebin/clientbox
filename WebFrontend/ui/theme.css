@@ -1,0 +1,183 @@
+/*
+ * ClientBox design theme (Tailwind CSS v4).
+ * Palette taken from the "Udeo" poster: a pastel aurora background
+ * (lemon top-left, lime and mint down the left, sky to the right, near-white
+ * centre), deep indigo headings and badge, and a warm gold-to-plum gradient on
+ * buttons and the logo.
+ *
+ * Relationships kept from the poster:
+ *   aurora   -> page backgrounds and hero panels
+ *   indigo   -> headings, primary text, the brand badge
+ *   sunrise  -> brand mark, highlights, rings and borders (decorative only)
+ *   ember    -> the same gold-to-plum order, deepened so white text passes WCAG AA
+ * Import after `@import "tailwindcss";`.
+ */
+
+@theme {
+  /* Raw palette sampled from the image */
+  --color-lemon-200: #f7f6c4;
+  --color-lemon-300: #f3f191;
+  --color-lime-200: #d3ebc6;
+  --color-lime-300: #add79b;
+  --color-mint-200: #bfe6da;
+  --color-mint-300: #8fd3c0;
+  --color-mint-400: #6ec6af;
+  --color-mint-600: #2f7f6c;
+  --color-mint-700: #1f6b5a;
+  --color-sky-100: #e4f4fb;
+  --color-sky-200: #cdebf8;
+  --color-sky-300: #b8e4f6;
+  --color-sky-400: #7ccbeb;
+  --color-mist: #f4faf3;
+
+  --color-sun-100: #fff2d6;
+  --color-sun-300: #fbd27a;
+  --color-sun-400: #f7bb43;
+  --color-sun-500: #e0a465;
+  --color-clay-400: #c58881;
+  --color-plum-300: #d8b0d2;
+  --color-plum-400: #ab6e94;
+  --color-plum-500: #a0619c;
+  --color-plum-600: #9556a2;
+  --color-plum-700: #7a3f88;
+  --color-ember-600: #a8571f;
+  --color-ember-700: #a24a6e;
+
+  --color-indigo-50: #eef0fa;
+  --color-indigo-100: #dde2f4;
+  --color-indigo-200: #b9c3e6;
+  --color-indigo-400: #426eb6;
+  --color-indigo-500: #3c60ad;
+  --color-indigo-600: #3550a2;
+  --color-indigo-700: #29348f;
+  --color-indigo-800: #26256b;
+  --color-indigo-900: #221c59;
+  --color-indigo-950: #13103a;
+
+  --color-danger-50: #fdecec;
+  --color-danger-600: #b4232f;
+  --color-danger-700: #8f1b25;
+  --color-warning-50: #fff4dc;
+  --color-warning-700: #8a5a00;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Devanagari", sans-serif;
+  --font-display: ui-rounded, "SF Pro Rounded", "Nunito", var(--font-sans);
+
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgb(19 16 58 / 0.06), 0 8px 24px -8px rgb(19 16 58 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(19 16 58 / 0.06), 0 20px 40px -16px rgb(19 16 58 / 0.28);
+  --shadow-glow: 0 10px 30px -10px rgb(149 86 162 / 0.55);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Semantic colours. They change for dark mode, so utilities read the variables. */
+:root {
+  --cb-canvas: #fbfdf9;
+  --cb-surface: #ffffff;
+  --cb-surface-muted: #f3f7f4;
+  --cb-ink: #13103a;
+  --cb-ink-soft: #46507a;
+  --cb-line: #e1e8e3;
+  --cb-link: #3550a2;
+  --cb-aurora-a: rgb(243 241 145 / 0.9);
+  --cb-aurora-b: rgb(110 198 175 / 0.6);
+  --cb-aurora-c: rgb(184 228 246 / 0.95);
+  --cb-aurora-mid: #f4faf3;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cb-canvas: #0d0b26;
+    --cb-surface: #17143a;
+    --cb-surface-muted: #1e1b47;
+    --cb-ink: #f2f3fb;
+    --cb-ink-soft: #b9bfdd;
+    --cb-line: #2e2a5e;
+    --cb-link: #9fb6ec;
+    --cb-aurora-a: rgb(247 187 67 / 0.16);
+    --cb-aurora-b: rgb(110 198 175 / 0.16);
+    --cb-aurora-c: rgb(124 203 235 / 0.18);
+    --cb-aurora-mid: #0d0b26;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--cb-canvas);
+  --color-surface: var(--cb-surface);
+  --color-surface-muted: var(--cb-surface-muted);
+  --color-ink: var(--cb-ink);
+  --color-ink-soft: var(--cb-ink-soft);
+  --color-line: var(--cb-line);
+  --color-link: var(--cb-link);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply min-h-dvh bg-canvas font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3 { @apply font-display font-extrabold tracking-tight text-balance; }
+  a { @apply text-link underline-offset-4; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-plum-500; }
+  ::selection { @apply bg-sun-300 text-indigo-950; }
+}
+
+/* Gradients from the poster, as utilities: bg-aurora, bg-sunrise, bg-ember, bg-indigo-deep, text-gradient-indigo */
+@utility bg-aurora {
+  background-color: var(--cb-aurora-mid);
+  background-image:
+    radial-gradient(60% 55% at 0% 0%, var(--cb-aurora-a), transparent 70%),
+    radial-gradient(55% 60% at 0% 100%, var(--cb-aurora-b), transparent 70%),
+    radial-gradient(60% 70% at 100% 55%, var(--cb-aurora-c), transparent 70%);
+}
+@utility bg-sunrise {
+  background-image: linear-gradient(100deg, #f7bb43 0%, #e0a465 25%, #c58881 50%, #a0619c 75%, #9556a2 100%);
+}
+@utility bg-ember {
+  background-image: linear-gradient(100deg, #a8571f 0%, #a24a6e 50%, #7a3f88 100%);
+}
+@utility bg-indigo-deep {
+  background-image: linear-gradient(135deg, #221c59 0%, #29348f 55%, #3c60ad 100%);
+}
+@utility text-gradient-indigo {
+  background-image: linear-gradient(90deg, #221c59 0%, #29348f 50%, #3c60ad 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  @media (prefers-color-scheme: dark) {
+    background-image: linear-gradient(90deg, #f2f3fb 0%, #b9c3e6 60%, #7ccbeb 100%);
+  }
+}
+@utility text-gradient-sunrise {
+  background-image: linear-gradient(90deg, #f7bb43, #e0a465, #c58881, #a0619c, #9556a2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* A one-pixel gradient border around rounded shapes, like the poster's buttons. */
+@utility ring-sunrise {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(var(--cb-surface), var(--cb-surface)),
+    linear-gradient(100deg, #f7bb43, #c58881, #9556a2);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+@utility glass {
+  background-color: color-mix(in oklab, var(--cb-surface) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

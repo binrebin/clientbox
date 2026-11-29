@@ -1,0 +1,12 @@
+{
+  "name": "@clientbox/ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ClientBox design theme: Tailwind tokens, SVG icons and UI components",
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./icons": "./src/icons.tsx",
+    "./components": "./src/components.tsx"
+  },
+  "peerDependencies": { "react": ">=19" }
+}

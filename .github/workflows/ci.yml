@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version-file: web/.nvmrc}
+        with: {node-version-file: WebFrontend/.nvmrc}
       - run: make test-web build-web
 
   proto:
@@ -42,14 +42,14 @@ jobs:
       - name: Generated code is current
         run: |
           make proto
-          git diff --exit-code -- gen ml/common/gen
-          test -z "$(git status --porcelain -- gen ml/common/gen)"
+          git diff --exit-code -- Backend/gen Backend/ml/common/gen
+          test -z "$(git status --porcelain -- Backend/gen Backend/ml/common/gen)"
       - name: No breaking proto changes
         if: github.event_name == 'pull_request'
         run: |
           base="origin/${{ github.base_ref }}"
-          if git cat-file -e "$base:buf.yaml" 2>/dev/null; then
-            go run github.com/bufbuild/buf/cmd/buf@v1.57.2 breaking --against ".git#ref=$(git rev-parse "$base")"
+          if git cat-file -e "$base:Backend/buf.yaml" 2>/dev/null; then
+            cd Backend && go run github.com/bufbuild/buf/cmd/buf@v1.57.2 breaking --against "../.git#ref=$(git rev-parse "$base"),subdir=Backend"
           else
             echo "base branch has no protos yet; skipping"
           fi

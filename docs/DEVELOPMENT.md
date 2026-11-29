@@ -86,6 +86,10 @@ Prefix the command with `AWS_PROFILE=<name>` to choose a profile. A failure show
 | `AccessDeniedException` | signed in, but not allowed: check the policy and Bedrock model access |
 | `ThrottlingException` | rate limit; wait and retry |
 
+## Number pool
+`CallRoutingService` on the CRM gRPC port (9083): `AddPoolNumbers`, `ReserveNumber`, `RouteCall`, `EndCall`,
+`GetPoolStats`. Rules are in ADR 0014. Not yet called by the call page or a telephony gateway.
+
 ## CRM and database
 CRM gRPC is on `127.0.0.1:9083` (`proto/voicecrm/v1/crm.proto`), unauthenticated. `crm-migrate` and
 `reviews-migrate` apply the schema before the services start. Services log in as restricted users and refuse

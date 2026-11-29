@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package voicecrm.v1;
+
+option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
+
+// Lends pool numbers to shops one call at a time (ADR 0014). No authentication
+// yet: keep it on the private network. The public call page reaches it only
+// through a server.
+service CallRoutingService {
+  // A customer tapped Call on a shop's QR page.
+  rpc ReserveNumber(ReserveNumberRequest) returns (ReserveNumberResponse);
+  // The telephony gateway asks where an incoming call goes.
+  rpc RouteCall(RouteCallRequest) returns (RouteCallResponse);
+  rpc EndCall(EndCallRequest) returns (EndCallResponse);
+  rpc AddPoolNumbers(AddPoolNumbersRequest) returns (AddPoolNumbersResponse);
+  rpc GetPoolStats(GetPoolStatsRequest) returns (GetPoolStatsResponse);
+}
+
+message ReserveNumberRequest {
+  string branch_id = 1;
+  // A random ID the call page keeps in a cookie; only its hash is stored.
+  string client_key = 2;
+}
+
+message ReserveNumberResponse {
+  string number = 1;
+  uint64 expires_at_ms = 2; // the link is withdrawn at this time (35 s)
+  uint64 dial_by_ms = 3; // the page asks the customer to start the call by this time (30 s)
+  uint32 dial_within_seconds = 4;
+}
+
+message RouteCallRequest {
+  string pool_number = 1;
+  string caller_number = 2; // empty when withheld
+}
+
+message RouteCallResponse {
+  bool matched = 1;
+  string vendor_id = 2;
+  string branch_id = 3;
+  reserved 4;
+  // Pass to EndCall. Zero when not matched.
+  uint64 call_id = 5;
+  // When not matched: not_linked, line_busy or unknown_number.
+  string reason = 6;
+  // When not matched: the cached prompt to play before hanging up
+  // ("Scan the ClientBox QR code and call"). See docs/flows/pool_prompts.yaml.
+  string prompt_key = 7;
+}
+
+message EndCallRequest {
+  string pool_number = 1;
+  reserved 2;
+  uint64 call_id = 3; // from RouteCall; ending a rejected call changes nothing
+}
+
+message EndCallResponse {}
+
+message AddPoolNumbersRequest {
+  repeated string numbers = 1;
+}
+
+message AddPoolNumbersResponse {}
+
+message GetPoolStatsRequest {}
+
+message GetPoolStatsResponse {
+  uint32 total = 1;
+  uint32 free = 2;
+  uint32 reserved = 3;
+  uint32 in_call = 4;
+  uint32 retired = 5;
+}
