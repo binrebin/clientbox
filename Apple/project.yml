@@ -1,0 +1,48 @@
+# XcodeGen project description. Run `xcodegen generate` on a Mac to create GloveBox.xcodeproj.
+name: GloveBox
+options:
+  bundleIdPrefix: com.bytetale
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # The web domain printed on QR stickers. The default can never resolve,
+    # so no real site is claimed by accident.
+    GLOVEBOX_HOST: glovebox.invalid
+packages:
+  GloveBoxCore:
+    path: GloveBoxCore
+targets:
+  GloveBox:
+    type: application
+    platform: iOS
+    sources: [GloveBox]
+    dependencies:
+      - package: GloveBoxCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bytetale.glovebox
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: GloveBox/Info.plist
+      properties:
+        CFBundleDisplayName: GloveBox
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        NSCameraUsageDescription: The camera reads the QR code at a shop.
+        NSMicrophoneUsageDescription: The microphone records a voice message you choose to leave for a shop.
+        NSLocationWhenInUseUsageDescription: Your location sorts shops by distance. It stays on your phone.
+        # The "Call with the Apple app" button on the web page: glovebox://q/CODE
+        CFBundleURLTypes:
+          - CFBundleURLName: com.bytetale.glovebox
+            CFBundleURLSchemes: [glovebox]
+    entitlements:
+      path: GloveBox/GloveBox.entitlements
+      properties:
+        # Universal links. Needs a paid developer team and the domain's association file.
+        com.apple.developer.associated-domains:
+          - applinks:$(GLOVEBOX_HOST)

@@ -204,7 +204,7 @@ type RouteCallResponse struct {
 	// When not matched: not_linked, line_busy or unknown_number.
 	Reason string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
 	// When not matched: the cached prompt to play before hanging up
-	// ("Scan the ClientBox QR code and call"). See docs/flows/pool_prompts.yaml.
+	// ("Scan the GloveBox QR code and call"). See docs/flows/pool_prompts.yaml.
 	PromptKey     string `protobuf:"bytes,7,opt,name=prompt_key,json=promptKey,proto3" json:"prompt_key,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

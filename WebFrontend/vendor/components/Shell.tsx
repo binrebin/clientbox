@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Badge, Icon, type IconName, Logo } from "@clientbox/ui/components";
+import { Badge, Icon, type IconName, Logo } from "@glovebox/ui/components";
 
 const NAV: { label: string; icon: IconName; href?: string }[] = [
   { label: "Dashboard", icon: "home", href: "/" },

@@ -1,0 +1,36 @@
+"""Draft 3, "How Is Meena's Shop?" (SCRIPT_v3.md): lines, cast voices and slot timings."""
+N = 'NARRATOR'
+SCENES = [
+ (0, 13, [('a', N, "People step out to explore. They want the best tea, the best tailor, the best place to buy a mixer.", None),
+          ('neha', 'NEHA', "Where's the best tea around here?", None)]),
+ (13, 26, [('a', N, "There are stars everywhere. But how old are they?", None),
+           ('b', N, "Where is the review you can trust, one that lets old opinions fade with time?", None)]),
+ (26, 42, [('a', N, "With GloveBox, you just talk.", None),
+           ('b', N, "Scan the shop's QR code, then call from the web page or the app, through a planned shared number.", None),
+           ('c', N, "The app can record a voice message too.", None)]),
+ (42, 74, [('greet', 'AGENT', "നമസ്കാരം, ഇത് ഗ്ലവ്ബോക്സ്. ഈ കോൾ റെക്കോർഡ് ചെയ്യുന്നുണ്ട്.",
+            "നമസ്കാരം, ഇത് ഗ്ലവ്ബോക്സ്. ഈ കോൾ റെക്കോർഡ് ചെയ്യുന്നുണ്ട്.\nHello, this is GloveBox. This call is recorded."),
+           ('ask', 'AGENT', "എങ്ങനെയുണ്ട് മീനയുടെ ഷോപ്പ്?",
+            "എങ്ങനെയുണ്ട് മീനയുടെ ഷോപ്പ്?\nHow is Meena's shop?"),
+           ('reply', 'RAVI', "ഞാൻ അവിടുന്ന് ഒരു മിക്സി വാങ്ങി. അത് നല്ലതായിരുന്നു. പക്ഷേ ഡെലിവറി കുറച്ചുകൂടി നന്നാക്കണം.",
+            "ഞാൻ അവിടുന്ന് ഒരു മിക്സി വാങ്ങി. അത് നല്ലതായിരുന്നു. പക്ഷേ ഡെലിവറി കുറച്ചുകൂടി നന്നാക്കണം.\nI bought a mixer there. It was good. But the delivery should be better."),
+           ('thanks', 'AGENT', "നന്ദി!", "നന്ദി!\nThank you!"),
+           ('a', N, "No forms. No star buttons. One simple question, and you answer in your own words.", None),
+           ('b', N, "The goal is any Indian language.", None)]),
+ (74, 93, [('a', N, "Your speech is turned into text.", None),
+            ('b', N, "GloveBox's AI reads it, finds what you liked and what could be better, and marks a score from one to five.", None),
+            ('c', N, "You never have to choose a number.", None)]),
+ (93, 117, [('a', N, "Then Meena hears a short summary, without the caller's name or number.", None),
+             ('b', N, "It can play on a soundbox, or arrive as a WhatsApp audio message.", None),
+             ('box', 'SOUNDBOX', "പുതിയൊരു അഭിപ്രായം. ഇഷ്ടപ്പെട്ടത്: മിക്സി. നിർദ്ദേശം: ഡെലിവറി മെച്ചപ്പെടുത്തുക.",
+              "പുതിയൊരു അഭിപ്രായം. ഇഷ്ടപ്പെട്ടത്: മിക്സി. നിർദ്ദേശം: ഡെലിവറി മെച്ചപ്പെടുത്തുക.\nNew feedback. Liked: the mixer. Suggestion: improve delivery."),
+             ('c', N, "She learns what to improve, while she keeps serving customers.", None)]),
+ (117, 137, [('a', N, "One number gets one vote per shop, and your newer calls count more.", None),
+             ('b', N, "A recent score, where all older calls fade, is planned.", None),
+             ('c', N, "The public rating appears only after five different callers share an opinion.", None)]),
+ (137, 145, [('a', N, "So when you go exploring, find shops on the website, or nearby in the app.", None)]),
+ (145, 157, [('a', N, "Your voice. Their growth.", None),
+             ('b', N, "GloveBox: let your work be your marketing.", None)]),
+]
+LEAD = [.8, .6, .6, .8, .8, .6, .8, .6, .5]
+CAST = {'NARRATOR': 'Thoma', 'NEHA': 'Sneha', 'AGENT': 'Anju', 'RAVI': 'Harish', 'SOUNDBOX': 'Anjali'}

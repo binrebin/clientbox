@@ -2,6 +2,9 @@
 
 Status: draft v1 · 2026-11-29 · Sources: `PROMPT.md`, `README.md`, plus the review-platform idea.
 
+> **Folder layout changed** ([ADR 0015](adr/0015-layout-and-phone-apps.md)). Where this plan says `proto/`, `gen/`, `libs/`,
+> `services/`, `ml/`, `models/`, `scripts/` or `eval/`, look inside `Backend/`. `web/` is now `WebFrontend/`.
+
 ## 0. Decisions recorded
 
 | # | Question | Decision |
@@ -304,7 +307,7 @@ Sticker in the shop ─► QR: https://<site>/q/{code}
 - **Printing (M6, vendor app):** a downloadable A6 sticker (SVG/PDF) with the QR at error-correction level Q, the platform number printed in digits for callers who cannot scan, and a short "Scan to call and rate" line in the shop's languages.
 - **Tests:** unknown or malformed code → 404; redirect keeps the language and is not cached; the call page is `noindex`; shops without a number show no call button; later a decode test on the generated sticker.
 
-**Update (ADR 0014):** shops share a pool of about 1,000 numbers. A QR tap links the least recently used free number to that shop; the customer must start the call within 30 seconds (withdrawn at 35). The linked call holds the line; other calls hear "scan the ClientBox QR code and call". The link ends with the call. Built in `services/crm/internal/numberpool`; not yet connected to the call page or a telephony gateway.
+**Update (ADR 0014):** shops share a pool of about 1,000 numbers. A QR tap links the least recently used free number to that shop; the customer must start the call within 30 seconds (withdrawn at 35). The linked call holds the line; other calls hear "scan the GloveBox QR code and call". The link ends with the call. Built in `services/crm/internal/numberpool`; not yet connected to the call page or a telephony gateway.
 
 ### 7.8b Manual test page `/test`
 Off unless `TEST_PAGE_ENABLED=true` (otherwise 404), `noindex`, and disallowed in robots. It shows each shop's scan QR code, call-page links per language, service readiness and a manual checklist. With `TEST_CALL_NUMBER` set, call pages dial that number and say they are in test mode. The number comes only from server settings. Helm never sets these variables, so cloud deployments keep it off. As each milestone lands, extend the checklist; from M6 it covers the full call.

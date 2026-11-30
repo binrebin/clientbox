@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ButtonLink, Card, Eyebrow, IconBadge, type IconName, SectionHeading } from "@clientbox/ui/components";
+import { ButtonLink, Card, Eyebrow, IconBadge, type IconName, SectionHeading } from "@glovebox/ui/components";
 import { HeroArt } from "@/components/HeroArt";
 import { ShopCard } from "@/components/ShopCard";
 import { ShopMap } from "@/components/ShopMap";

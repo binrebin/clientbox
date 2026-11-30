@@ -1,8 +1,8 @@
 {
-  "name": "@clientbox/ui",
+  "name": "@glovebox/ui",
   "private": true,
   "version": "0.1.0",
-  "description": "ClientBox design theme: Tailwind tokens, SVG icons and UI components",
+  "description": "GloveBox design theme: Tailwind tokens, SVG icons and UI components",
   "exports": {
     "./theme.css": "./theme.css",
     "./icons": "./src/icons.tsx",

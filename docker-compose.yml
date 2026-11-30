@@ -190,6 +190,11 @@ services:
       SITE_URL: ${SITE_URL:-http://localhost:3000}
       SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
       MAP_TILE_URL: ${MAP_TILE_URL:-}
+      # Phone apps. Empty until the apps are signed and published.
+      ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
+      APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
+      ANDROID_STORE_URL: ${ANDROID_STORE_URL:-}
+      APPLE_STORE_URL: ${APPLE_STORE_URL:-}
       # Manual test page (/test). Off unless set in .env.
       TEST_PAGE_ENABLED: ${TEST_PAGE_ENABLED:-false}
       TEST_CALL_NUMBER: ${TEST_CALL_NUMBER:-}

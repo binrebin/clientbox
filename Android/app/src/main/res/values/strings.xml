@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GloveBox</string>
+
+    <string name="tab_scan">Scan</string>
+    <string name="tab_nearby">Shops</string>
+    <string name="back">Back</string>
+    <string name="sample_notice">Sample data. These shops and ratings are not real.</string>
+
+    <string name="scan_title">Scan the QR code at the shop</string>
+    <string name="scan_button">Scan QR code</string>
+    <string name="scan_unknown">This is not an active GloveBox QR code.</string>
+    <string name="scan_failed">The scanner could not start. It needs Google Play services. You can use your camera app instead.</string>
+
+    <string name="call_button">Call this shop</string>
+    <string name="call_unavailable">Calling is not available for this shop yet.</string>
+    <string name="call_failed">This device has no phone dialer.</string>
+    <string name="call_notice">This opens your phone\'s dialer. The call is recorded to help the shop serve you. What you say you liked or disliked may count toward the shop\'s public score. The shop owner hears your feedback without your name or number.</string>
+
+    <string name="voice_title">Voice message instead of a call</string>
+    <string name="voice_notice">Record up to 60 seconds. Test build: messages are not sent to the shop yet, and they do not change any rating.</string>
+    <string name="voice_record">Record a message</string>
+    <string name="voice_stop">Stop recording</string>
+    <string name="voice_recorded">Message recorded: %1$d seconds.</string>
+    <string name="voice_send">Send</string>
+    <string name="voice_delete">Delete</string>
+    <string name="voice_not_sent">Not sent. The GloveBox server cannot receive voice messages yet.</string>
+    <string name="voice_denied">Allow the microphone to record a voice message.</string>
+    <string name="voice_error">Recording failed. Try again.</string>
+
+    <string name="nearby_sort">Sort by distance from me</string>
+    <string name="nearby_denied">Without location access, shops are listed by name.</string>
+    <string name="nearby_no_fix">Your location is not available right now.</string>
+    <string name="distance_km">%1$.0f km away</string>
+    <string name="rating_value">%1$.1f out of 5, from %2$d callers</string>
+    <string name="rating_new">New: not enough ratings yet</string>
+</resources>

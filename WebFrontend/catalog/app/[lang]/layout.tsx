@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Alert, AuroraBackdrop, Icon, Logo, Pill } from "@clientbox/ui/components";
+import { Alert, AuroraBackdrop, Icon, Logo, Pill } from "@glovebox/ui/components";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, LOCALES } from "@/lib/i18n";
 import { website } from "@/lib/jsonld";

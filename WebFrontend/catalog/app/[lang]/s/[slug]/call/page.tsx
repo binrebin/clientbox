@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Alert, ButtonLink, Card, Icon, LogoMark } from "@clientbox/ui/components";
+import { Alert, ButtonLink, Card, Icon, LogoMark } from "@glovebox/ui/components";
+import { AppButtons } from "@/components/AppButtons";
+import { deviceKind } from "@/lib/applinks";
 import { isLocale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/messages";
 import { telHref } from "@/lib/qr";
 import { getShop } from "@/lib/shops";
+import { siteUrl } from "@/lib/site";
 import { testCallNumber } from "@/lib/testmode";
 
 // A scan landing page, not content: the shop page is the one to index.
@@ -15,6 +19,7 @@ export default async function CallPage({ params }: PageProps<"/[lang]/s/[slug]/c
   const shop = await getShop(slug);
   if (!isLocale(lang) || !shop) notFound();
   const m = MESSAGES[lang];
+  const device = deviceKind((await headers()).get("user-agent"));
   // In test mode a configured tester number replaces the shop's number, and the page says so.
   const testNumber = testCallNumber();
   const number = testNumber ?? shop.phone;
@@ -38,6 +43,7 @@ export default async function CallPage({ params }: PageProps<"/[lang]/s/[slug]/c
         ) : (
           <Alert tone="warning">{m.callUnavailable}</Alert>
         )}
+        <AppButtons code={shop.qrCode} device={device} fallbackUrl={`${siteUrl()}/${lang}/s/${slug}/call`} m={m} />
         <div className="flex gap-3 rounded-2xl bg-surface-muted p-4 text-left text-sm text-ink-soft">
           <Icon name="lock" className="mt-0.5 size-5 text-plum-600 dark:text-plum-300" />
           <p>{m.callNotice}</p>

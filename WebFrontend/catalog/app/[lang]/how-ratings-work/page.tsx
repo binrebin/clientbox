@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Accordion, Card, Eyebrow, type IconName, Steps } from "@clientbox/ui/components";
+import { Accordion, Card, Eyebrow, type IconName, Steps } from "@glovebox/ui/components";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale } from "@/lib/i18n";
 import { faqPage } from "@/lib/jsonld";

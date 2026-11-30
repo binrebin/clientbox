@@ -1,4 +1,4 @@
-import { Alert, Avatar, Badge, ButtonLink, Card, Icon, IconBadge, Progress, RatingStars, SectionHeading, Stat, Table } from "@clientbox/ui/components";
+import { Alert, Avatar, Badge, ButtonLink, Card, Icon, IconBadge, Progress, RatingStars, SectionHeading, Stat, Table } from "@glovebox/ui/components";
 
 // Preview only: every name and number on this page is made up. The owner app is planned for milestone M6.
 const SUMMARIES = [

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Alert, Badge, Card, Icon, IconBadge, Logo, SectionHeading } from "@clientbox/ui/components";
+import { Alert, Badge, Card, Icon, IconBadge, Logo, SectionHeading } from "@glovebox/ui/components";
 import { LOCALES } from "@/lib/i18n";
 import { qrSvg, scanUrl } from "@/lib/qrimage";
 import { listShops } from "@/lib/shops";

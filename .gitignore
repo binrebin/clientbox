@@ -20,7 +20,11 @@ Android/.gradle/
 Android/**/build/
 Android/local.properties
 Android/.kotlin/
-Apple/.build/
+Apple/**/.build/
+# generated from Apple/project.yml by XcodeGen
+Apple/GloveBox.xcodeproj/
+Apple/GloveBox/Info.plist
+Apple/GloveBox/GloveBox.entitlements
 Apple/**/xcuserdata/
 Apple/**/DerivedData/
 

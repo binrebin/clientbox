@@ -45,7 +45,7 @@ message RouteCallResponse {
   // When not matched: not_linked, line_busy or unknown_number.
   string reason = 6;
   // When not matched: the cached prompt to play before hanging up
-  // ("Scan the ClientBox QR code and call"). See docs/flows/pool_prompts.yaml.
+  // ("Scan the GloveBox QR code and call"). See docs/flows/pool_prompts.yaml.
   string prompt_key = 7;
 }
 

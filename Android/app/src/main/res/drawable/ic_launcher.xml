@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder launcher icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path android:fillColor="#29348F" android:pathData="M24,0a24,24 0,1 0,0.1 0z" />
+    <path android:fillColor="#F2B35D" android:pathData="M17,12L39,24L17,36z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M19,17a7,7 0,1 0,0.1 0z" />
+</vector>

@@ -1,4 +1,4 @@
-import { Icon, LogoMark, RatingStars } from "@clientbox/ui/components";
+import { Icon, LogoMark, RatingStars } from "@glovebox/ui/components";
 
 /** Decorative hero art: the poster's rounded "play" triangle with floating chips. */
 export function HeroArt() {

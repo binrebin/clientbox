@@ -3,8 +3,13 @@
 Stage: M0 scaffolding plus the reviews and CRM stubs (status: [STUB_STATUS.md](STUB_STATUS.md)). There is no call
 handling or on-server model inference yet. See [PLAN.md](PLAN.md).
 
+## Layout
+Server code is in `Backend/` (Go workspace, protos, Python pods, models, scripts), web apps in `WebFrontend/`,
+phone apps in `Android/` and `Apple/` ([ADR 0015](adr/0015-layout-and-phone-apps.md)). Run `make` from the
+project root. Paths such as `services/crm` in older notes are inside `Backend/`.
+
 ## Requirements
-Go 1.27, uv, Node 24 (`nvm use` in `web/`), Docker with Compose, GNU Make.
+Go 1.27, uv, Node 24 (`nvm use` in `WebFrontend/`), Docker with Compose, GNU Make.
 `buf`, Helm, kubeconform and staticcheck are fetched by `go run`; nothing else needs installing.
 
 ## Commands
@@ -14,7 +19,7 @@ Go 1.27, uv, Node 24 (`nvm use` in `web/`), Docker with Compose, GNU Make.
 | `make test` | Go, ML and web tests, plus the web type check |
 | `make lint` | proto, Go, Python and Helm checks |
 | `make build-web` | production builds of both web apps |
-| `make proto` | regenerate `gen/go` after editing `proto/` |
+| `make proto` | regenerate `Backend/gen/go` after editing `Backend/proto/` |
 | `make up` / `make down` | start or stop the local stack; `up` waits for health checks |
 
 Settings and host ports are in `.env.example`. If a port is taken, set it in `.env`.
@@ -26,10 +31,10 @@ ML pods use gRPC health checks and are not published to the host.
 
 ## Search indexing
 The catalog blocks all crawlers unless `SITE_INDEXABLE=true`, and stays blocked while
-`USING_SAMPLE_DATA` in `web/catalog/lib/shops.ts` is true. Before launch also:
+`USING_SAMPLE_DATA` in `WebFrontend/catalog/lib/shops.ts` is true. Before launch also:
 set `SITE_URL` to the real domain, choose a production tile provider, have native speakers
-review the hi, ta and ml text in `web/catalog/lib/messages.ts`, and check the crawler list in
-`web/catalog/lib/crawlers.ts`.
+review the hi, ta and ml text in `WebFrontend/catalog/lib/messages.ts`, and check the crawler list in
+`WebFrontend/catalog/lib/crawlers.ts`.
 
 ## QR scan-to-call
 `/q/<code>` redirects to the shop's call page. Try `/q/demo2kc`. Sample shops show no call button.
@@ -54,7 +59,7 @@ Run `make up`, open `<SITE_URL>/test`, and scan a QR code.
 This tests scan, redirect, call page and dialer. The platform does not answer calls yet.
 
 ## Reviews service
-gRPC on `127.0.0.1:9084` (`proto/voicecrm/v1/reviews.proto`), unauthenticated, stored in Postgres.
+gRPC on `127.0.0.1:9084` (`Backend/proto/voicecrm/v1/reviews.proto`), unauthenticated, stored in Postgres.
 `go test ./services/reviews/...` runs the unit, property and golden tests. After an intended change to the rating
 method, run `go test ./services/reviews/engine -run Golden -update` and review the diff of `testdata/`.
 
@@ -65,7 +70,7 @@ public after 5 distinct callers expressed an opinion. `FEEDBACK_BACKEND=fake` (d
 ### Running the Haiku rater (billed)
 Needs: access to Claude Haiku 4.5 enabled in the Bedrock console, and AWS credentials allowed to call
 `bedrock:InvokeModel` on the `in.` inference profile and the model in ap-south-1 and ap-south-2. Export temporary
-credentials in your shell; do not commit them. Then, from `ml/`:
+credentials in your shell; do not commit them. Then, from `Backend/ml/`:
 
 ```bash
 uv run python ../scripts/eval_feedback.py --backend bedrock --confirm-billing
@@ -91,7 +96,7 @@ Prefix the command with `AWS_PROFILE=<name>` to choose a profile. A failure show
 `GetPoolStats`. Rules are in ADR 0014. Not yet called by the call page or a telephony gateway.
 
 ## CRM and database
-CRM gRPC is on `127.0.0.1:9083` (`proto/voicecrm/v1/crm.proto`), unauthenticated. `crm-migrate` and
+CRM gRPC is on `127.0.0.1:9083` (`Backend/proto/voicecrm/v1/crm.proto`), unauthenticated. `crm-migrate` and
 `reviews-migrate` apply the schema before the services start. Services log in as restricted users and refuse
 superuser or table-owner connections. `make test-go` starts a throwaway Postgres in Docker; plain `go test` skips
 database tests. Compose has **local-only** encryption keys. In the cloud create the Secrets named in

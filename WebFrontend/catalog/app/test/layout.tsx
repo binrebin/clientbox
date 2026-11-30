@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { AuroraBackdrop } from "@clientbox/ui/components";
+import { AuroraBackdrop } from "@glovebox/ui/components";
 import "../globals.css";
 
 export const metadata: Metadata = { title: "Manual test", robots: { index: false, follow: false } };

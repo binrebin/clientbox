@@ -1,4 +1,4 @@
-// ClientBox SVG icon set: 24 × 24 grid, 1.75 stroke, round joins. Drawn for this
+// GloveBox SVG icon set: 24 × 24 grid, 1.75 stroke, round joins. Drawn for this
 // project. Icons inherit `currentColor`, so colour them with text-* utilities.
 import type { ReactNode, SVGProps } from "react";
 

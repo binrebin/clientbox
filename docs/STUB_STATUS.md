@@ -42,8 +42,8 @@ answers health only · **Missing**.
 | `notifier` | Shell | health | MQTT, quiet hours, SMS and WhatsApp, voice-reply tasks |
 | 7 ML pods | `nlu` Partial, others Shell | `nlu.ExtractFeedback` with a keyword fake and a **Haiku 4.5 (Bedrock India)** rater, not yet run against real Bedrock | ONNX models, other model services, common audio code |
 | `models`, `scripts` | Partial | registry and its check | download, export, quantise, parity, prompt pre-render |
-| `web/catalog` | Partial | 4 languages, home, shop, ratings explainer, SEO and AI files, QR call page, `/test` | catalog-api client (uses 2 sample shops), search, distribution, trend, themes, vendor replies, city pages, OG image, Playwright, Lighthouse |
-| `web/vendor` | Shell | placeholder page | everything in §7.9 |
+| `WebFrontend/catalog` | Partial | 4 languages, home, shop, ratings explainer, SEO and AI files, QR call page, `/test` | catalog-api client (uses 2 sample shops), search, distribution, trend, themes, vendor replies, city pages, OG image, Playwright, Lighthouse |
+| `WebFrontend/vendor` | Shell | placeholder page | everything in §7.9 |
 | `device/soundbox`, `eval`, `tests/e2e`, `docs/flows` | Missing | README only | everything |
 
 ## Found and fixed during inspection
@@ -105,3 +105,24 @@ traceback; they now fail with `ProfileNotFound` or `NoCredentials`.
 
 ## Recommended next step
 Run the 32-sample evaluation on real Bedrock, then label real, consented calls in each language before any score goes public.
+
+## Folder move and phone apps (ADR 0015)
+Server code moved to `Backend/` and the web apps to `WebFrontend/`. Earlier sections use the old paths.
+
+| Check | Result |
+|---|---|
+| `make lint test build-web` after the move | pass: Go tests against a throwaway Postgres, 70 Python tests, 26 web tests, both web builds, 32 Kubernetes resources valid |
+| `make proto`, `make up` after the move | pass; the first `make up` failed once with Postgres exited, cause not found; later runs were healthy |
+| Web app buttons and app links | pass: 31 web tests; the live page gives an Android phone only the Android button and an iPhone only the Apple button; link files answer 404 while unset |
+| Android: unit tests, debug build, lint | pass: 5 tests; lint 0 errors, 7 warnings |
+| Android on a temporary API 36 emulator | app link, unknown code, record → send (reports "not sent") → delete leaves no audio, sort by location, scanner screen opens |
+| Apple | **Never built or run** (no Swift or Xcode here). Tests have not run |
+
+Not tested: reading a printed QR code with a camera, placing a call, any physical phone, Android App Links and Apple
+universal links (they need a domain, signing keys and a team ID), and the web app buttons opening an installed app
+from a browser.
+
+Stubs in both apps: two sample shops built into the app; voice messages are recorded but **not sent**; "shops near
+you" sorts the samples. The server has no nearby-shops or voice-message API. Neither the web call page nor the apps
+use the number pool yet. Android text is English only, as is the Apple app.
+

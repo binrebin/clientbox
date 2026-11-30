@@ -5,7 +5,7 @@
 //     the call within DialWithin (30 s); the link is withdrawn at LinkTTL (35 s).
 //  2. Route: the first call on a linked number goes to that shop and holds the
 //     line. Any other call, or a call on an unlinked number, is rejected with
-//     "scan the ClientBox QR code and call".
+//     "scan the GloveBox QR code and call".
 //  3. End: when the linked call ends the link is withdrawn and the number is
 //     free at once. Only the call that holds the line can end it.
 //

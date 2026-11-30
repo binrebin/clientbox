@@ -1,4 +1,4 @@
-// ClientBox UI components. Server-safe (no hooks), styled only with Tailwind
+// GloveBox UI components. Server-safe (no hooks), styled only with Tailwind
 // classes from theme.css. Colours follow the poster: aurora surfaces, indigo
 // text, ember (deep gold-to-plum) actions, sunrise accents.
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
@@ -7,7 +7,7 @@ import { Icon, type IconName, LogoMark } from "./icons";
 export const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
 // ---------------------------------------------------------------- brand
-export function Logo({ name = "ClientBox", tagline, className }: { name?: string; tagline?: string; className?: string }) {
+export function Logo({ name = "GloveBox", tagline, className }: { name?: string; tagline?: string; className?: string }) {
   return (
     <span className={cx("inline-flex items-center gap-2.5 no-underline", className)}>
       <LogoMark className="size-9" />

@@ -1,4 +1,4 @@
-import { Badge, Card, Icon, IconBadge, RatingStars } from "@clientbox/ui/components";
+import { Badge, Card, Icon, IconBadge, RatingStars } from "@glovebox/ui/components";
 import type { Locale } from "@/lib/i18n";
 import { MESSAGES } from "@/lib/messages";
 import type { Shop } from "@/lib/shops";

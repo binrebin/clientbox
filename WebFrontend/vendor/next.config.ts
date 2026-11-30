@@ -5,7 +5,7 @@ const config: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: path.join(__dirname, ".."),
   poweredByHeader: false,
-  transpilePackages: ["@clientbox/ui"],
+  transpilePackages: ["@glovebox/ui"],
 };
 
 export default config;

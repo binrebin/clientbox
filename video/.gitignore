@@ -1,0 +1,5 @@
+out/
+assets/audio/
+__pycache__/
+.venv-tts/
+assets/audio3/

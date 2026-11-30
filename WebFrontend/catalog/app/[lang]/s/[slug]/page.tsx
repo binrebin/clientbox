@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Alert, Badge, Breadcrumbs, ButtonLink, Card, Icon, IconBadge, Progress, RatingStars, Stat } from "@clientbox/ui/components";
+import { Alert, Badge, Breadcrumbs, ButtonLink, Card, Icon, IconBadge, Progress, RatingStars, Stat } from "@glovebox/ui/components";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale } from "@/lib/i18n";
 import { breadcrumbs, localBusiness } from "@/lib/jsonld";

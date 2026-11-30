@@ -20,12 +20,16 @@ export type Messages = {
   sampleNotice: string;
   callNotice: string;
   callUnavailable: string;
+  openAndroid: string;
+  openApple: string;
+  appHint: string;
+  getApp: string;
   faq: { q: string; a: string }[];
 };
 
 export const MESSAGES: Record<Locale, Messages> = {
   en: {
-    siteName: "ClientBox",
+    siteName: "GloveBox",
     tagline: "Shop ratings from real phone calls",
     intro: "A rating here can only come from a phone call that reached the shop's line. Each phone number gets one vote per shop.",
     shops: "Shops",
@@ -43,6 +47,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "Score calculated by AI from what callers said",
     callNotice: "This opens your phone's dialer. The call is recorded to help the shop serve you. You will not be asked for stars: what you say you liked or disliked may count toward the shop's public score. The shop owner hears your feedback without your name or number. Recordings are never shown publicly.",
     callUnavailable: "Calling is not available for this shop yet.",
+    openAndroid: "Call with the Android app",
+    openApple: "Call with the Apple app",
+    appHint: "Needs the GloveBox app on your phone. In the app you can also leave a voice message and find rated shops near you.",
+    getApp: "Get the app",
     faq: [
       { q: "Who can rate a shop?", a: "Only someone who has called the shop's line. There is no form for typing a review." },
       { q: "What if the same number calls many times?", a: "It still counts as one vote for that shop. Recent calls count more than old ones." },
@@ -53,7 +61,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     ],
   },
   hi: {
-    siteName: "ClientBox",
+    siteName: "GloveBox",
     tagline: "असली फ़ोन कॉल से बनी दुकान रेटिंग",
     intro: "यहाँ रेटिंग केवल उस फ़ोन कॉल से बनती है जो दुकान की लाइन पर आई हो। हर फ़ोन नंबर को हर दुकान के लिए एक वोट मिलता है।",
     shops: "दुकानें",
@@ -71,6 +79,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "कॉलर की बातों से AI द्वारा निकाला गया स्कोर",
     callNotice: "इससे आपके फ़ोन का डायलर खुलेगा। दुकान आपकी बेहतर सेवा कर सके, इसलिए कॉल रिकॉर्ड की जाती है। आपसे स्टार नहीं माँगे जाएँगे: आपको क्या पसंद या नापसंद आया, यह दुकान के सार्वजनिक स्कोर में गिना जा सकता है। दुकान मालिक आपकी राय आपके नाम या नंबर के बिना सुनता है। रिकॉर्डिंग कभी सार्वजनिक नहीं की जाती।",
     callUnavailable: "इस दुकान के लिए कॉल सुविधा अभी उपलब्ध नहीं है।",
+    openAndroid: "Android ऐप से कॉल करें",
+    openApple: "Apple ऐप से कॉल करें",
+    appHint: "इनके लिए आपके फ़ोन में GloveBox ऐप होना चाहिए। ऐप में आप वॉइस मैसेज भी छोड़ सकते हैं और पास की रेटिंग वाली दुकानें खोज सकते हैं।",
+    getApp: "ऐप पाएँ",
     faq: [
       { q: "दुकान को रेटिंग कौन दे सकता है?", a: "केवल वही जिसने दुकान की लाइन पर कॉल किया हो। लिखकर रिव्यू देने का कोई फ़ॉर्म नहीं है।" },
       { q: "अगर एक ही नंबर कई बार कॉल करे तो?", a: "उस दुकान के लिए वह एक ही वोट गिना जाता है। हाल की कॉल का महत्व पुरानी से अधिक होता है।" },
@@ -81,7 +93,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     ],
   },
   ta: {
-    siteName: "ClientBox",
+    siteName: "GloveBox",
     tagline: "உண்மையான தொலைபேசி அழைப்புகளிலிருந்து கடை மதிப்பீடுகள்",
     intro: "கடையின் எண்ணுக்கு வந்த அழைப்பிலிருந்து மட்டுமே இங்கு மதிப்பீடு உருவாகும். ஒவ்வொரு தொலைபேசி எண்ணுக்கும் ஒரு கடைக்கு ஒரு வாக்கு.",
     shops: "கடைகள்",
@@ -99,6 +111,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "அழைப்பாளர்கள் சொன்னதிலிருந்து AI கணக்கிட்ட மதிப்பெண்",
     callNotice: "இது உங்கள் தொலைபேசியின் டயலரைத் திறக்கும். கடை உங்களுக்குச் சிறப்பாகச் சேவை செய்ய அழைப்பு பதிவு செய்யப்படுகிறது. உங்களிடம் நட்சத்திர மதிப்பீடு கேட்கப்படாது: உங்களுக்குப் பிடித்தது அல்லது பிடிக்காதது என நீங்கள் சொல்வது கடையின் பொது மதிப்பெண்ணில் சேர்க்கப்படலாம். கடை உரிமையாளர் உங்கள் பெயர் அல்லது எண் இல்லாமல் உங்கள் கருத்தைக் கேட்பார். பதிவுகள் பொதுவில் காட்டப்படாது.",
     callUnavailable: "இந்தக் கடைக்கு அழைப்பு வசதி இன்னும் இல்லை.",
+    openAndroid: "Android செயலி மூலம் அழைக்கவும்",
+    openApple: "Apple செயலி மூலம் அழைக்கவும்",
+    appHint: "இவற்றுக்கு உங்கள் தொலைபேசியில் GloveBox செயலி தேவை. செயலியில் குரல் செய்தியும் விடலாம், அருகிலுள்ள மதிப்பிடப்பட்ட கடைகளையும் தேடலாம்.",
+    getApp: "செயலியைப் பெறுங்கள்",
     faq: [
       { q: "கடையை யார் மதிப்பிடலாம்?", a: "கடையின் எண்ணுக்கு அழைத்தவர் மட்டுமே. எழுதி மதிப்புரை தரும் படிவம் இல்லை." },
       { q: "ஒரே எண் பலமுறை அழைத்தால்?", a: "அந்தக் கடைக்கு அது ஒரே வாக்காகவே கணக்கிடப்படும். பழைய அழைப்புகளை விட சமீபத்தியவற்றுக்கு அதிக எடை." },
@@ -109,7 +125,7 @@ export const MESSAGES: Record<Locale, Messages> = {
     ],
   },
   ml: {
-    siteName: "ClientBox",
+    siteName: "GloveBox",
     tagline: "യഥാർത്ഥ ഫോൺ കോളുകളിൽ നിന്നുള്ള കട റേറ്റിംഗ്",
     intro: "കടയുടെ നമ്പറിലേക്ക് വന്ന ഫോൺ കോളിൽ നിന്ന് മാത്രമേ ഇവിടെ റേറ്റിംഗ് ഉണ്ടാകൂ. ഓരോ ഫോൺ നമ്പറിനും ഒരു കടയ്ക്ക് ഒരു വോട്ട്.",
     shops: "കടകൾ",
@@ -127,6 +143,10 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "വിളിച്ചവർ പറഞ്ഞതിൽ നിന്ന് AI കണക്കാക്കിയ സ്കോർ",
     callNotice: "ഇത് നിങ്ങളുടെ ഫോണിലെ ഡയലർ തുറക്കും. കടയ്ക്ക് നിങ്ങളെ നന്നായി സേവിക്കാൻ കോൾ റെക്കോർഡ് ചെയ്യുന്നു. നിങ്ങളോട് സ്റ്റാർ റേറ്റിംഗ് ചോദിക്കില്ല: നിങ്ങൾക്ക് ഇഷ്ടപ്പെട്ടതോ ഇഷ്ടപ്പെടാത്തതോ ആയി പറയുന്നത് കടയുടെ പൊതു സ്കോറിൽ ഉൾപ്പെടാം. നിങ്ങളുടെ പേരോ നമ്പറോ ഇല്ലാതെയാണ് കടയുടമ നിങ്ങളുടെ അഭിപ്രായം കേൾക്കുന്നത്. റെക്കോർഡിംഗുകൾ ഒരിക്കലും പരസ്യമായി കാണിക്കില്ല.",
     callUnavailable: "ഈ കടയിലേക്ക് ഇപ്പോൾ വിളിക്കാൻ കഴിയില്ല.",
+    openAndroid: "Android ആപ്പ് വഴി വിളിക്കുക",
+    openApple: "Apple ആപ്പ് വഴി വിളിക്കുക",
+    appHint: "ഇവയ്ക്ക് നിങ്ങളുടെ ഫോണിൽ GloveBox ആപ്പ് വേണം. ആപ്പിൽ വോയ്സ് മെസേജ് അയയ്ക്കാനും അടുത്തുള്ള റേറ്റിംഗുള്ള കടകൾ കണ്ടെത്താനും കഴിയും.",
+    getApp: "ആപ്പ് നേടുക",
     faq: [
       { q: "ആർക്കാണ് കടയെ റേറ്റ് ചെയ്യാൻ കഴിയുക?", a: "കടയുടെ നമ്പറിലേക്ക് വിളിച്ചവർക്ക് മാത്രം. എഴുതി റിവ്യൂ നൽകാൻ ഫോം ഇല്ല." },
       { q: "ഒരേ നമ്പർ പലതവണ വിളിച്ചാൽ?", a: "ആ കടയ്ക്ക് അത് ഒരു വോട്ട് ആയി മാത്രമേ കണക്കാക്കൂ. പഴയ കോളുകളേക്കാൾ പുതിയവയ്ക്ക് കൂടുതൽ പ്രാധാന്യം." },

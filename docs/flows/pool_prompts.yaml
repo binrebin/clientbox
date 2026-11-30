@@ -2,7 +2,7 @@
 # hi, ta and ml are not written yet: they need native speakers, not machine translation.
 pool.scan_and_call:
   used_when: a call reaches a pool number that is not linked to a shop, or while its linked call is in progress
-  en: "Please scan the ClientBox QR code at the shop and call again."
+  en: "Please scan the GloveBox QR code at the shop and call again."
   hi: null
   ta: null
   ml: null

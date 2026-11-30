@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import {
   Accordion, Alert, Avatar, Badge, Breadcrumbs, Button, ButtonLink, Card, Checkbox, EmptyState, Eyebrow, Field,
   Icon, IconBadge, Input, Logo, LogoMark, Pill, Progress, RatingStars, SectionHeading, Select, Stat, Steps, Switch, Table,
-} from "@clientbox/ui/components";
-import { ICON_NAMES } from "@clientbox/ui/icons";
+} from "@glovebox/ui/components";
+import { ICON_NAMES } from "@glovebox/ui/icons";
 
-export const metadata: Metadata = { title: "Design system · ClientBox" };
+export const metadata: Metadata = { title: "Design system · GloveBox" };
 
 const SWATCHES = [
   { group: "Aurora (backgrounds)", colors: [["lemon-300", "#F3F191"], ["lime-300", "#ADD79B"], ["mint-400", "#6EC6AF"], ["mist", "#F4FAF3"], ["sky-300", "#B8E4F6"]] },
@@ -34,10 +34,10 @@ export default function Design() {
     <>
       <Card tone="aurora" className="space-y-4 p-8 sm:p-12">
         <Eyebrow icon="palette">Design system</Eyebrow>
-        <h1 className="text-4xl text-gradient-indigo sm:text-6xl">ClientBox theme</h1>
+        <h1 className="text-4xl text-gradient-indigo sm:text-6xl">GloveBox theme</h1>
         <p className="max-w-2xl text-lg text-ink-soft">
           Colours and gradients come from the Udeo poster: a pastel aurora behind deep indigo type, with a gold-to-plum
-          gradient for the brand and calls to action. Built with Tailwind CSS v4; tokens live in <code className="font-bold">web/ui/theme.css</code>.
+          gradient for the brand and calls to action. Built with Tailwind CSS v4; tokens live in <code className="font-bold">WebFrontend/ui/theme.css</code>.
         </p>
         <div className="flex flex-wrap items-center gap-6 pt-2">
           <Logo tagline="Shop ratings from real calls" />
