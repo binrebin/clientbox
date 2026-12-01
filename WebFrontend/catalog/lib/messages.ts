@@ -20,6 +20,8 @@ export type Messages = {
   sampleNotice: string;
   callNotice: string;
   callUnavailable: string;
+  dialWithin: string;
+  linesBusy: string;
   openAndroid: string;
   openApple: string;
   appHint: string;
@@ -47,6 +49,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "Score calculated by AI from what callers said",
     callNotice: "This opens your phone's dialer. The call is recorded to help the shop serve you. You will not be asked for stars: what you say you liked or disliked may count toward the shop's public score. The shop owner hears your feedback without your name or number. Recordings are never shown publicly.",
     callUnavailable: "Calling is not available for this shop yet.",
+    dialWithin: "Start the call within 30 seconds.",
+    linesBusy: "All lines are busy. Try again in a minute.",
     openAndroid: "Call with the Android app",
     openApple: "Call with the Apple app",
     appHint: "Needs the GloveBox app on your phone. In the app you can also leave a voice message and find rated shops near you.",
@@ -79,6 +83,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "कॉलर की बातों से AI द्वारा निकाला गया स्कोर",
     callNotice: "इससे आपके फ़ोन का डायलर खुलेगा। दुकान आपकी बेहतर सेवा कर सके, इसलिए कॉल रिकॉर्ड की जाती है। आपसे स्टार नहीं माँगे जाएँगे: आपको क्या पसंद या नापसंद आया, यह दुकान के सार्वजनिक स्कोर में गिना जा सकता है। दुकान मालिक आपकी राय आपके नाम या नंबर के बिना सुनता है। रिकॉर्डिंग कभी सार्वजनिक नहीं की जाती।",
     callUnavailable: "इस दुकान के लिए कॉल सुविधा अभी उपलब्ध नहीं है।",
+    dialWithin: "30 सेकंड के भीतर कॉल शुरू करें।",
+    linesBusy: "सभी लाइनें व्यस्त हैं। एक मिनट बाद फिर कोशिश करें।",
     openAndroid: "Android ऐप से कॉल करें",
     openApple: "Apple ऐप से कॉल करें",
     appHint: "इनके लिए आपके फ़ोन में GloveBox ऐप होना चाहिए। ऐप में आप वॉइस मैसेज भी छोड़ सकते हैं और पास की रेटिंग वाली दुकानें खोज सकते हैं।",
@@ -111,6 +117,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "அழைப்பாளர்கள் சொன்னதிலிருந்து AI கணக்கிட்ட மதிப்பெண்",
     callNotice: "இது உங்கள் தொலைபேசியின் டயலரைத் திறக்கும். கடை உங்களுக்குச் சிறப்பாகச் சேவை செய்ய அழைப்பு பதிவு செய்யப்படுகிறது. உங்களிடம் நட்சத்திர மதிப்பீடு கேட்கப்படாது: உங்களுக்குப் பிடித்தது அல்லது பிடிக்காதது என நீங்கள் சொல்வது கடையின் பொது மதிப்பெண்ணில் சேர்க்கப்படலாம். கடை உரிமையாளர் உங்கள் பெயர் அல்லது எண் இல்லாமல் உங்கள் கருத்தைக் கேட்பார். பதிவுகள் பொதுவில் காட்டப்படாது.",
     callUnavailable: "இந்தக் கடைக்கு அழைப்பு வசதி இன்னும் இல்லை.",
+    dialWithin: "30 விநாடிகளுக்குள் அழைப்பைத் தொடங்கவும்.",
+    linesBusy: "அனைத்து இணைப்புகளும் பயன்பாட்டில் உள்ளன. ஒரு நிமிடம் கழித்து மீண்டும் முயற்சிக்கவும்.",
     openAndroid: "Android செயலி மூலம் அழைக்கவும்",
     openApple: "Apple செயலி மூலம் அழைக்கவும்",
     appHint: "இவற்றுக்கு உங்கள் தொலைபேசியில் GloveBox செயலி தேவை. செயலியில் குரல் செய்தியும் விடலாம், அருகிலுள்ள மதிப்பிடப்பட்ட கடைகளையும் தேடலாம்.",
@@ -143,6 +151,8 @@ export const MESSAGES: Record<Locale, Messages> = {
     scoreNote: "വിളിച്ചവർ പറഞ്ഞതിൽ നിന്ന് AI കണക്കാക്കിയ സ്കോർ",
     callNotice: "ഇത് നിങ്ങളുടെ ഫോണിലെ ഡയലർ തുറക്കും. കടയ്ക്ക് നിങ്ങളെ നന്നായി സേവിക്കാൻ കോൾ റെക്കോർഡ് ചെയ്യുന്നു. നിങ്ങളോട് സ്റ്റാർ റേറ്റിംഗ് ചോദിക്കില്ല: നിങ്ങൾക്ക് ഇഷ്ടപ്പെട്ടതോ ഇഷ്ടപ്പെടാത്തതോ ആയി പറയുന്നത് കടയുടെ പൊതു സ്കോറിൽ ഉൾപ്പെടാം. നിങ്ങളുടെ പേരോ നമ്പറോ ഇല്ലാതെയാണ് കടയുടമ നിങ്ങളുടെ അഭിപ്രായം കേൾക്കുന്നത്. റെക്കോർഡിംഗുകൾ ഒരിക്കലും പരസ്യമായി കാണിക്കില്ല.",
     callUnavailable: "ഈ കടയിലേക്ക് ഇപ്പോൾ വിളിക്കാൻ കഴിയില്ല.",
+    dialWithin: "30 സെക്കൻഡിനുള്ളിൽ കോൾ തുടങ്ങുക.",
+    linesBusy: "എല്ലാ ലൈനുകളും തിരക്കിലാണ്. ഒരു മിനിറ്റിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.",
     openAndroid: "Android ആപ്പ് വഴി വിളിക്കുക",
     openApple: "Apple ആപ്പ് വഴി വിളിക്കുക",
     appHint: "ഇവയ്ക്ക് നിങ്ങളുടെ ഫോണിൽ GloveBox ആപ്പ് വേണം. ആപ്പിൽ വോയ്സ് മെസേജ് അയയ്ക്കാനും അടുത്തുള്ള റേറ്റിംഗുള്ള കടകൾ കണ്ടെത്താനും കഴിയും.",

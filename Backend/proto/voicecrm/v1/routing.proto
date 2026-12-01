@@ -4,8 +4,8 @@ package voicecrm.v1;
 
 option go_package = "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1";
 
-// Lends pool numbers to shops one call at a time (ADR 0014). No authentication
-// yet: keep it on the private network. The public call page reaches it only
+// Lends pool numbers to shops one call at a time (ADR 0014). Callers need a
+// service token (ADR 0017). No TLS: keep it on the private network. The public call page reaches it only
 // through a server.
 service CallRoutingService {
   // A customer tapped Call on a shop's QR page.
@@ -47,6 +47,9 @@ message RouteCallResponse {
   // When not matched: the cached prompt to play before hanging up
   // ("Scan the GloveBox QR code and call"). See docs/flows/pool_prompts.yaml.
   string prompt_key = 7;
+  // Set only for a matched call with a usable caller ID. The caller of this RPC
+  // sends it to reviews, so only the CRM needs the hash key.
+  string caller_hash = 8;
 }
 
 message EndCallRequest {

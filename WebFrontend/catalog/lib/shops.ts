@@ -19,8 +19,10 @@ export type Shop = {
   sample: boolean;
 };
 
-/** M0 serves fixtures. M5 replaces this module with a catalog-api client. */
-export const USING_SAMPLE_DATA: boolean = true;
+type Env = Record<string, string | undefined>;
+
+/** With no catalog-api address the site shows the built-in samples, clearly labelled. */
+export const usingSampleData = (env: Env = process.env): boolean => !env.CATALOG_API_URL;
 
 const SHOPS: Shop[] = [
   {
@@ -61,7 +63,47 @@ const SHOPS: Shop[] = [
   },
 ];
 
-export const listShops = async (): Promise<Shop[]> => SHOPS;
-export const getShopByQrCode = async (code: string): Promise<Shop | undefined> =>
-  SHOPS.find((s) => s.qrCode === code.toLowerCase());
-export const getShop = async (slug: string): Promise<Shop | undefined> => SHOPS.find((s) => s.slug === slug);
+const apiBase = (env: Env = process.env): string => (env.CATALOG_API_URL ?? "").replace(/\/+$/, "");
+
+const isShop = (v: unknown): v is Shop => {
+  const s = v as Shop;
+  return typeof s?.slug === "string" && typeof s.qrCode === "string" && typeof s.name === "string" &&
+    Number.isFinite(s.lat) && Number.isFinite(s.lng) && Array.isArray(s.languages) && s.sample === false;
+};
+
+/**
+ * Reads from catalog-api. null means "no such shop". Any other failure throws, so
+ * an outage shows an error page and never an empty or made-up catalog.
+ */
+async function read(path: string): Promise<unknown> {
+  const res = await fetch(`${apiBase()}${path}`, { cache: "no-store", signal: AbortSignal.timeout(6000) });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`catalog-api answered ${res.status}`);
+  return res.json();
+}
+
+async function readShop(path: string): Promise<Shop | undefined> {
+  const body = await read(path);
+  if (body === null) return undefined;
+  if (!isShop(body)) throw new Error("catalog-api sent an unexpected shop");
+  return body;
+}
+
+export async function listShops(): Promise<Shop[]> {
+  if (usingSampleData()) return SHOPS;
+  const shops = ((await read("/v1/shops")) as { shops?: unknown } | null)?.shops;
+  if (!Array.isArray(shops) || !shops.every(isShop)) throw new Error("catalog-api sent an unexpected list");
+  return shops;
+}
+
+export async function getShopByQrCode(code: string): Promise<Shop | undefined> {
+  const wanted = code.toLowerCase();
+  if (usingSampleData()) return SHOPS.find((s) => s.qrCode === wanted);
+  return /^[a-z0-9]{6,16}$/.test(wanted) ? readShop(`/v1/qr/${wanted}`) : undefined;
+}
+
+export async function getShop(slug: string): Promise<Shop | undefined> {
+  if (usingSampleData()) return SHOPS.find((s) => s.slug === slug);
+  // The pattern keeps "..", "/" and the like out of the request path.
+  return /^[a-z0-9-]{1,80}$/.test(slug) ? readShop(`/v1/shops/${slug}`) : undefined;
+}

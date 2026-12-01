@@ -7,6 +7,10 @@
     <string name="back">Back</string>
     <string name="sample_notice">Sample data. These shops and ratings are not real.</string>
 
+    <string name="shops_loading">Loading shops…</string>
+    <string name="shops_failed">Shops could not be loaded. Check your connection.</string>
+    <string name="retry">Try again</string>
+
     <string name="scan_title">Scan the QR code at the shop</string>
     <string name="scan_button">Scan QR code</string>
     <string name="scan_unknown">This is not an active GloveBox QR code.</string>

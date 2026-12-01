@@ -52,6 +52,19 @@ func TestServeProbeAndShutdown(t *testing.T) {
 	}
 }
 
+func TestCheckSelfFailsWhenADependencyIsDown(t *testing.T) {
+	var down error
+	srv := httptest.NewServer(Handler("svc", func(context.Context) error { return down }))
+	defer srv.Close()
+	if err := CheckSelf(srv.URL); err != nil {
+		t.Fatalf("ready service: %v", err)
+	}
+	down = errors.New("db down")
+	if err := CheckSelf(srv.URL); err == nil {
+		t.Fatal("a service with its database down must fail the check")
+	}
+}
+
 func TestRunAllStopsEveryWorkerWhenOneFails(t *testing.T) {
 	boom := errors.New("boom")
 	err := RunAll(context.Background(),

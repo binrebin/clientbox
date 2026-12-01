@@ -12,6 +12,8 @@ settings:
     # The web domain printed on QR stickers. The default can never resolve,
     # so no real site is claimed by accident.
     GLOVEBOX_HOST: glovebox.invalid
+    # The catalog-api address (https). Empty builds the app with sample shops.
+    GLOVEBOX_API: ""
 packages:
   GloveBoxCore:
     path: GloveBoxCore
@@ -33,6 +35,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
+        GloveBoxAPI: $(GLOVEBOX_API)
         NSCameraUsageDescription: The camera reads the QR code at a shop.
         NSMicrophoneUsageDescription: The microphone records a voice message you choose to leave for a shop.
         NSLocationWhenInUseUsageDescription: Your location sorts shops by distance. It stays on your phone.

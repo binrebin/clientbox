@@ -42,6 +42,17 @@ func reply(w http.ResponseWriter, code int, service, status string) {
 	_ = json.NewEncoder(w).Encode(map[string]string{"service": service, "status": status})
 }
 
+// WithAPI sends /v1/ to api and everything else to the health endpoints.
+func WithAPI(healthz, api http.Handler) http.Handler {
+	if api == nil {
+		return healthz
+	}
+	mux := http.NewServeMux()
+	mux.Handle("/v1/", api)
+	mux.Handle("/", healthz)
+	return mux
+}
+
 // Probe reports an error unless url answers 200. It backs the -healthcheck flag,
 // because the runtime image has no shell or curl.
 func Probe(url string) error {
@@ -57,7 +68,7 @@ func Probe(url string) error {
 	return nil
 }
 
-var check = flag.Bool("healthcheck", false, "probe the local /healthz and exit")
+var check = flag.Bool("healthcheck", false, "probe the local /readyz and exit")
 
 func parseFlags() { flag.Parse() }
 
@@ -69,6 +80,10 @@ func IsHealthcheck() bool {
 	}
 	return *check
 }
+
+// CheckSelf is what -healthcheck runs against the service at base. It asks
+// /readyz, so a service whose dependencies are down is reported unhealthy.
+func CheckSelf(base string) error { return Probe(base + "/readyz") }
 
 // Worker is a long-running part of a service. It must return when ctx is cancelled.
 type Worker func(ctx context.Context) error
@@ -82,6 +97,12 @@ func Main(service, defaultPort string, workers ...Worker) {
 // MainReady is Main for a service with dependencies: ready backs /readyz. Use
 // Setup for work that must succeed before serving.
 func MainReady(service, defaultPort string, ready func(context.Context) error, workers ...Worker) {
+	MainHandler(service, defaultPort, ready, nil, workers...)
+}
+
+// MainHandler is MainReady for a service with an HTTP API: api serves the paths
+// under /v1/ on the same port as the health endpoints.
+func MainHandler(service, defaultPort string, ready func(context.Context) error, api http.Handler, workers ...Worker) {
 	IsHealthcheck()
 
 	port := os.Getenv("PORT")
@@ -89,7 +110,7 @@ func MainReady(service, defaultPort string, ready func(context.Context) error, w
 		port = defaultPort
 	}
 	if *check {
-		if err := Probe("http://127.0.0.1:" + port + "/healthz"); err != nil {
+		if err := CheckSelf("http://127.0.0.1:" + port); err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
@@ -105,7 +126,7 @@ func MainReady(service, defaultPort string, ready func(context.Context) error, w
 	}
 	slog.Info("listening", "service", service, "addr", ln.Addr().String())
 	all := append([]Worker{func(ctx context.Context) error {
-		return Serve(ctx, ln, Handler(service, ready))
+		return Serve(ctx, ln, WithAPI(Handler(service, ready), api))
 	}}, workers...)
 	if err := RunAll(ctx, all...); err != nil {
 		slog.Error("serve", "service", service, "err", err)

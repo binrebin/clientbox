@@ -699,6 +699,7 @@ type GetDailyDigestResponse struct {
 	Calls         uint32                 `protobuf:"varint,1,opt,name=calls,proto3" json:"calls,omitempty"` // calls with feedback that day
 	Items         []*DigestItem          `protobuf:"bytes,2,rep,name=items,proto3" json:"items,omitempty"`
 	SpokenText    string                 `protobuf:"bytes,3,opt,name=spoken_text,json=spokenText,proto3" json:"spoken_text,omitempty"` // English template until the LLM and TTS stubs exist
+	Callers       uint32                 `protobuf:"varint,4,opt,name=callers,proto3" json:"callers,omitempty"`                        // distinct callers with feedback that day
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -752,6 +753,101 @@ func (x *GetDailyDigestResponse) GetSpokenText() string {
 		return x.SpokenText
 	}
 	return ""
+}
+
+func (x *GetDailyDigestResponse) GetCallers() uint32 {
+	if x != nil {
+		return x.Callers
+	}
+	return 0
+}
+
+type GetBranchRatingsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BranchIds     []string               `protobuf:"bytes,1,rep,name=branch_ids,json=branchIds,proto3" json:"branch_ids,omitempty"` // at most 1000
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBranchRatingsRequest) Reset() {
+	*x = GetBranchRatingsRequest{}
+	mi := &file_voicecrm_v1_reviews_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBranchRatingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBranchRatingsRequest) ProtoMessage() {}
+
+func (x *GetBranchRatingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_reviews_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBranchRatingsRequest.ProtoReflect.Descriptor instead.
+func (*GetBranchRatingsRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_reviews_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetBranchRatingsRequest) GetBranchIds() []string {
+	if x != nil {
+		return x.BranchIds
+	}
+	return nil
+}
+
+type GetBranchRatingsResponse struct {
+	state         protoimpl.MessageState              `protogen:"open.v1"`
+	Ratings       map[string]*GetBranchRatingResponse `protobuf:"bytes,1,rep,name=ratings,proto3" json:"ratings,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"` // every requested branch
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBranchRatingsResponse) Reset() {
+	*x = GetBranchRatingsResponse{}
+	mi := &file_voicecrm_v1_reviews_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBranchRatingsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBranchRatingsResponse) ProtoMessage() {}
+
+func (x *GetBranchRatingsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_reviews_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBranchRatingsResponse.ProtoReflect.Descriptor instead.
+func (*GetBranchRatingsResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_reviews_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *GetBranchRatingsResponse) GetRatings() map[string]*GetBranchRatingResponse {
+	if x != nil {
+		return x.Ratings
+	}
+	return nil
 }
 
 var File_voicecrm_v1_reviews_proto protoreflect.FileDescriptor
@@ -809,15 +905,25 @@ const file_voicecrm_v1_reviews_proto_rawDesc = "" +
 	"DigestItem\x12,\n" +
 	"\x04kind\x18\x01 \x01(\x0e2\x18.voicecrm.v1.OpinionKindR\x04kind\x12+\n" +
 	"\x06aspect\x18\x02 \x01(\x0e2\x13.voicecrm.v1.AspectR\x06aspect\x12\x18\n" +
-	"\acallers\x18\x03 \x01(\rR\acallers\"~\n" +
+	"\acallers\x18\x03 \x01(\rR\acallers\"\x98\x01\n" +
 	"\x16GetDailyDigestResponse\x12\x14\n" +
 	"\x05calls\x18\x01 \x01(\rR\x05calls\x12-\n" +
 	"\x05items\x18\x02 \x03(\v2\x17.voicecrm.v1.DigestItemR\x05items\x12\x1f\n" +
 	"\vspoken_text\x18\x03 \x01(\tR\n" +
-	"spokenText2\xb6\x03\n" +
+	"spokenText\x12\x18\n" +
+	"\acallers\x18\x04 \x01(\rR\acallers\"8\n" +
+	"\x17GetBranchRatingsRequest\x12\x1d\n" +
+	"\n" +
+	"branch_ids\x18\x01 \x03(\tR\tbranchIds\"\xca\x01\n" +
+	"\x18GetBranchRatingsResponse\x12L\n" +
+	"\aratings\x18\x01 \x03(\v22.voicecrm.v1.GetBranchRatingsResponse.RatingsEntryR\aratings\x1a`\n" +
+	"\fRatingsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12:\n" +
+	"\x05value\x18\x02 \x01(\v2$.voicecrm.v1.GetBranchRatingResponseR\x05value:\x028\x012\x97\x04\n" +
 	"\x0eReviewsService\x12S\n" +
 	"\fSubmitSignal\x12 .voicecrm.v1.SubmitSignalRequest\x1a!.voicecrm.v1.SubmitSignalResponse\x12\\\n" +
-	"\x0fGetBranchRating\x12#.voicecrm.v1.GetBranchRatingRequest\x1a$.voicecrm.v1.GetBranchRatingResponse\x12J\n" +
+	"\x0fGetBranchRating\x12#.voicecrm.v1.GetBranchRatingRequest\x1a$.voicecrm.v1.GetBranchRatingResponse\x12_\n" +
+	"\x10GetBranchRatings\x12$.voicecrm.v1.GetBranchRatingsRequest\x1a%.voicecrm.v1.GetBranchRatingsResponse\x12J\n" +
 	"\tListVotes\x12\x1d.voicecrm.v1.ListVotesRequest\x1a\x1e.voicecrm.v1.ListVotesResponse\x12J\n" +
 	"\tRecompute\x12\x1d.voicecrm.v1.RecomputeRequest\x1a\x1e.voicecrm.v1.RecomputeResponse\x12Y\n" +
 	"\x0eGetDailyDigest\x12\".voicecrm.v1.GetDailyDigestRequest\x1a#.voicecrm.v1.GetDailyDigestResponseB<Z:github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1b\x06proto3"
@@ -834,46 +940,53 @@ func file_voicecrm_v1_reviews_proto_rawDescGZIP() []byte {
 	return file_voicecrm_v1_reviews_proto_rawDescData
 }
 
-var file_voicecrm_v1_reviews_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_voicecrm_v1_reviews_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_voicecrm_v1_reviews_proto_goTypes = []any{
-	(*SubmitSignalRequest)(nil),     // 0: voicecrm.v1.SubmitSignalRequest
-	(*SubmitSignalResponse)(nil),    // 1: voicecrm.v1.SubmitSignalResponse
-	(*GetBranchRatingRequest)(nil),  // 2: voicecrm.v1.GetBranchRatingRequest
-	(*GetBranchRatingResponse)(nil), // 3: voicecrm.v1.GetBranchRatingResponse
-	(*ListVotesRequest)(nil),        // 4: voicecrm.v1.ListVotesRequest
-	(*Vote)(nil),                    // 5: voicecrm.v1.Vote
-	(*ListVotesResponse)(nil),       // 6: voicecrm.v1.ListVotesResponse
-	(*RecomputeRequest)(nil),        // 7: voicecrm.v1.RecomputeRequest
-	(*RecomputeResponse)(nil),       // 8: voicecrm.v1.RecomputeResponse
-	(*GetDailyDigestRequest)(nil),   // 9: voicecrm.v1.GetDailyDigestRequest
-	(*DigestItem)(nil),              // 10: voicecrm.v1.DigestItem
-	(*GetDailyDigestResponse)(nil),  // 11: voicecrm.v1.GetDailyDigestResponse
-	(*Opinion)(nil),                 // 12: voicecrm.v1.Opinion
-	(OpinionKind)(0),                // 13: voicecrm.v1.OpinionKind
-	(Aspect)(0),                     // 14: voicecrm.v1.Aspect
+	(*SubmitSignalRequest)(nil),      // 0: voicecrm.v1.SubmitSignalRequest
+	(*SubmitSignalResponse)(nil),     // 1: voicecrm.v1.SubmitSignalResponse
+	(*GetBranchRatingRequest)(nil),   // 2: voicecrm.v1.GetBranchRatingRequest
+	(*GetBranchRatingResponse)(nil),  // 3: voicecrm.v1.GetBranchRatingResponse
+	(*ListVotesRequest)(nil),         // 4: voicecrm.v1.ListVotesRequest
+	(*Vote)(nil),                     // 5: voicecrm.v1.Vote
+	(*ListVotesResponse)(nil),        // 6: voicecrm.v1.ListVotesResponse
+	(*RecomputeRequest)(nil),         // 7: voicecrm.v1.RecomputeRequest
+	(*RecomputeResponse)(nil),        // 8: voicecrm.v1.RecomputeResponse
+	(*GetDailyDigestRequest)(nil),    // 9: voicecrm.v1.GetDailyDigestRequest
+	(*DigestItem)(nil),               // 10: voicecrm.v1.DigestItem
+	(*GetDailyDigestResponse)(nil),   // 11: voicecrm.v1.GetDailyDigestResponse
+	(*GetBranchRatingsRequest)(nil),  // 12: voicecrm.v1.GetBranchRatingsRequest
+	(*GetBranchRatingsResponse)(nil), // 13: voicecrm.v1.GetBranchRatingsResponse
+	nil,                              // 14: voicecrm.v1.GetBranchRatingsResponse.RatingsEntry
+	(*Opinion)(nil),                  // 15: voicecrm.v1.Opinion
+	(OpinionKind)(0),                 // 16: voicecrm.v1.OpinionKind
+	(Aspect)(0),                      // 17: voicecrm.v1.Aspect
 }
 var file_voicecrm_v1_reviews_proto_depIdxs = []int32{
-	12, // 0: voicecrm.v1.SubmitSignalRequest.opinions:type_name -> voicecrm.v1.Opinion
+	15, // 0: voicecrm.v1.SubmitSignalRequest.opinions:type_name -> voicecrm.v1.Opinion
 	5,  // 1: voicecrm.v1.ListVotesResponse.votes:type_name -> voicecrm.v1.Vote
 	3,  // 2: voicecrm.v1.RecomputeResponse.rating:type_name -> voicecrm.v1.GetBranchRatingResponse
-	13, // 3: voicecrm.v1.DigestItem.kind:type_name -> voicecrm.v1.OpinionKind
-	14, // 4: voicecrm.v1.DigestItem.aspect:type_name -> voicecrm.v1.Aspect
+	16, // 3: voicecrm.v1.DigestItem.kind:type_name -> voicecrm.v1.OpinionKind
+	17, // 4: voicecrm.v1.DigestItem.aspect:type_name -> voicecrm.v1.Aspect
 	10, // 5: voicecrm.v1.GetDailyDigestResponse.items:type_name -> voicecrm.v1.DigestItem
-	0,  // 6: voicecrm.v1.ReviewsService.SubmitSignal:input_type -> voicecrm.v1.SubmitSignalRequest
-	2,  // 7: voicecrm.v1.ReviewsService.GetBranchRating:input_type -> voicecrm.v1.GetBranchRatingRequest
-	4,  // 8: voicecrm.v1.ReviewsService.ListVotes:input_type -> voicecrm.v1.ListVotesRequest
-	7,  // 9: voicecrm.v1.ReviewsService.Recompute:input_type -> voicecrm.v1.RecomputeRequest
-	9,  // 10: voicecrm.v1.ReviewsService.GetDailyDigest:input_type -> voicecrm.v1.GetDailyDigestRequest
-	1,  // 11: voicecrm.v1.ReviewsService.SubmitSignal:output_type -> voicecrm.v1.SubmitSignalResponse
-	3,  // 12: voicecrm.v1.ReviewsService.GetBranchRating:output_type -> voicecrm.v1.GetBranchRatingResponse
-	6,  // 13: voicecrm.v1.ReviewsService.ListVotes:output_type -> voicecrm.v1.ListVotesResponse
-	8,  // 14: voicecrm.v1.ReviewsService.Recompute:output_type -> voicecrm.v1.RecomputeResponse
-	11, // 15: voicecrm.v1.ReviewsService.GetDailyDigest:output_type -> voicecrm.v1.GetDailyDigestResponse
-	11, // [11:16] is the sub-list for method output_type
-	6,  // [6:11] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	14, // 6: voicecrm.v1.GetBranchRatingsResponse.ratings:type_name -> voicecrm.v1.GetBranchRatingsResponse.RatingsEntry
+	3,  // 7: voicecrm.v1.GetBranchRatingsResponse.RatingsEntry.value:type_name -> voicecrm.v1.GetBranchRatingResponse
+	0,  // 8: voicecrm.v1.ReviewsService.SubmitSignal:input_type -> voicecrm.v1.SubmitSignalRequest
+	2,  // 9: voicecrm.v1.ReviewsService.GetBranchRating:input_type -> voicecrm.v1.GetBranchRatingRequest
+	12, // 10: voicecrm.v1.ReviewsService.GetBranchRatings:input_type -> voicecrm.v1.GetBranchRatingsRequest
+	4,  // 11: voicecrm.v1.ReviewsService.ListVotes:input_type -> voicecrm.v1.ListVotesRequest
+	7,  // 12: voicecrm.v1.ReviewsService.Recompute:input_type -> voicecrm.v1.RecomputeRequest
+	9,  // 13: voicecrm.v1.ReviewsService.GetDailyDigest:input_type -> voicecrm.v1.GetDailyDigestRequest
+	1,  // 14: voicecrm.v1.ReviewsService.SubmitSignal:output_type -> voicecrm.v1.SubmitSignalResponse
+	3,  // 15: voicecrm.v1.ReviewsService.GetBranchRating:output_type -> voicecrm.v1.GetBranchRatingResponse
+	13, // 16: voicecrm.v1.ReviewsService.GetBranchRatings:output_type -> voicecrm.v1.GetBranchRatingsResponse
+	6,  // 17: voicecrm.v1.ReviewsService.ListVotes:output_type -> voicecrm.v1.ListVotesResponse
+	8,  // 18: voicecrm.v1.ReviewsService.Recompute:output_type -> voicecrm.v1.RecomputeResponse
+	11, // 19: voicecrm.v1.ReviewsService.GetDailyDigest:output_type -> voicecrm.v1.GetDailyDigestResponse
+	14, // [14:20] is the sub-list for method output_type
+	8,  // [8:14] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_voicecrm_v1_reviews_proto_init() }
@@ -889,7 +1002,7 @@ func file_voicecrm_v1_reviews_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_voicecrm_v1_reviews_proto_rawDesc), len(file_voicecrm_v1_reviews_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

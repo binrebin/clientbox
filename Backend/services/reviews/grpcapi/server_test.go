@@ -27,7 +27,12 @@ import (
 var now = time.Date(2026, 6, 1, 0, 0, 0, 0, time.UTC)
 
 func client(t *testing.T) pb.ReviewsServiceClient {
-	return clientWith(t, directory.Static(fraud.Directory{Staff: map[string]map[string]bool{"b": {"boss": true}}}))
+	return clientWith(t, directory.Static(shopB(map[string]map[string]bool{"b": {"boss": true}})))
+}
+
+// shopB is a directory that lists only branch "b".
+func shopB(staff map[string]map[string]bool) fraud.Directory {
+	return fraud.Directory{Staff: staff, Owner: map[string]string{"b": "vendor"}}
 }
 
 func clientWith(t *testing.T, dir directory.Source) pb.ReviewsServiceClient {
@@ -144,7 +149,7 @@ func TestDailyDigest(t *testing.T) {
 	}
 	day := now.Add(-time.Hour).Add(5*time.Hour + 30*time.Minute).Format(time.DateOnly)
 	got, err := c.GetDailyDigest(ctx, &pb.GetDailyDigestRequest{BranchId: "b", Date: day})
-	if err != nil || got.Calls != 2 || got.SpokenText != "Today, feedback calls: 2. Liked: staff 2." {
+	if err != nil || got.Calls != 2 || got.Callers != 2 || got.SpokenText != "Feedback calls on 1 Jun: 2. Liked: staff 2." {
 		t.Fatal(got, err)
 	}
 	if len(got.Items) != 1 || got.Items[0].Aspect != pb.Aspect_ASPECT_STAFF || got.Items[0].Callers != 2 {
@@ -165,7 +170,7 @@ func TestDirectoryOutageFailsClosed(t *testing.T) {
 		if down {
 			return fraud.Directory{}, errors.New("crm down")
 		}
-		return fraud.Directory{}, nil
+		return shopB(nil), nil
 	}), context.Background()
 	_, err := c.SubmitSignal(ctx, request(1, "p"))
 	if status.Code(err) != codes.Unavailable {
@@ -184,6 +189,45 @@ func TestDirectoryOutageFailsClosed(t *testing.T) {
 	}
 	if got, err := c.GetBranchRating(ctx, &pb.GetBranchRatingRequest{BranchId: "b"}); err != nil || got.Votes != 1 {
 		t.Fatal(got, err)
+	}
+}
+
+// A wrong or stale branch ID must not leave a vote behind.
+func TestUnknownBranchIsRejectedAndNotStored(t *testing.T) {
+	listed := false
+	c, ctx := clientWith(t, func(context.Context) (fraud.Directory, error) {
+		if listed {
+			return shopB(nil), nil
+		}
+		return fraud.Directory{}, nil
+	}), context.Background()
+	if _, err := c.SubmitSignal(ctx, request(1, "p")); status.Code(err) != codes.NotFound {
+		t.Fatalf("unknown branch: %v", err)
+	}
+	// Even once the branch exists, the rejected call is not there.
+	listed = true
+	if got, err := c.GetBranchRating(ctx, &pb.GetBranchRatingRequest{BranchId: "b"}); err != nil || got.Votes != 0 {
+		t.Fatal(got, err)
+	}
+}
+
+func TestBatchRatingsMatchSingleOnes(t *testing.T) {
+	c, ctx := client(t), context.Background()
+	for i := range 5 {
+		if _, err := c.SubmitSignal(ctx, request(i, fmt.Sprint("p", i))); err != nil {
+			t.Fatal(err)
+		}
+	}
+	one, err := c.GetBranchRating(ctx, &pb.GetBranchRatingRequest{BranchId: "b"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	many, err := c.GetBranchRatings(ctx, &pb.GetBranchRatingsRequest{BranchIds: []string{"b", "quiet"}})
+	if err != nil || len(many.Ratings) != 2 || !proto.Equal(many.Ratings["b"], one) || many.Ratings["quiet"].Votes != 0 {
+		t.Fatal(many, err)
+	}
+	if _, err := c.GetBranchRatings(ctx, &pb.GetBranchRatingsRequest{BranchIds: make([]string, 1001)}); status.Code(err) != codes.InvalidArgument {
+		t.Fatal(err)
 	}
 }
 

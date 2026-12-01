@@ -8,6 +8,7 @@ x-health: &health
 
 services:
   postgres:
+    restart: unless-stopped
     image: postgis/postgis:16-3.4
     environment:
       POSTGRES_USER: voicecrm
@@ -18,11 +19,13 @@ services:
       <<: *health
       test: [CMD-SHELL, "pg_isready -U voicecrm -h 127.0.0.1"]
   redis:
+    restart: unless-stopped
     image: redis:7-alpine
     healthcheck:
       <<: *health
       test: [CMD, redis-cli, ping]
   nats:
+    restart: unless-stopped
     image: nats:2.10-alpine
     command: ["-js", "-sd", "/data", "-m", "8222"]
     volumes: [natsdata:/data]
@@ -31,22 +34,27 @@ services:
       test: [CMD, wget, -qO-, "http://127.0.0.1:8222/healthz"]
   # S3-compatible storage for call audio. Local only: no auth, not published to the host.
   objectstore:
+    restart: unless-stopped
     image: chrislusf/seaweedfs:latest
     command: [server, -dir=/data, -s3, -ip.bind=0.0.0.0]
     volumes: [objectdata:/data]
   mqtt:
+    restart: unless-stopped
     image: eclipse-mosquitto:2
     volumes: [./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro]
   jaeger:
+    restart: unless-stopped
     image: jaegertracing/all-in-one:1.62.0
     ports: ["127.0.0.1:${JAEGER_UI_PORT:-16686}:16686"]
   otel-collector:
+    restart: unless-stopped
     image: otel/opentelemetry-collector:0.111.0
     command: [--config=/etc/otel/collector.yaml]
     volumes: [./deploy/otel/collector.yaml:/etc/otel/collector.yaml:ro]
     depends_on: [jaeger]
 
   gateway:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: gateway}}
     ports: ["127.0.0.1:${GATEWAY_PORT:-8081}:8081"]
     healthcheck:
@@ -54,8 +62,20 @@ services:
       test: [CMD, /app, -healthcheck]
 
   orchestrator:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: orchestrator}}
     ports: ["127.0.0.1:${ORCHESTRATOR_PORT:-8082}:8082"]
+    environment:
+      SERVICE_TOKEN: ${TOKEN_ORCHESTRATOR:-local-token-orchestrator-00000000000000000000000000000000}
+      # Text call simulator, for local testing only. It can create tickets and votes.
+      CALL_SIM_ENABLED: ${CALL_SIM_ENABLED:-false}
+      CRM_ADDR: crm:9083
+      REVIEWS_ADDR: reviews:9084
+      NLU_ADDR: ml-nlu:50051
+    depends_on:
+      crm: {condition: service_healthy}
+      reviews: {condition: service_healthy}
+      ml-nlu: {condition: service_healthy}
     healthcheck:
       <<: *health
       test: [CMD, /app, -healthcheck]
@@ -72,10 +92,17 @@ services:
       postgres: {condition: service_healthy}
 
   crm:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: crm}}
-    # 9083 is unauthenticated gRPC: keep it bound to localhost.
+    # 9083 is gRPC with service tokens but no TLS: keep it bound to localhost.
     ports: ["127.0.0.1:${CRM_PORT:-8083}:8083", "127.0.0.1:${CRM_GRPC_PORT:-9083}:9083"]
     environment:
+      # Who may call this service, one token each. LOCAL DEVELOPMENT VALUES ONLY.
+      TOKEN_ADMIN: ${TOKEN_ADMIN:-local-token-admin-00000000000000000000000000000000}
+      TOKEN_ORCHESTRATOR: ${TOKEN_ORCHESTRATOR:-local-token-orchestrator-00000000000000000000000000000000}
+      TOKEN_CATALOG_API: ${TOKEN_CATALOG_API:-local-token-catalog-api-00000000000000000000000000000000}
+      TOKEN_REVIEWS: ${TOKEN_REVIEWS:-local-token-reviews-00000000000000000000000000000000}
+      TOKEN_NOTIFIER: ${TOKEN_NOTIFIER:-local-token-notifier-00000000000000000000000000000000}
       DATABASE_URL: postgres://crm_svc:${CRM_DB_PASSWORD:-crm-local}@postgres:5432/voicecrm?sslmode=disable
       # LOCAL DEVELOPMENT KEYS ONLY. Real deployments must supply their own.
       CALLER_HASH_KEY: ${CALLER_HASH_KEY:-dm9pY2Vjcm0tbG9jYWwtaGFzaC1rZXktMDAwMDAwMDA=}
@@ -97,10 +124,16 @@ services:
       postgres: {condition: service_healthy}
 
   reviews:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: reviews}}
-    # 9084 is unauthenticated gRPC: keep it bound to localhost.
+    # 9084 is gRPC with service tokens but no TLS: keep it bound to localhost.
     ports: ["127.0.0.1:${REVIEWS_PORT:-8084}:8084", "127.0.0.1:${REVIEWS_GRPC_PORT:-9084}:9084"]
     environment:
+      TOKEN_ADMIN: ${TOKEN_ADMIN:-local-token-admin-00000000000000000000000000000000}
+      TOKEN_ORCHESTRATOR: ${TOKEN_ORCHESTRATOR:-local-token-orchestrator-00000000000000000000000000000000}
+      TOKEN_CATALOG_API: ${TOKEN_CATALOG_API:-local-token-catalog-api-00000000000000000000000000000000}
+      TOKEN_NOTIFIER: ${TOKEN_NOTIFIER:-local-token-notifier-00000000000000000000000000000000}
+      SERVICE_TOKEN: ${TOKEN_REVIEWS:-local-token-reviews-00000000000000000000000000000000}
       DATABASE_URL: postgres://reviews_svc:${REVIEWS_DB_PASSWORD:-reviews-local}@postgres:5432/voicecrm?sslmode=disable
       CRM_ADDR: crm:9083
     depends_on:
@@ -111,20 +144,56 @@ services:
       test: [CMD, /app, -healthcheck]
 
   catalog-api:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: catalog-api}}
     ports: ["127.0.0.1:${CATALOG_API_PORT:-8085}:8085"]
+    environment:
+      SERVICE_TOKEN: ${TOKEN_CATALOG_API:-local-token-catalog-api-00000000000000000000000000000000}
+      CRM_ADDR: crm:9083
+      REVIEWS_ADDR: reviews:9084
+      # Number reservations. Off: no phone gateway answers pool numbers yet.
+      CALL_POOL_ENABLED: ${CALL_POOL_ENABLED:-false}
+      CATALOG_PROXY_TOKEN: ${CATALOG_PROXY_TOKEN:-}
+    depends_on:
+      crm: {condition: service_healthy}
+      reviews: {condition: service_healthy}
     healthcheck:
       <<: *health
       test: [CMD, /app, -healthcheck]
 
+  notifier-migrate:
+    build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: notifier}}
+    command: [-migrate]
+    environment:
+      MIGRATE_DATABASE_URL: postgres://voicecrm:${POSTGRES_PASSWORD:-voicecrm-local}@postgres:5432/voicecrm?sslmode=disable
+      APP_DB_USER: notify_svc
+      APP_DB_PASSWORD: ${NOTIFIER_DB_PASSWORD:-notify-local}
+    depends_on:
+      postgres: {condition: service_healthy}
+
   notifier:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: services/Dockerfile, args: {SERVICE: notifier}}
     ports: ["127.0.0.1:${NOTIFIER_PORT:-8086}:8086"]
+    environment:
+      SERVICE_TOKEN: ${TOKEN_NOTIFIER:-local-token-notifier-00000000000000000000000000000000}
+      DATABASE_URL: postgres://notify_svc:${NOTIFIER_DB_PASSWORD:-notify-local}@postgres:5432/voicecrm?sslmode=disable
+      CRM_ADDR: crm:9083
+      REVIEWS_ADDR: reviews:9084
+      # The only sender. It logs item IDs and reaches nobody.
+      SENDER: fake
+      NOTIFY_POLL_SECONDS: ${NOTIFY_POLL_SECONDS:-10}
+      NOTIFY_SUMMARY_SECONDS: ${NOTIFY_SUMMARY_SECONDS:-3600}
+    depends_on:
+      notifier-migrate: {condition: service_completed_successfully}
+      crm: {condition: service_healthy}
+      reviews: {condition: service_healthy}
     healthcheck:
       <<: *health
       test: [CMD, /app, -healthcheck]
 
   ml-vad:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: vad}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -132,6 +201,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-denoise:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: denoise}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -139,6 +209,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-lid:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: lid}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -146,6 +217,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-asr:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: asr}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -153,6 +225,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-nlu:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: nlu}}
     environment:
       ML_BACKEND: fake
@@ -170,6 +243,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-llm:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: llm}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -177,6 +251,7 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   ml-tts:
+    restart: unless-stopped
     build: {context: ./Backend, dockerfile: ml/Dockerfile, args: {POD: tts}}
     environment: {ML_BACKEND: fake}
     healthcheck:
@@ -184,12 +259,17 @@ services:
       test: [CMD, python, -m, common.healthcheck]
 
   web-catalog:
+    restart: unless-stopped
     build: {context: ./WebFrontend, dockerfile: Dockerfile, args: {APP: catalog}}
     ports: ["${CATALOG_WEB_BIND:-127.0.0.1}:${CATALOG_WEB_PORT:-3000}:3000"]
     environment:
       SITE_URL: ${SITE_URL:-http://localhost:3000}
       SITE_INDEXABLE: ${SITE_INDEXABLE:-false}
       MAP_TILE_URL: ${MAP_TILE_URL:-}
+      # Empty shows the built-in sample shops. http://catalog-api:8085 shows the CRM's listed shops.
+      CATALOG_API_URL: ${CATALOG_API_URL:-}
+      CALL_POOL_ENABLED: ${CALL_POOL_ENABLED:-false}
+      CATALOG_PROXY_TOKEN: ${CATALOG_PROXY_TOKEN:-}
       # Phone apps. Empty until the apps are signed and published.
       ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
@@ -204,8 +284,14 @@ services:
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
 
   web-vendor:
+    restart: unless-stopped
     build: {context: ./WebFrontend, dockerfile: Dockerfile, args: {APP: vendor}}
     ports: ["127.0.0.1:${VENDOR_WEB_PORT:-3001}:3000"]
+    environment:
+      OWNER_CRM_URL: http://crm:8083
+      OWNER_NOTIFIER_URL: http://notifier:8086
+      # Set false only to test over plain http from another device on your network.
+      OWNER_COOKIE_SECURE: ${OWNER_COOKIE_SECURE:-true}
     healthcheck:
       <<: *health
       test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]

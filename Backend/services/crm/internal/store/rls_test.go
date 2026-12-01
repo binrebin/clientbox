@@ -36,6 +36,9 @@ func seed(t *testing.T, owner *pgxpool.Pool, v, suffix string) {
 		{"INSERT INTO crm.customers (id, vendor_id, caller_hash, phone_enc) VALUES ($1, $2, 'h', '\\x00')", []any{customer, v}},
 		{"INSERT INTO crm.tickets (vendor_id, branch_id, customer_id, call_id, kind, number) VALUES ($1, $2, $3, 'c', 'complaint', '4071')", []any{v, branch, customer}},
 		{"INSERT INTO crm.faqs (vendor_id, lang, questions, answer) VALUES ($1, 'en', '{q}', 'a')", []any{v}},
+		{"INSERT INTO crm.owner_accounts (id, vendor_id, username, password_hash) VALUES ($1, $2, $3, '\\x00')", []any{customer, v, "owner" + suffix}},
+		{"INSERT INTO crm.owner_sessions (token_hash, vendor_id, account_id, expires_at) VALUES (decode($3, 'escape'), $2, $1, now())", []any{customer, v, "token" + suffix}},
+		{"INSERT INTO crm.ticket_alerts (vendor_id, ticket_id) SELECT vendor_id, id FROM crm.tickets WHERE vendor_id = $1", []any{v}},
 	} {
 		if _, err := owner.Exec(context.Background(), q.sql, q.args...); err != nil {
 			t.Fatalf("%s: %v", q.sql, err)
@@ -126,7 +129,10 @@ func TestOnlyTheKnownFunctionsCrossTenants(t *testing.T) {
 	d, ctx := dbtest.New(t, "crm", "crm_app", migrations.Files), context.Background()
 	rows, _ := d.Owner.Query(ctx, `SELECT proname FROM pg_proc WHERE pronamespace = 'crm'::regnamespace AND prosecdef ORDER BY 1`)
 	got, err := pgx.CollectRows(rows, pgx.RowTo[string])
-	if err != nil || !slices.Equal(got, []string{"branch_vendor", "resolve_number", "review_directory"}) {
+	if err != nil || !slices.Equal(got, []string{
+		"ack_ticket_alerts", "branch_vendor", "drop_expired_sessions", "owner_login", "owner_session",
+		"pending_ticket_alerts", "public_shops", "resolve_number", "review_directory",
+	}) {
 		t.Fatal(got, err)
 	}
 }

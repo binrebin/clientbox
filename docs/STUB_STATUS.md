@@ -126,3 +126,12 @@ Stubs in both apps: two sample shops built into the app; voice messages are reco
 you" sorts the samples. The server has no nearby-shops or voice-message API. Neither the web call page nor the apps
 use the number pool yet. Android text is English only, as is the Apple app.
 
+## Audit gaps (2026-12-01, ADR 0016)
+Built after the [audit](AUDIT_2026-12-01.md): public shop listings and `catalog-api`; website and Android clients
+for it; number reservation (off by default); typed-text call flow in the orchestrator; notifier delivery with a
+**fake** sender. This replaces the earlier "health checks only" rows for `catalog-api`, `orchestrator` and
+`notifier`. No call can be answered by phone yet. Evidence and open items: the audit's gap status table.
+
+## Security (2026-12-01, ADR 0017)
+CRM and reviews gRPC now need per-service tokens; shop owners sign in to a connected owner site; Helm has
+NetworkPolicies (never applied to a cluster). This replaces earlier "unauthenticated" notes. No TLS between services.

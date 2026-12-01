@@ -17,7 +17,7 @@ Status: draft v1 · 2026-11-29 · Sources: `PROMPT.md`, `README.md`, plus the re
 | D7 | In-shop QR | Each branch has a printed QR code that opens a link with a **call button**. The call is a normal phone call to the platform number. |
 | D8 | Rating source (replaces D2) | **Only the caller's words.** No rating question. The score is computed from the likes and dislikes found in the transcript (§6.1). |
 | D9 | Publishing | After **5 distinct callers have expressed an opinion** (replaces the five-spoken-ratings rule). |
-| D10 | Owner conclusion | After each call with feedback, plus a daily one: what callers **disliked, suggested and liked**. |
+| D10 | Owner conclusion | After each call with feedback, plus a daily one: what callers **disliked, suggested and liked**. **Timing replaced by [ADR 0016](adr/0016-owner-delivery.md).** |
 | D11 | Anonymity | Summaries **never name the caller**. Follow-up is only through the ticket number. |
 | D12 | Rating model | **Claude Haiku 4.5 on Amazon Bedrock, India-only profile**, rates each call 1-5 from the caller's words (ADR 0012). |
 | D5 | Transcripts | **Internal only.** Used for platform review, quality and retraining (with consent). The public sees aggregates and anonymised themes only. |

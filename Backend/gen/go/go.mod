@@ -1,6 +1,6 @@
 module github.com/voicecrm/voicecrm/gen/go
 
-go 1.27
+go 1.27.4
 
 require (
 	google.golang.org/grpc v1.85.0

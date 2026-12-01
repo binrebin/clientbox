@@ -1368,6 +1368,840 @@ func (*UpdateTicketStatusResponse) Descriptor() ([]byte, []int) {
 	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{23}
 }
 
+type SetBranchListingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VendorId      string                 `protobuf:"bytes,1,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	BranchId      string                 `protobuf:"bytes,2,opt,name=branch_id,json=branchId,proto3" json:"branch_id,omitempty"`
+	Listed        bool                   `protobuf:"varint,3,opt,name=listed,proto3" json:"listed,omitempty"`
+	Locality      string                 `protobuf:"bytes,4,opt,name=locality,proto3" json:"locality,omitempty"`
+	Region        string                 `protobuf:"bytes,5,opt,name=region,proto3" json:"region,omitempty"`
+	Lat           float64                `protobuf:"fixed64,6,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           float64                `protobuf:"fixed64,7,opt,name=lng,proto3" json:"lng,omitempty"`
+	Languages     []string               `protobuf:"bytes,8,rep,name=languages,proto3" json:"languages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBranchListingRequest) Reset() {
+	*x = SetBranchListingRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBranchListingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBranchListingRequest) ProtoMessage() {}
+
+func (x *SetBranchListingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBranchListingRequest.ProtoReflect.Descriptor instead.
+func (*SetBranchListingRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *SetBranchListingRequest) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *SetBranchListingRequest) GetBranchId() string {
+	if x != nil {
+		return x.BranchId
+	}
+	return ""
+}
+
+func (x *SetBranchListingRequest) GetListed() bool {
+	if x != nil {
+		return x.Listed
+	}
+	return false
+}
+
+func (x *SetBranchListingRequest) GetLocality() string {
+	if x != nil {
+		return x.Locality
+	}
+	return ""
+}
+
+func (x *SetBranchListingRequest) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *SetBranchListingRequest) GetLat() float64 {
+	if x != nil {
+		return x.Lat
+	}
+	return 0
+}
+
+func (x *SetBranchListingRequest) GetLng() float64 {
+	if x != nil {
+		return x.Lng
+	}
+	return 0
+}
+
+func (x *SetBranchListingRequest) GetLanguages() []string {
+	if x != nil {
+		return x.Languages
+	}
+	return nil
+}
+
+type SetBranchListingResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Both are created the first time and never change: stickers are printed.
+	Slug          string `protobuf:"bytes,1,opt,name=slug,proto3" json:"slug,omitempty"`
+	QrCode        string `protobuf:"bytes,2,opt,name=qr_code,json=qrCode,proto3" json:"qr_code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetBranchListingResponse) Reset() {
+	*x = SetBranchListingResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetBranchListingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetBranchListingResponse) ProtoMessage() {}
+
+func (x *SetBranchListingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetBranchListingResponse.ProtoReflect.Descriptor instead.
+func (*SetBranchListingResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *SetBranchListingResponse) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *SetBranchListingResponse) GetQrCode() string {
+	if x != nil {
+		return x.QrCode
+	}
+	return ""
+}
+
+type ListPublicShopsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPublicShopsRequest) Reset() {
+	*x = ListPublicShopsRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPublicShopsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPublicShopsRequest) ProtoMessage() {}
+
+func (x *ListPublicShopsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPublicShopsRequest.ProtoReflect.Descriptor instead.
+func (*ListPublicShopsRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{26}
+}
+
+type PublicShop struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BranchId      string                 `protobuf:"bytes,1,opt,name=branch_id,json=branchId,proto3" json:"branch_id,omitempty"`
+	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	QrCode        string                 `protobuf:"bytes,3,opt,name=qr_code,json=qrCode,proto3" json:"qr_code,omitempty"`
+	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	Category      string                 `protobuf:"bytes,5,opt,name=category,proto3" json:"category,omitempty"`
+	Locality      string                 `protobuf:"bytes,6,opt,name=locality,proto3" json:"locality,omitempty"`
+	Region        string                 `protobuf:"bytes,7,opt,name=region,proto3" json:"region,omitempty"`
+	Lat           float64                `protobuf:"fixed64,8,opt,name=lat,proto3" json:"lat,omitempty"`
+	Lng           float64                `protobuf:"fixed64,9,opt,name=lng,proto3" json:"lng,omitempty"`
+	Languages     []string               `protobuf:"bytes,10,rep,name=languages,proto3" json:"languages,omitempty"`
+	Phone         string                 `protobuf:"bytes,11,opt,name=phone,proto3" json:"phone,omitempty"` // the branch's own platform number; empty if it uses the pool
+	UpdatedAtMs   uint64                 `protobuf:"varint,12,opt,name=updated_at_ms,json=updatedAtMs,proto3" json:"updated_at_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicShop) Reset() {
+	*x = PublicShop{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicShop) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicShop) ProtoMessage() {}
+
+func (x *PublicShop) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicShop.ProtoReflect.Descriptor instead.
+func (*PublicShop) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *PublicShop) GetBranchId() string {
+	if x != nil {
+		return x.BranchId
+	}
+	return ""
+}
+
+func (x *PublicShop) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *PublicShop) GetQrCode() string {
+	if x != nil {
+		return x.QrCode
+	}
+	return ""
+}
+
+func (x *PublicShop) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PublicShop) GetCategory() string {
+	if x != nil {
+		return x.Category
+	}
+	return ""
+}
+
+func (x *PublicShop) GetLocality() string {
+	if x != nil {
+		return x.Locality
+	}
+	return ""
+}
+
+func (x *PublicShop) GetRegion() string {
+	if x != nil {
+		return x.Region
+	}
+	return ""
+}
+
+func (x *PublicShop) GetLat() float64 {
+	if x != nil {
+		return x.Lat
+	}
+	return 0
+}
+
+func (x *PublicShop) GetLng() float64 {
+	if x != nil {
+		return x.Lng
+	}
+	return 0
+}
+
+func (x *PublicShop) GetLanguages() []string {
+	if x != nil {
+		return x.Languages
+	}
+	return nil
+}
+
+func (x *PublicShop) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *PublicShop) GetUpdatedAtMs() uint64 {
+	if x != nil {
+		return x.UpdatedAtMs
+	}
+	return 0
+}
+
+type ListPublicShopsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Shops         []*PublicShop          `protobuf:"bytes,1,rep,name=shops,proto3" json:"shops,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListPublicShopsResponse) Reset() {
+	*x = ListPublicShopsResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPublicShopsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPublicShopsResponse) ProtoMessage() {}
+
+func (x *ListPublicShopsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPublicShopsResponse.ProtoReflect.Descriptor instead.
+func (*ListPublicShopsResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListPublicShopsResponse) GetShops() []*PublicShop {
+	if x != nil {
+		return x.Shops
+	}
+	return nil
+}
+
+type TicketAlert struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	VendorId      string                 `protobuf:"bytes,2,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	BranchId      string                 `protobuf:"bytes,3,opt,name=branch_id,json=branchId,proto3" json:"branch_id,omitempty"`
+	TicketId      string                 `protobuf:"bytes,4,opt,name=ticket_id,json=ticketId,proto3" json:"ticket_id,omitempty"`
+	Number        string                 `protobuf:"bytes,5,opt,name=number,proto3" json:"number,omitempty"`
+	Kind          string                 `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
+	Product       string                 `protobuf:"bytes,7,opt,name=product,proto3" json:"product,omitempty"`
+	Urgent        bool                   `protobuf:"varint,9,opt,name=urgent,proto3" json:"urgent,omitempty"`
+	CreatedAtMs   uint64                 `protobuf:"varint,10,opt,name=created_at_ms,json=createdAtMs,proto3" json:"created_at_ms,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TicketAlert) Reset() {
+	*x = TicketAlert{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TicketAlert) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TicketAlert) ProtoMessage() {}
+
+func (x *TicketAlert) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TicketAlert.ProtoReflect.Descriptor instead.
+func (*TicketAlert) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *TicketAlert) GetId() uint64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *TicketAlert) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetBranchId() string {
+	if x != nil {
+		return x.BranchId
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetTicketId() string {
+	if x != nil {
+		return x.TicketId
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetNumber() string {
+	if x != nil {
+		return x.Number
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetProduct() string {
+	if x != nil {
+		return x.Product
+	}
+	return ""
+}
+
+func (x *TicketAlert) GetUrgent() bool {
+	if x != nil {
+		return x.Urgent
+	}
+	return false
+}
+
+func (x *TicketAlert) GetCreatedAtMs() uint64 {
+	if x != nil {
+		return x.CreatedAtMs
+	}
+	return 0
+}
+
+type ListTicketAlertsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Limit         uint32                 `protobuf:"varint,1,opt,name=limit,proto3" json:"limit,omitempty"` // 0 means the maximum, 100
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTicketAlertsRequest) Reset() {
+	*x = ListTicketAlertsRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTicketAlertsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTicketAlertsRequest) ProtoMessage() {}
+
+func (x *ListTicketAlertsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTicketAlertsRequest.ProtoReflect.Descriptor instead.
+func (*ListTicketAlertsRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ListTicketAlertsRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type ListTicketAlertsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Alerts        []*TicketAlert         `protobuf:"bytes,1,rep,name=alerts,proto3" json:"alerts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTicketAlertsResponse) Reset() {
+	*x = ListTicketAlertsResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTicketAlertsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTicketAlertsResponse) ProtoMessage() {}
+
+func (x *ListTicketAlertsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTicketAlertsResponse.ProtoReflect.Descriptor instead.
+func (*ListTicketAlertsResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ListTicketAlertsResponse) GetAlerts() []*TicketAlert {
+	if x != nil {
+		return x.Alerts
+	}
+	return nil
+}
+
+type AckTicketAlertsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []uint64               `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AckTicketAlertsRequest) Reset() {
+	*x = AckTicketAlertsRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AckTicketAlertsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AckTicketAlertsRequest) ProtoMessage() {}
+
+func (x *AckTicketAlertsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AckTicketAlertsRequest.ProtoReflect.Descriptor instead.
+func (*AckTicketAlertsRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *AckTicketAlertsRequest) GetIds() []uint64 {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AckTicketAlertsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AckTicketAlertsResponse) Reset() {
+	*x = AckTicketAlertsResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AckTicketAlertsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AckTicketAlertsResponse) ProtoMessage() {}
+
+func (x *AckTicketAlertsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AckTicketAlertsResponse.ProtoReflect.Descriptor instead.
+func (*AckTicketAlertsResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{33}
+}
+
+type VerifyOwnerSessionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionToken  string                 `protobuf:"bytes,1,opt,name=session_token,json=sessionToken,proto3" json:"session_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyOwnerSessionRequest) Reset() {
+	*x = VerifyOwnerSessionRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyOwnerSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyOwnerSessionRequest) ProtoMessage() {}
+
+func (x *VerifyOwnerSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyOwnerSessionRequest.ProtoReflect.Descriptor instead.
+func (*VerifyOwnerSessionRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *VerifyOwnerSessionRequest) GetSessionToken() string {
+	if x != nil {
+		return x.SessionToken
+	}
+	return ""
+}
+
+type VerifyOwnerSessionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VendorId      string                 `protobuf:"bytes,1,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *VerifyOwnerSessionResponse) Reset() {
+	*x = VerifyOwnerSessionResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *VerifyOwnerSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*VerifyOwnerSessionResponse) ProtoMessage() {}
+
+func (x *VerifyOwnerSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use VerifyOwnerSessionResponse.ProtoReflect.Descriptor instead.
+func (*VerifyOwnerSessionResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *VerifyOwnerSessionResponse) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+type SetOwnerAccessRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VendorId      string                 `protobuf:"bytes,1,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"` // 3 to 64 of a-z 0-9 . _ -, unique across vendors
+	Revoke        bool                   `protobuf:"varint,3,opt,name=revoke,proto3" json:"revoke,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetOwnerAccessRequest) Reset() {
+	*x = SetOwnerAccessRequest{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetOwnerAccessRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetOwnerAccessRequest) ProtoMessage() {}
+
+func (x *SetOwnerAccessRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetOwnerAccessRequest.ProtoReflect.Descriptor instead.
+func (*SetOwnerAccessRequest) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *SetOwnerAccessRequest) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *SetOwnerAccessRequest) GetUsername() string {
+	if x != nil {
+		return x.Username
+	}
+	return ""
+}
+
+func (x *SetOwnerAccessRequest) GetRevoke() bool {
+	if x != nil {
+		return x.Revoke
+	}
+	return false
+}
+
+type SetOwnerAccessResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Generated by the server and returned only here. Empty after a revoke.
+	Password      string `protobuf:"bytes,1,opt,name=password,proto3" json:"password,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetOwnerAccessResponse) Reset() {
+	*x = SetOwnerAccessResponse{}
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetOwnerAccessResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetOwnerAccessResponse) ProtoMessage() {}
+
+func (x *SetOwnerAccessResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_voicecrm_v1_crm_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetOwnerAccessResponse.ProtoReflect.Descriptor instead.
+func (*SetOwnerAccessResponse) Descriptor() ([]byte, []int) {
+	return file_voicecrm_v1_crm_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *SetOwnerAccessResponse) GetPassword() string {
+	if x != nil {
+		return x.Password
+	}
+	return ""
+}
+
 var File_voicecrm_v1_crm_proto protoreflect.FileDescriptor
 
 const file_voicecrm_v1_crm_proto_rawDesc = "" +
@@ -1457,13 +2291,75 @@ const file_voicecrm_v1_crm_proto_rawDesc = "" +
 	"\tvendor_id\x18\x01 \x01(\tR\bvendorId\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x12\x16\n" +
 	"\x06status\x18\x03 \x01(\tR\x06status\"\x1c\n" +
-	"\x1aUpdateTicketStatusResponse2\x96\x03\n" +
+	"\x1aUpdateTicketStatusResponse\"\xe1\x01\n" +
+	"\x17SetBranchListingRequest\x12\x1b\n" +
+	"\tvendor_id\x18\x01 \x01(\tR\bvendorId\x12\x1b\n" +
+	"\tbranch_id\x18\x02 \x01(\tR\bbranchId\x12\x16\n" +
+	"\x06listed\x18\x03 \x01(\bR\x06listed\x12\x1a\n" +
+	"\blocality\x18\x04 \x01(\tR\blocality\x12\x16\n" +
+	"\x06region\x18\x05 \x01(\tR\x06region\x12\x10\n" +
+	"\x03lat\x18\x06 \x01(\x01R\x03lat\x12\x10\n" +
+	"\x03lng\x18\a \x01(\x01R\x03lng\x12\x1c\n" +
+	"\tlanguages\x18\b \x03(\tR\tlanguages\"G\n" +
+	"\x18SetBranchListingResponse\x12\x12\n" +
+	"\x04slug\x18\x01 \x01(\tR\x04slug\x12\x17\n" +
+	"\aqr_code\x18\x02 \x01(\tR\x06qrCode\"\x18\n" +
+	"\x16ListPublicShopsRequest\"\xb6\x02\n" +
+	"\n" +
+	"PublicShop\x12\x1b\n" +
+	"\tbranch_id\x18\x01 \x01(\tR\bbranchId\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x17\n" +
+	"\aqr_code\x18\x03 \x01(\tR\x06qrCode\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12\x1a\n" +
+	"\bcategory\x18\x05 \x01(\tR\bcategory\x12\x1a\n" +
+	"\blocality\x18\x06 \x01(\tR\blocality\x12\x16\n" +
+	"\x06region\x18\a \x01(\tR\x06region\x12\x10\n" +
+	"\x03lat\x18\b \x01(\x01R\x03lat\x12\x10\n" +
+	"\x03lng\x18\t \x01(\x01R\x03lng\x12\x1c\n" +
+	"\tlanguages\x18\n" +
+	" \x03(\tR\tlanguages\x12\x14\n" +
+	"\x05phone\x18\v \x01(\tR\x05phone\x12\"\n" +
+	"\rupdated_at_ms\x18\f \x01(\x04R\vupdatedAtMs\"H\n" +
+	"\x17ListPublicShopsResponse\x12-\n" +
+	"\x05shops\x18\x01 \x03(\v2\x17.voicecrm.v1.PublicShopR\x05shops\"\xfc\x01\n" +
+	"\vTicketAlert\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x1b\n" +
+	"\tvendor_id\x18\x02 \x01(\tR\bvendorId\x12\x1b\n" +
+	"\tbranch_id\x18\x03 \x01(\tR\bbranchId\x12\x1b\n" +
+	"\tticket_id\x18\x04 \x01(\tR\bticketId\x12\x16\n" +
+	"\x06number\x18\x05 \x01(\tR\x06number\x12\x12\n" +
+	"\x04kind\x18\x06 \x01(\tR\x04kind\x12\x18\n" +
+	"\aproduct\x18\a \x01(\tR\aproduct\x12\x16\n" +
+	"\x06urgent\x18\t \x01(\bR\x06urgent\x12\"\n" +
+	"\rcreated_at_ms\x18\n" +
+	" \x01(\x04R\vcreatedAtMsJ\x04\b\b\x10\t\"/\n" +
+	"\x17ListTicketAlertsRequest\x12\x14\n" +
+	"\x05limit\x18\x01 \x01(\rR\x05limit\"L\n" +
+	"\x18ListTicketAlertsResponse\x120\n" +
+	"\x06alerts\x18\x01 \x03(\v2\x18.voicecrm.v1.TicketAlertR\x06alerts\"*\n" +
+	"\x16AckTicketAlertsRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\x04R\x03ids\"\x19\n" +
+	"\x17AckTicketAlertsResponse\"@\n" +
+	"\x19VerifyOwnerSessionRequest\x12#\n" +
+	"\rsession_token\x18\x01 \x01(\tR\fsessionToken\"9\n" +
+	"\x1aVerifyOwnerSessionResponse\x12\x1b\n" +
+	"\tvendor_id\x18\x01 \x01(\tR\bvendorId\"h\n" +
+	"\x15SetOwnerAccessRequest\x12\x1b\n" +
+	"\tvendor_id\x18\x01 \x01(\tR\bvendorId\x12\x1a\n" +
+	"\busername\x18\x02 \x01(\tR\busername\x12\x16\n" +
+	"\x06revoke\x18\x03 \x01(\bR\x06revoke\"4\n" +
+	"\x16SetOwnerAccessResponse\x12\x1a\n" +
+	"\bpassword\x18\x01 \x01(\tR\bpassword2\x9a\x06\n" +
 	"\n" +
 	"CrmService\x12V\n" +
 	"\rResolveNumber\x12!.voicecrm.v1.ResolveNumberRequest\x1a\".voicecrm.v1.ResolveNumberResponse\x12t\n" +
 	"\x17AnswerFromKnowledgeBase\x12+.voicecrm.v1.AnswerFromKnowledgeBaseRequest\x1a,.voicecrm.v1.AnswerFromKnowledgeBaseResponse\x12S\n" +
 	"\fCreateTicket\x12 .voicecrm.v1.CreateTicketRequest\x1a!.voicecrm.v1.CreateTicketResponse\x12e\n" +
-	"\x12GetReviewDirectory\x12&.voicecrm.v1.GetReviewDirectoryRequest\x1a'.voicecrm.v1.GetReviewDirectoryResponse2\xf0\x04\n" +
+	"\x12GetReviewDirectory\x12&.voicecrm.v1.GetReviewDirectoryRequest\x1a'.voicecrm.v1.GetReviewDirectoryResponse\x12\\\n" +
+	"\x0fListPublicShops\x12#.voicecrm.v1.ListPublicShopsRequest\x1a$.voicecrm.v1.ListPublicShopsResponse\x12_\n" +
+	"\x10ListTicketAlerts\x12$.voicecrm.v1.ListTicketAlertsRequest\x1a%.voicecrm.v1.ListTicketAlertsResponse\x12\\\n" +
+	"\x0fAckTicketAlerts\x12#.voicecrm.v1.AckTicketAlertsRequest\x1a$.voicecrm.v1.AckTicketAlertsResponse\x12e\n" +
+	"\x12VerifyOwnerSession\x12&.voicecrm.v1.VerifyOwnerSessionRequest\x1a'.voicecrm.v1.VerifyOwnerSessionResponse2\xac\x06\n" +
 	"\x0fCrmAdminService\x12S\n" +
 	"\fCreateVendor\x12 .voicecrm.v1.CreateVendorRequest\x1a!.voicecrm.v1.CreateVendorResponse\x12S\n" +
 	"\fCreateBranch\x12 .voicecrm.v1.CreateBranchRequest\x1a!.voicecrm.v1.CreateBranchResponse\x12S\n" +
@@ -1471,7 +2367,9 @@ const file_voicecrm_v1_crm_proto_rawDesc = "" +
 	"\x0eAddStaffNumber\x12\".voicecrm.v1.AddStaffNumberRequest\x1a#.voicecrm.v1.AddStaffNumberResponse\x12J\n" +
 	"\tCreateFaq\x12\x1d.voicecrm.v1.CreateFaqRequest\x1a\x1e.voicecrm.v1.CreateFaqResponse\x12P\n" +
 	"\vListTickets\x12\x1f.voicecrm.v1.ListTicketsRequest\x1a .voicecrm.v1.ListTicketsResponse\x12e\n" +
-	"\x12UpdateTicketStatus\x12&.voicecrm.v1.UpdateTicketStatusRequest\x1a'.voicecrm.v1.UpdateTicketStatusResponseB<Z:github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1b\x06proto3"
+	"\x12UpdateTicketStatus\x12&.voicecrm.v1.UpdateTicketStatusRequest\x1a'.voicecrm.v1.UpdateTicketStatusResponse\x12_\n" +
+	"\x10SetBranchListing\x12$.voicecrm.v1.SetBranchListingRequest\x1a%.voicecrm.v1.SetBranchListingResponse\x12Y\n" +
+	"\x0eSetOwnerAccess\x12\".voicecrm.v1.SetOwnerAccessRequest\x1a#.voicecrm.v1.SetOwnerAccessResponseB<Z:github.com/voicecrm/voicecrm/gen/go/voicecrm/v1;voicecrmv1b\x06proto3"
 
 var (
 	file_voicecrm_v1_crm_proto_rawDescOnce sync.Once
@@ -1485,7 +2383,7 @@ func file_voicecrm_v1_crm_proto_rawDescGZIP() []byte {
 	return file_voicecrm_v1_crm_proto_rawDescData
 }
 
-var file_voicecrm_v1_crm_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_voicecrm_v1_crm_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_voicecrm_v1_crm_proto_goTypes = []any{
 	(*ResolveNumberRequest)(nil),            // 0: voicecrm.v1.ResolveNumberRequest
 	(*ResolveNumberResponse)(nil),           // 1: voicecrm.v1.ResolveNumberResponse
@@ -1511,37 +2409,65 @@ var file_voicecrm_v1_crm_proto_goTypes = []any{
 	(*ListTicketsResponse)(nil),             // 21: voicecrm.v1.ListTicketsResponse
 	(*UpdateTicketStatusRequest)(nil),       // 22: voicecrm.v1.UpdateTicketStatusRequest
 	(*UpdateTicketStatusResponse)(nil),      // 23: voicecrm.v1.UpdateTicketStatusResponse
+	(*SetBranchListingRequest)(nil),         // 24: voicecrm.v1.SetBranchListingRequest
+	(*SetBranchListingResponse)(nil),        // 25: voicecrm.v1.SetBranchListingResponse
+	(*ListPublicShopsRequest)(nil),          // 26: voicecrm.v1.ListPublicShopsRequest
+	(*PublicShop)(nil),                      // 27: voicecrm.v1.PublicShop
+	(*ListPublicShopsResponse)(nil),         // 28: voicecrm.v1.ListPublicShopsResponse
+	(*TicketAlert)(nil),                     // 29: voicecrm.v1.TicketAlert
+	(*ListTicketAlertsRequest)(nil),         // 30: voicecrm.v1.ListTicketAlertsRequest
+	(*ListTicketAlertsResponse)(nil),        // 31: voicecrm.v1.ListTicketAlertsResponse
+	(*AckTicketAlertsRequest)(nil),          // 32: voicecrm.v1.AckTicketAlertsRequest
+	(*AckTicketAlertsResponse)(nil),         // 33: voicecrm.v1.AckTicketAlertsResponse
+	(*VerifyOwnerSessionRequest)(nil),       // 34: voicecrm.v1.VerifyOwnerSessionRequest
+	(*VerifyOwnerSessionResponse)(nil),      // 35: voicecrm.v1.VerifyOwnerSessionResponse
+	(*SetOwnerAccessRequest)(nil),           // 36: voicecrm.v1.SetOwnerAccessRequest
+	(*SetOwnerAccessResponse)(nil),          // 37: voicecrm.v1.SetOwnerAccessResponse
 }
 var file_voicecrm_v1_crm_proto_depIdxs = []int32{
 	7,  // 0: voicecrm.v1.GetReviewDirectoryResponse.branches:type_name -> voicecrm.v1.BranchDirectory
 	19, // 1: voicecrm.v1.ListTicketsResponse.tickets:type_name -> voicecrm.v1.Ticket
-	0,  // 2: voicecrm.v1.CrmService.ResolveNumber:input_type -> voicecrm.v1.ResolveNumberRequest
-	2,  // 3: voicecrm.v1.CrmService.AnswerFromKnowledgeBase:input_type -> voicecrm.v1.AnswerFromKnowledgeBaseRequest
-	4,  // 4: voicecrm.v1.CrmService.CreateTicket:input_type -> voicecrm.v1.CreateTicketRequest
-	6,  // 5: voicecrm.v1.CrmService.GetReviewDirectory:input_type -> voicecrm.v1.GetReviewDirectoryRequest
-	9,  // 6: voicecrm.v1.CrmAdminService.CreateVendor:input_type -> voicecrm.v1.CreateVendorRequest
-	11, // 7: voicecrm.v1.CrmAdminService.CreateBranch:input_type -> voicecrm.v1.CreateBranchRequest
-	13, // 8: voicecrm.v1.CrmAdminService.AssignNumber:input_type -> voicecrm.v1.AssignNumberRequest
-	15, // 9: voicecrm.v1.CrmAdminService.AddStaffNumber:input_type -> voicecrm.v1.AddStaffNumberRequest
-	17, // 10: voicecrm.v1.CrmAdminService.CreateFaq:input_type -> voicecrm.v1.CreateFaqRequest
-	20, // 11: voicecrm.v1.CrmAdminService.ListTickets:input_type -> voicecrm.v1.ListTicketsRequest
-	22, // 12: voicecrm.v1.CrmAdminService.UpdateTicketStatus:input_type -> voicecrm.v1.UpdateTicketStatusRequest
-	1,  // 13: voicecrm.v1.CrmService.ResolveNumber:output_type -> voicecrm.v1.ResolveNumberResponse
-	3,  // 14: voicecrm.v1.CrmService.AnswerFromKnowledgeBase:output_type -> voicecrm.v1.AnswerFromKnowledgeBaseResponse
-	5,  // 15: voicecrm.v1.CrmService.CreateTicket:output_type -> voicecrm.v1.CreateTicketResponse
-	8,  // 16: voicecrm.v1.CrmService.GetReviewDirectory:output_type -> voicecrm.v1.GetReviewDirectoryResponse
-	10, // 17: voicecrm.v1.CrmAdminService.CreateVendor:output_type -> voicecrm.v1.CreateVendorResponse
-	12, // 18: voicecrm.v1.CrmAdminService.CreateBranch:output_type -> voicecrm.v1.CreateBranchResponse
-	14, // 19: voicecrm.v1.CrmAdminService.AssignNumber:output_type -> voicecrm.v1.AssignNumberResponse
-	16, // 20: voicecrm.v1.CrmAdminService.AddStaffNumber:output_type -> voicecrm.v1.AddStaffNumberResponse
-	18, // 21: voicecrm.v1.CrmAdminService.CreateFaq:output_type -> voicecrm.v1.CreateFaqResponse
-	21, // 22: voicecrm.v1.CrmAdminService.ListTickets:output_type -> voicecrm.v1.ListTicketsResponse
-	23, // 23: voicecrm.v1.CrmAdminService.UpdateTicketStatus:output_type -> voicecrm.v1.UpdateTicketStatusResponse
-	13, // [13:24] is the sub-list for method output_type
-	2,  // [2:13] is the sub-list for method input_type
-	2,  // [2:2] is the sub-list for extension type_name
-	2,  // [2:2] is the sub-list for extension extendee
-	0,  // [0:2] is the sub-list for field type_name
+	27, // 2: voicecrm.v1.ListPublicShopsResponse.shops:type_name -> voicecrm.v1.PublicShop
+	29, // 3: voicecrm.v1.ListTicketAlertsResponse.alerts:type_name -> voicecrm.v1.TicketAlert
+	0,  // 4: voicecrm.v1.CrmService.ResolveNumber:input_type -> voicecrm.v1.ResolveNumberRequest
+	2,  // 5: voicecrm.v1.CrmService.AnswerFromKnowledgeBase:input_type -> voicecrm.v1.AnswerFromKnowledgeBaseRequest
+	4,  // 6: voicecrm.v1.CrmService.CreateTicket:input_type -> voicecrm.v1.CreateTicketRequest
+	6,  // 7: voicecrm.v1.CrmService.GetReviewDirectory:input_type -> voicecrm.v1.GetReviewDirectoryRequest
+	26, // 8: voicecrm.v1.CrmService.ListPublicShops:input_type -> voicecrm.v1.ListPublicShopsRequest
+	30, // 9: voicecrm.v1.CrmService.ListTicketAlerts:input_type -> voicecrm.v1.ListTicketAlertsRequest
+	32, // 10: voicecrm.v1.CrmService.AckTicketAlerts:input_type -> voicecrm.v1.AckTicketAlertsRequest
+	34, // 11: voicecrm.v1.CrmService.VerifyOwnerSession:input_type -> voicecrm.v1.VerifyOwnerSessionRequest
+	9,  // 12: voicecrm.v1.CrmAdminService.CreateVendor:input_type -> voicecrm.v1.CreateVendorRequest
+	11, // 13: voicecrm.v1.CrmAdminService.CreateBranch:input_type -> voicecrm.v1.CreateBranchRequest
+	13, // 14: voicecrm.v1.CrmAdminService.AssignNumber:input_type -> voicecrm.v1.AssignNumberRequest
+	15, // 15: voicecrm.v1.CrmAdminService.AddStaffNumber:input_type -> voicecrm.v1.AddStaffNumberRequest
+	17, // 16: voicecrm.v1.CrmAdminService.CreateFaq:input_type -> voicecrm.v1.CreateFaqRequest
+	20, // 17: voicecrm.v1.CrmAdminService.ListTickets:input_type -> voicecrm.v1.ListTicketsRequest
+	22, // 18: voicecrm.v1.CrmAdminService.UpdateTicketStatus:input_type -> voicecrm.v1.UpdateTicketStatusRequest
+	24, // 19: voicecrm.v1.CrmAdminService.SetBranchListing:input_type -> voicecrm.v1.SetBranchListingRequest
+	36, // 20: voicecrm.v1.CrmAdminService.SetOwnerAccess:input_type -> voicecrm.v1.SetOwnerAccessRequest
+	1,  // 21: voicecrm.v1.CrmService.ResolveNumber:output_type -> voicecrm.v1.ResolveNumberResponse
+	3,  // 22: voicecrm.v1.CrmService.AnswerFromKnowledgeBase:output_type -> voicecrm.v1.AnswerFromKnowledgeBaseResponse
+	5,  // 23: voicecrm.v1.CrmService.CreateTicket:output_type -> voicecrm.v1.CreateTicketResponse
+	8,  // 24: voicecrm.v1.CrmService.GetReviewDirectory:output_type -> voicecrm.v1.GetReviewDirectoryResponse
+	28, // 25: voicecrm.v1.CrmService.ListPublicShops:output_type -> voicecrm.v1.ListPublicShopsResponse
+	31, // 26: voicecrm.v1.CrmService.ListTicketAlerts:output_type -> voicecrm.v1.ListTicketAlertsResponse
+	33, // 27: voicecrm.v1.CrmService.AckTicketAlerts:output_type -> voicecrm.v1.AckTicketAlertsResponse
+	35, // 28: voicecrm.v1.CrmService.VerifyOwnerSession:output_type -> voicecrm.v1.VerifyOwnerSessionResponse
+	10, // 29: voicecrm.v1.CrmAdminService.CreateVendor:output_type -> voicecrm.v1.CreateVendorResponse
+	12, // 30: voicecrm.v1.CrmAdminService.CreateBranch:output_type -> voicecrm.v1.CreateBranchResponse
+	14, // 31: voicecrm.v1.CrmAdminService.AssignNumber:output_type -> voicecrm.v1.AssignNumberResponse
+	16, // 32: voicecrm.v1.CrmAdminService.AddStaffNumber:output_type -> voicecrm.v1.AddStaffNumberResponse
+	18, // 33: voicecrm.v1.CrmAdminService.CreateFaq:output_type -> voicecrm.v1.CreateFaqResponse
+	21, // 34: voicecrm.v1.CrmAdminService.ListTickets:output_type -> voicecrm.v1.ListTicketsResponse
+	23, // 35: voicecrm.v1.CrmAdminService.UpdateTicketStatus:output_type -> voicecrm.v1.UpdateTicketStatusResponse
+	25, // 36: voicecrm.v1.CrmAdminService.SetBranchListing:output_type -> voicecrm.v1.SetBranchListingResponse
+	37, // 37: voicecrm.v1.CrmAdminService.SetOwnerAccess:output_type -> voicecrm.v1.SetOwnerAccessResponse
+	21, // [21:38] is the sub-list for method output_type
+	4,  // [4:21] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_voicecrm_v1_crm_proto_init() }
@@ -1555,7 +2481,7 @@ func file_voicecrm_v1_crm_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_voicecrm_v1_crm_proto_rawDesc), len(file_voicecrm_v1_crm_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

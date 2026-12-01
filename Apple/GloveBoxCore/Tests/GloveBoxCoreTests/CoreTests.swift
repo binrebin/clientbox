@@ -21,6 +21,17 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    func testReadsTheCatalogReply() throws {
+        let body = """
+        {"shops":[{"slug":"a","qrCode":"abcd2345","name":"A","category":"","locality":"Kochi","region":"Kerala",
+        "lat":9.9,"lng":76.2,"phone":null,"rating":null,"votes":2,"sample":false}]}
+        """
+        let live = LoadedShopRepository(all: try parseShops(Data(body.utf8)))
+        XCTAssertNil(live.shop(qrCode: "ABCD2345")?.phone)
+        XCTAssertEqual(live.shop(qrCode: "abcd2345")?.votes, 2)
+        XCTAssertThrowsError(try parseShops(Data(#"{"error":"x"}"#.utf8)))
+    }
+
     func testListsNearestFirst() {
         let nearChennai = GeoPoint(lat: 13.0, lng: 80.2)
         XCTAssertEqual(shops.list(from: nearChennai).first?.qrCode, "demo3mp")

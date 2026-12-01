@@ -207,7 +207,11 @@ func (s *Store) CreateTicket(ctx context.Context, t NewTicket) (id, number strin
 				if errors.Is(err, pgx.ErrNoRows) {
 					continue // number taken
 				}
+				if err != nil {
+					return err
+				}
 				number = candidate
+				_, err = tx.Exec(ctx, "INSERT INTO crm.ticket_alerts (vendor_id, ticket_id) VALUES ($1, $2)", t.VendorID, id)
 				return err
 			}
 		}

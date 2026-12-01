@@ -1,7 +1,8 @@
 // Package grpcapi serves voicecrm.v1.CrmService and CrmAdminService.
 //
-// There is no authentication yet. Whoever can reach the port chooses the vendor,
-// so row-level security protects against bugs here, not against that caller.
+// Callers are authenticated and limited to their methods by libs/go/auth (see
+// Policy). A caller allowed to name a vendor is trusted to name the right one;
+// row-level security protects against bugs here. Owners never use this port.
 package grpcapi
 
 import (

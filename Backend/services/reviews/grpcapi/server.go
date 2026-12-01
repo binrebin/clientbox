@@ -1,13 +1,14 @@
 // Package grpcapi serves voicecrm.v1.ReviewsService.
 //
-// It has no authentication yet. It must stay on the private network, because
-// anyone who can reach it can submit signals and list caller hashes.
+// Callers are authenticated and limited to their methods by libs/go/auth (see
+// Policy). Tokens travel in clear text, so it must stay on the private network.
 package grpcapi
 
 import (
 	"context"
 	"errors"
 	"log/slog"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
@@ -39,6 +40,9 @@ type Server struct {
 	// or conclusion is produced, so staff calls cannot slip through.
 	Directory directory.Source
 	Now       func() time.Time
+	// AllowUnknownBranches accepts calls for branches the directory does not
+	// list. Only for trials without a CRM, where the directory is empty.
+	AllowUnknownBranches bool
 }
 
 // SubmitSignal records one call, keyed by call_id.
@@ -47,15 +51,19 @@ func (s *Server) SubmitSignal(ctx context.Context, r *pb.SubmitSignalRequest) (*
 	if err != nil {
 		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
+	// Read and check the directory before storing, so a wrong or stale branch ID
+	// leaves no vote behind. Nothing is stored if this fails; callers can retry.
+	dir, err := s.directory(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if _, known := dir.Owner[sig.BranchID]; !known && !s.AllowUnknownBranches {
+		return nil, status.Error(codes.NotFound, "branch not found")
+	}
 	if err := s.Store.Add(ctx, sig); errors.Is(err, store.ErrConflict) {
 		return nil, status.Error(codes.AlreadyExists, err.Error())
 	} else if err != nil {
 		return nil, internal("add signal", err)
-	}
-	// The call is already stored, so a retry after this error is safe.
-	dir, err := s.directory(ctx)
-	if err != nil {
-		return nil, err
 	}
 	// Excluded calls are stored too, so every exclusion can be audited.
 	reason := fraud.Exclude(sig, dir, s.Config.Fraud, s.Config.Scoring)
@@ -80,7 +88,9 @@ func (s *Server) GetDailyDigest(ctx context.Context, r *pb.GetDailyDigestRequest
 		return nil, err
 	}
 	digest := conclusion.Daily(signals, r.GetBranchId(), day, dir, s.Config.Scoring)
-	out := &pb.GetDailyDigestResponse{Calls: uint32(digest.Calls), SpokenText: digest.Spoken}
+	out := &pb.GetDailyDigestResponse{
+		Calls: uint32(digest.Calls), Callers: uint32(digest.Callers), SpokenText: digest.Spoken,
+	}
 	for _, it := range digest.Items {
 		out.Items = append(out.Items, &pb.DigestItem{
 			Kind: kindToProto[it.Kind], Aspect: aspectFromName(it.Aspect), Callers: uint32(it.Callers),
@@ -189,6 +199,29 @@ func (s *Server) GetBranchRating(ctx context.Context, r *pb.GetBranchRatingReque
 		return nil, err
 	}
 	return toRating(res.Ratings[r.GetBranchId()]), nil
+}
+
+// maxBatch bounds one GetBranchRatings request.
+const maxBatch = 1000
+
+// GetBranchRatings returns many ratings from one evaluation of the signals.
+func (s *Server) GetBranchRatings(ctx context.Context, r *pb.GetBranchRatingsRequest) (*pb.GetBranchRatingsResponse, error) {
+	out := &pb.GetBranchRatingsResponse{Ratings: map[string]*pb.GetBranchRatingResponse{}}
+	ids := r.GetBranchIds()
+	if len(ids) == 0 {
+		return out, nil
+	}
+	if len(ids) > maxBatch || slices.Contains(ids, "") {
+		return nil, status.Errorf(codes.InvalidArgument, "give at most %d branch ids", maxBatch)
+	}
+	res, err := s.evaluate(ctx, ids[0])
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		out.Ratings[id] = toRating(res.Ratings[id])
+	}
+	return out, nil
 }
 
 // Recompute evaluates a branch afresh. With no cache yet, it equals a read.

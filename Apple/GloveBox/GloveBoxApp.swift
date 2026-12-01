@@ -5,7 +5,7 @@ import SwiftUI
 struct GloveBoxApp: App {
     var body: some Scene {
         WindowGroup {
-            RootView(shops: SampleShopRepository(), sender: UnsupportedSender())
+            CatalogView()
         }
     }
 }
@@ -18,6 +18,8 @@ enum AppTab: Hashable {
 struct RootView: View {
     let shops: any ShopRepository
     let sender: any VoiceMessageSender
+    /// Set by CatalogView for every link, including one received while loading.
+    @Binding var pendingLink: URL?
 
     @State private var tab = AppTab.scan
     @State private var scanPath: [Shop] = []
@@ -48,8 +50,10 @@ struct RootView: View {
                     .padding(.horizontal)
             }
         }
-        // Receives both glovebox:// links and universal links.
-        .onOpenURL { url in
+        // Handles both glovebox:// links and universal links.
+        .onChange(of: pendingLink, initial: true) { _, link in
+            guard let url = link else { return }
+            pendingLink = nil
             tab = .scan
             if let code = qrCode(from: url.absoluteString), let shop = shops.shop(qrCode: code) {
                 open(shop)

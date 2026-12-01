@@ -205,7 +205,10 @@ type RouteCallResponse struct {
 	Reason string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
 	// When not matched: the cached prompt to play before hanging up
 	// ("Scan the GloveBox QR code and call"). See docs/flows/pool_prompts.yaml.
-	PromptKey     string `protobuf:"bytes,7,opt,name=prompt_key,json=promptKey,proto3" json:"prompt_key,omitempty"`
+	PromptKey string `protobuf:"bytes,7,opt,name=prompt_key,json=promptKey,proto3" json:"prompt_key,omitempty"`
+	// Set only for a matched call with a usable caller ID. The caller of this RPC
+	// sends it to reviews, so only the CRM needs the hash key.
+	CallerHash    string `protobuf:"bytes,8,opt,name=caller_hash,json=callerHash,proto3" json:"caller_hash,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -278,6 +281,13 @@ func (x *RouteCallResponse) GetReason() string {
 func (x *RouteCallResponse) GetPromptKey() string {
 	if x != nil {
 		return x.PromptKey
+	}
+	return ""
+}
+
+func (x *RouteCallResponse) GetCallerHash() string {
+	if x != nil {
+		return x.CallerHash
 	}
 	return ""
 }
@@ -580,7 +590,7 @@ const file_voicecrm_v1_routing_proto_rawDesc = "" +
 	"\x10RouteCallRequest\x12\x1f\n" +
 	"\vpool_number\x18\x01 \x01(\tR\n" +
 	"poolNumber\x12#\n" +
-	"\rcaller_number\x18\x02 \x01(\tR\fcallerNumber\"\xbd\x01\n" +
+	"\rcaller_number\x18\x02 \x01(\tR\fcallerNumber\"\xde\x01\n" +
 	"\x11RouteCallResponse\x12\x18\n" +
 	"\amatched\x18\x01 \x01(\bR\amatched\x12\x1b\n" +
 	"\tvendor_id\x18\x02 \x01(\tR\bvendorId\x12\x1b\n" +
@@ -588,7 +598,9 @@ const file_voicecrm_v1_routing_proto_rawDesc = "" +
 	"\acall_id\x18\x05 \x01(\x04R\x06callId\x12\x16\n" +
 	"\x06reason\x18\x06 \x01(\tR\x06reason\x12\x1d\n" +
 	"\n" +
-	"prompt_key\x18\a \x01(\tR\tpromptKeyJ\x04\b\x04\x10\x05\"P\n" +
+	"prompt_key\x18\a \x01(\tR\tpromptKey\x12\x1f\n" +
+	"\vcaller_hash\x18\b \x01(\tR\n" +
+	"callerHashJ\x04\b\x04\x10\x05\"P\n" +
 	"\x0eEndCallRequest\x12\x1f\n" +
 	"\vpool_number\x18\x01 \x01(\tR\n" +
 	"poolNumber\x12\x17\n" +

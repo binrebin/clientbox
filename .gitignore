@@ -1,8 +1,11 @@
 .bin/
 .env
+.env.deploy
 node_modules/
 .next/
 next-env.d.ts
+# copied from node_modules before each web build
+WebFrontend/catalog/public/maplibre/
 *.tsbuildinfo
 __pycache__/
 .venv/

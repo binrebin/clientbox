@@ -9,3 +9,4 @@
 **/.ruff_cache
 models/**/*.onnx
 models/**/*.data
+.env.deploy

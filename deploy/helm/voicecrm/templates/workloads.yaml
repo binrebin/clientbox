@@ -59,6 +59,16 @@ spec:
             {{- if $w.crmClient }}
             - {name: CRM_ADDR, value: "{{ $.Release.Name }}-crm:{{ $.Values.workloads.crm.grpcPort }}"}
             {{- end }}
+            {{- if $w.reviewsClient }}
+            - {name: REVIEWS_ADDR, value: "{{ $.Release.Name }}-reviews:{{ $.Values.workloads.reviews.grpcPort }}"}
+            {{- end }}
+            {{- if eq $name "web-vendor" }}
+            - {name: OWNER_CRM_URL, value: "http://{{ $.Release.Name }}-crm:{{ $.Values.workloads.crm.port }}"}
+            - {name: OWNER_NOTIFIER_URL, value: "http://{{ $.Release.Name }}-notifier:{{ $.Values.workloads.notifier.port }}"}
+            {{- end }}
+            {{- if eq $name "web-catalog" }}
+            - {name: CATALOG_API_URL, value: "http://{{ $.Release.Name }}-catalog-api:{{ (index $.Values.workloads "catalog-api").port }}"}
+            {{- end }}
             {{- if eq $w.kind "grpc" }}
             - {name: ML_BACKEND, value: fake}
             {{- end }}
@@ -74,7 +84,7 @@ spec:
             {{- if eq $w.kind "grpc" }}
             grpc: {port: {{ $w.port }}}
             {{- else }}
-            httpGet: {path: {{ if eq $w.kind "web" }}/api/healthz{{ else }}/healthz{{ end }}, port: {{ $w.port }}}
+            httpGet: {path: {{ if eq $w.kind "web" }}/api/healthz{{ else }}/readyz{{ end }}, port: {{ $w.port }}}
             {{- end }}
           livenessProbe:
             {{- if eq $w.kind "grpc" }}

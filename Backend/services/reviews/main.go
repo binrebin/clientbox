@@ -1,12 +1,14 @@
 // Command reviews turns calls into per-caller votes and shop ratings. It serves
-// health over HTTP and voicecrm.v1.ReviewsService over gRPC.
+// health over HTTP and voicecrm.v1.ReviewsService over gRPC. Every gRPC call
+// needs a service token (TOKEN_<CALLER>, see grpcapi.Policy); SERVICE_TOKEN is
+// its own, for the CRM.
 //
 //	reviews            run the service
 //	reviews -migrate   apply the schema as the database owner, then exit
 //
 // DATABASE_URL and CRM_ADDR are required. ALLOW_MEMORY_STORE=true runs without
-// either, for trying the service alone: nothing is kept and the staff and
-// same-owner rules cannot fire.
+// either, for trying the service alone: nothing is kept, any branch ID is
+// accepted, and the staff and same-owner rules cannot fire.
 package main
 
 import (
@@ -24,6 +26,7 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 
 	pb "github.com/voicecrm/voicecrm/gen/go/voicecrm/v1"
+	"github.com/voicecrm/voicecrm/libs/go/auth"
 	"github.com/voicecrm/voicecrm/libs/go/config"
 	"github.com/voicecrm/voicecrm/libs/go/db"
 	"github.com/voicecrm/voicecrm/libs/go/health"
@@ -55,6 +58,10 @@ func run() error {
 		return runMigrations(ctx)
 	}
 
+	guard, err := auth.NewGuard(grpcapi.Policy(), os.Getenv)
+	if err != nil {
+		return fmt.Errorf("refusing to start: %w", err)
+	}
 	api := &grpcapi.Server{Config: engine.DefaultConfig(), Now: time.Now}
 	var ready func(context.Context) error
 	url, crmAddr := os.Getenv("DATABASE_URL"), os.Getenv("CRM_ADDR")
@@ -69,7 +76,11 @@ func run() error {
 		if err := db.RequireRestricted(ctx, pool, "crm"); err != nil {
 			return fmt.Errorf("refusing to start: %w", err)
 		}
-		conn, err := grpc.NewClient(crmAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+		token, err := auth.ClientToken(os.Getenv)
+		if err != nil {
+			return fmt.Errorf("refusing to start: %w", err)
+		}
+		conn, err := grpc.NewClient(crmAddr, grpc.WithTransportCredentials(insecure.NewCredentials()), token)
 		if err != nil {
 			return err
 		}
@@ -80,6 +91,7 @@ func run() error {
 	case os.Getenv("ALLOW_MEMORY_STORE") == "true":
 		slog.Warn("in-memory store and empty shop directory: for local trials only")
 		api.Store, api.Directory = store.NewMemory(), directory.Static(fraud.Directory{})
+		api.AllowUnknownBranches = true
 	default:
 		return errors.New("DATABASE_URL and CRM_ADDR are required (or ALLOW_MEMORY_STORE=true)")
 	}
@@ -89,7 +101,7 @@ func run() error {
 		if err != nil {
 			return err
 		}
-		srv := grpc.NewServer()
+		srv := grpc.NewServer(guard.ServerOptions()...)
 		pb.RegisterReviewsServiceServer(srv, api)
 		go func() {
 			<-ctx.Done()

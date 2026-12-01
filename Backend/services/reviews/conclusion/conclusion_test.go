@@ -89,7 +89,7 @@ func TestDailyCountsEachCallerOnceAndStaysAnonymous(t *testing.T) {
 	if got.Calls != 5 {
 		t.Fatalf("calls %d", got.Calls)
 	}
-	want := "Today, feedback calls: 5. Not liked: timeliness 2. Liked: staff 3."
+	want := "Feedback calls on 10 Mar: 5. Not liked: timeliness 2. Liked: staff 3."
 	if got.Spoken != want {
 		t.Fatalf("got %q", got.Spoken)
 	}

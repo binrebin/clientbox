@@ -3,8 +3,8 @@ import { Badge, Icon, type IconName, Logo } from "@glovebox/ui/components";
 
 const NAV: { label: string; icon: IconName; href?: string }[] = [
   { label: "Dashboard", icon: "home", href: "/" },
-  { label: "Feedback inbox", icon: "inbox" },
-  { label: "Tickets", icon: "ticket" },
+  { label: "Feedback inbox", icon: "inbox", href: "/#inbox" },
+  { label: "Tickets", icon: "ticket", href: "/#tickets" },
   { label: "Ratings", icon: "star" },
   { label: "Shop details & FAQ", icon: "store" },
   { label: "Design system", icon: "palette", href: "/design" },
@@ -35,7 +35,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
         <div className="mx-4 mt-auto hidden rounded-2xl bg-indigo-deep p-4 text-sm text-indigo-100 lg:absolute lg:inset-x-0 lg:bottom-4 lg:block">
           <Icon name="speaker" className="mb-2 size-6 text-sun-300" />
-          Customer summaries will also play on your counter box.
+          Later, summaries will also play on a box at your counter.
         </div>
       </aside>
       <main className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:px-8">{children}</main>

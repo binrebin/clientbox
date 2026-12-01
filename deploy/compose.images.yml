@@ -1,0 +1,38 @@
+# Used by `make deploy`: run the Compose stack from registry images instead of building.
+services:
+  gateway:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/gateway:${IMAGE_TAG:?set IMAGE_TAG}
+  orchestrator:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/orchestrator:${IMAGE_TAG:?set IMAGE_TAG}
+  crm:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/crm:${IMAGE_TAG:?set IMAGE_TAG}
+  reviews:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/reviews:${IMAGE_TAG:?set IMAGE_TAG}
+  catalog-api:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/catalog-api:${IMAGE_TAG:?set IMAGE_TAG}
+  notifier:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/notifier:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-vad:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-vad:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-denoise:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-denoise:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-lid:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-lid:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-asr:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-asr:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-nlu:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-nlu:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-llm:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-llm:${IMAGE_TAG:?set IMAGE_TAG}
+  ml-tts:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/ml-tts:${IMAGE_TAG:?set IMAGE_TAG}
+  web-catalog:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/web-catalog:${IMAGE_TAG:?set IMAGE_TAG}
+  web-vendor:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/web-vendor:${IMAGE_TAG:?set IMAGE_TAG}
+  crm-migrate:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/crm:${IMAGE_TAG:?set IMAGE_TAG}
+  reviews-migrate:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/reviews:${IMAGE_TAG:?set IMAGE_TAG}
+  notifier-migrate:
+    image: ${IMAGE_REGISTRY:?set IMAGE_REGISTRY}/notifier:${IMAGE_TAG:?set IMAGE_TAG}

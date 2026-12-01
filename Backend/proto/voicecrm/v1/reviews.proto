@@ -9,6 +9,8 @@ import "voicecrm/v1/feedback.proto";
 service ReviewsService {
   rpc SubmitSignal(SubmitSignalRequest) returns (SubmitSignalResponse);
   rpc GetBranchRating(GetBranchRatingRequest) returns (GetBranchRatingResponse);
+  // Many ratings from one evaluation, for the public catalog.
+  rpc GetBranchRatings(GetBranchRatingsRequest) returns (GetBranchRatingsResponse);
   // Internal moderation only: returns caller hashes. Never expose publicly.
   rpc ListVotes(ListVotesRequest) returns (ListVotesResponse);
   rpc Recompute(RecomputeRequest) returns (RecomputeResponse);
@@ -95,4 +97,13 @@ message GetDailyDigestResponse {
   uint32 calls = 1; // calls with feedback that day
   repeated DigestItem items = 2;
   string spoken_text = 3; // English template until the LLM and TTS stubs exist
+  uint32 callers = 4; // distinct callers with feedback that day
+}
+
+message GetBranchRatingsRequest {
+  repeated string branch_ids = 1; // at most 1000
+}
+
+message GetBranchRatingsResponse {
+  map<string, GetBranchRatingResponse> ratings = 1; // every requested branch
 }

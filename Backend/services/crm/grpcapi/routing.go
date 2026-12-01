@@ -94,7 +94,9 @@ func (s *Routing) RouteCall(ctx context.Context, r *pb.RouteCallRequest) (*pb.Ro
 	}
 	out := &pb.RouteCallResponse{Matched: route.Matched, VendorId: route.VendorID, BranchId: route.BranchID,
 		CallId: uint64(route.CallID), Reason: route.Reason}
-	if !route.Matched {
+	if route.Matched {
+		out.CallerHash = s.caller(r.GetCallerNumber())
+	} else {
 		out.PromptKey = ScanAndCallPrompt
 	}
 	return out, nil

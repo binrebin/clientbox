@@ -22,18 +22,27 @@ adb shell am start -a android.intent.action.VIEW -d glovebox://q/demo2kc -p com.
 
 | Feature | State |
 |---|---|
-| Scan a sticker (Google code scanner) | Needs Google Play services. No camera permission. The code is looked up in sample data |
+| Scan a sticker (Google code scanner) | Needs Google Play services. No camera permission. The code is looked up in the loaded shop list |
 | `glovebox://q/CODE` links from the web page | Works |
 | Call the shop | Opens the dialer. Off for the sample shops, which have no number |
 | Voice message | Records up to 60 s. **Sending is a stub**: nothing leaves the phone |
-| Shops near you | Sorts the two **sample shops** by distance, on the phone |
+| Shops near you | Sorts the loaded shops by distance, on the phone |
 
 Checked on an Android 16 (API 36) emulator: the app link, an unknown code, recording and
 deleting a voice message, sorting by location, and opening the scanner. Reading a real
 QR code with a camera, and placing a call, have not been tested.
 
-To connect a server, implement `ShopRepository` and `VoiceMessageSender`. Neither server
-API exists yet: `catalog-api` only answers health checks, and no service accepts a voice message.
+## Shops from your server
+By default the app has two built-in sample shops. To read the shops listed in the CRM, build with the
+`catalog-api` address. From the emulator, your computer is `10.0.2.2`:
+
+```bash
+cd Android && ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:assembleDebug -PgloveboxApi=http://10.0.2.2:8085
+```
+
+Only debug builds allow `http`. A real phone cannot reach the local stack, which listens on localhost only.
+This path has unit tests and builds; it has not been run on an emulator or phone. Voice messages still have
+no server: no service accepts them. The app does not reserve pool numbers.
 
 Text is in English only.
 

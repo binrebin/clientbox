@@ -4,18 +4,451 @@
 
 GloveBox was first called VoiceCRM. Code, package, container and Helm chart names still use `voicecrm`.
 
-![Go](https://img.shields.io/badge/Go-1.27-00ADD8) ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Next.js](https://img.shields.io/badge/Next.js-16-000000) ![Postgres](https://img.shields.io/badge/Postgres-16%20%2B%20PostGIS-4169E1)
+![Go](https://img.shields.io/badge/Go-1.27.4-00ADD8) ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB) ![Next.js](https://img.shields.io/badge/Next.js-16-000000) ![Postgres](https://img.shields.io/badge/Postgres-16%20%2B%20PostGIS-4169E1)
 
 > [!IMPORTANT]
-> **Early stage: the platform cannot answer a phone call yet.** The rating logic, shop records (CRM), the number pool
-> logic and parts of the public website work. The phone apps are stubs. Call handling, speech models, notifications
-> and the soundbox are not built.
-> See [Project status](#project-status).
+> **Early stage: the platform cannot answer a phone call yet.** You can run the shop records, ratings, public
+> website, owner website, delivery rules and call logic. The call logic works on **typed text**. No phone gateway,
+> speech models, real message sender or soundbox is built, and it is **not safe to put on the internet**.
 
-**Contents:** [What it is](#what-it-is) · [Why](#why) · [How ratings work](#how-ratings-work) ·
-[Number pool](#shared-number-pool) · [Architecture](#architecture) · [Project status](#project-status) · [How we build it](#how-we-build-it) ·
-[Run it](#run-it) · [Keys and settings](#keys-and-settings) · [Web interfaces and ports](#web-interfaces-and-ports) ·
-[Test it](#test-it) · [Troubleshooting](#troubleshooting) · [Security](#security-and-privacy) · [Docs](#documentation) · [Licence](#licence)
+**Run:** [Quick start](#quick-start) · [Try it end to end](#try-it-end-to-end) · [Web pages and ports](#web-pages-and-ports) ·
+[Settings](#settings) · [Develop](#develop) · [Test](#test) · [Deploy](#deploy) · [Troubleshooting](#troubleshooting)
+
+**Understand:** [What it is](#what-it-is) · [How ratings work](#how-ratings-work) · [Architecture](#architecture) ·
+[Project status](#project-status) · [Security](#security-and-privacy) · [Docs](#documentation) · [Licence](#licence)
+
+---
+
+## Quick start
+
+### What you need
+
+| To… | You need |
+|---|---|
+| Run the stack | Linux (tested), Docker with Compose, GNU Make |
+| Follow [Try it end to end](#try-it-end-to-end) | Also Go 1.27.4 or later (an older Go downloads it automatically), Python 3, `curl` |
+| Develop and test | Also [uv](https://docs.astral.sh/uv/) and Node.js 22 or later (24 recommended) |
+| Build the phone apps | Android: JDK 21 and an Android SDK with platform 37. Apple: a Mac with Xcode and XcodeGen |
+
+**No API keys or accounts are needed.** Run every command from the project folder.
+
+### Start
+
+```bash
+make up
+```
+
+The first run downloads and builds many images. The command returns when the services with health checks are
+healthy. Then open:
+
+| Page | Address |
+|---|---|
+| Public website, with two **sample** shops | <http://localhost:3000> |
+| QR scan of a sample shop | <http://localhost:3000/q/demo2kc> |
+| Shop-owner sign-in | <http://localhost:3001> |
+
+The sample shops have no phone number, so they cannot be called. To see your own shop, sign in as its owner and make
+a call, follow [Try it end to end](#try-it-end-to-end).
+
+### Everyday commands
+
+| Command | Does |
+|---|---|
+| `make help` | List every command |
+| `make up` | Build, start and wait until healthy. `make up S="crm reviews"` limits it to some services |
+| `make ps` | Show container status |
+| `make logs S="crm reviews notifier"` | Follow logs; leave out `S` for all |
+| `make restart S=crm` | Restart without rebuilding. After changing code or `.env`, use `make up` |
+| `make down` | Stop. The database is kept |
+| `make clean-data CONFIRM=yes` | **Delete** the local database and other volumes |
+
+Services restart on their own after a crash or reboot until you run `make down`.
+
+---
+
+## Try it end to end
+
+This takes you from an empty database to a listed shop, an owner, a call and a rating. It uses **test mode**, which
+turns on live website data, number reservation, the typed-call simulator and fast delivery. It writes demo records.
+No real call is made and no message leaves your computer.
+
+Run the blocks **in order, in one Bash terminal**.
+
+### 1. Start in test mode
+
+```bash
+make smoke-up
+```
+
+To run all of this automatically, with security checks too, use `make smoke`.
+
+### 2. Define helpers
+
+```bash
+# Every server call needs a token. These read the running stack's.
+config() { docker compose config --format json | python3 -c "import sys,json; print(json.load(sys.stdin)['services']['$1']['environment']['$2'])"; }
+ADMIN=$(config crm TOKEN_ADMIN); CALLS=$(config orchestrator SERVICE_TOKEN)
+# grpc FILE PORT SERVICE/METHOD JSON [calls]   - "calls" uses the call flow's token instead of the operator's.
+grpc() { local t=$ADMIN; [ "$5" = calls ] && t=$CALLS; go run github.com/fullstorydev/grpcurl/cmd/grpcurl@v1.9.3 -plaintext -H "authorization: Bearer $t" -import-path Backend/proto -proto "voicecrm/v1/$1.proto" -d "$4" "127.0.0.1:$2" "voicecrm.v1.$3"; }
+field() { python3 -c "import sys,json; print(json.load(sys.stdin)['$1'])"; }
+```
+
+### 3. Create a shop and list it
+
+```bash
+VENDOR=$(grpc crm 9083 CrmAdminService/CreateVendor '{"name":"Demo Stores","default_lang":"en"}' | field vendorId)
+BRANCH=$(grpc crm 9083 CrmAdminService/CreateBranch "{\"vendor_id\":\"$VENDOR\",\"name\":\"Demo Stores\",\"category\":\"Appliance repair\"}" | field branchId)
+grpc crm 9083 CrmAdminService/CreateFaq "{\"vendor_id\":\"$VENDOR\",\"lang\":\"en\",\"questions\":[\"What is the price of a mixer?\"],\"answer\":\"The mixer is 2500 rupees.\"}"
+SLUG=$(grpc crm 9083 CrmAdminService/SetBranchListing "{\"vendor_id\":\"$VENDOR\",\"branch_id\":\"$BRANCH\",\"listed\":true,\"locality\":\"Kochi\",\"region\":\"Kerala\",\"lat\":9.93,\"lng\":76.26,\"languages\":[\"en\",\"ml\"]}" | field slug)
+# The public catalog is cached for 15 seconds, so wait until the shop appears.
+for _ in $(seq 20); do curl -sf "http://localhost:8085/v1/shops/$SLUG" >/dev/null && break; sleep 2; done
+echo "Shop page: http://localhost:3000/en/s/$SLUG"
+```
+
+Open the address it prints.
+
+### 4. Create the shop owner
+
+```bash
+OWNER="demo-owner-$(date +%s)"
+PASSWORD=$(grpc crm 9083 CrmAdminService/SetOwnerAccess "{\"vendor_id\":\"$VENDOR\",\"username\":\"$OWNER\"}" | field password)
+echo "Sign in at http://localhost:3001 as $OWNER with password $PASSWORD"
+```
+
+The password is shown only here. Running `SetOwnerAccess` again resets it and signs the owner out; adding
+`"revoke":true` removes the account.
+
+### 5. Make a call (typed)
+
+A call needs a number from the shared pool, linked to the shop for 35 seconds. **Run this whole block at once.** It
+adds a test number, reserves one as the web page's **Call** button does, then "calls" it.
+
+```bash
+grpc routing 9083 CallRoutingService/AddPoolNumbers "{\"numbers\":[\"+9199$(date +%s | tail -c 9)\"]}"
+NUMBER=$(curl -sS -X POST -H 'Content-Type: application/json' -d '{}' "http://localhost:3000/api/reserve/$SLUG" | field number)
+curl -sS -X POST -H 'Content-Type: application/json' http://localhost:8082/v1/sim/call -d "{\"poolNumber\":\"$NUMBER\",\"callerNumber\":\"+919800000001\",\"seconds\":60,\"turns\":[\"What is the price of a mixer?\",\"My mixer is broken, this is urgent\",\"The staff were very helpful.\"]}" | python3 -m json.tool
+```
+
+The reply shows what the platform said: the recording notice, the FAQ answer word for word, and a ticket number.
+Within a few seconds the owner's page (reload it) shows an **urgent** alert. It does not repeat what the caller said.
+
+If you see `KeyError: 'number'`, the reservation was refused; `curl` it again without `| field number` to see why. A
+browser or address may reserve 5 times in 10 minutes.
+
+### 6. Add five callers, for a rating and a daily summary
+
+A rating is public after 5 callers, and a day's summary needs at least 3. These five are dated two days ago, because
+a summary is only sent for a complete day.
+
+```bash
+PAST_MS=$(( ($(date +%s) - 2*24*60*60) * 1000 )); PAST_DAY=$(TZ=Asia/Kolkata date -d '2 days ago' +%F)
+i=0
+for TEXT in "The staff were very helpful." "आपकी सेवा बहुत अच्छी है।" "உங்கள் சேவை ரொம்ப நல்ல." "നിങ്ങളുടെ സേവനം വളരെ നല്ലതാണ്." "The price is too expensive."; do
+  i=$((i+1))
+  FEEDBACK=$(docker compose exec -T -w /app ml-nlu python -c '
+import json, sys, grpc, common
+from google.protobuf.json_format import MessageToDict
+from voicecrm.v1 import nlu_pb2, nlu_pb2_grpc
+stub = nlu_pb2_grpc.NluServiceStub(grpc.insecure_channel("127.0.0.1:50051"))
+reply = stub.ExtractFeedback(nlu_pb2.ExtractFeedbackRequest(transcript=sys.argv[1]), timeout=20)
+print(json.dumps(MessageToDict(reply, preserving_proto_field_name=True)))' "$TEXT")
+  REQUEST=$(python3 -c '
+import json, sys
+f = json.loads(sys.argv[1])
+keep = ("opinions", "rating", "rating_confidence", "rated_by")
+print(json.dumps({**{k: f[k] for k in keep if k in f}, "call_id": f"{sys.argv[2]}-{sys.argv[3]}",
+  "branch_id": sys.argv[2], "caller_hash": "demo-caller-" + sys.argv[3], "call_seconds": 60,
+  "had_speech": True, "at_ms": int(sys.argv[4])}))' "$FEEDBACK" "$BRANCH" "$i" "$PAST_MS")
+  grpc reviews 9084 ReviewsService/SubmitSignal "$REQUEST" calls
+done
+```
+
+```bash
+grpc reviews 9084 ReviewsService/GetBranchRating "{\"branch_id\":\"$BRANCH\"}"
+grpc reviews 9084 ReviewsService/GetDailyDigest "{\"branch_id\":\"$BRANCH\",\"date\":\"$PAST_DAY\"}"
+```
+
+Expect 6 votes (these five and your call). After a few seconds the **shop page shows the rating**, and the owner's
+inbox shows the **daily summary**. The ratings come from keyword rules, not a model.
+
+### 7. Go back to normal mode
+
+```bash
+make up
+```
+
+This restores the sample website, unless your `.env` turns test settings on. Your demo records stay in the database.
+
+---
+
+## Web pages and ports
+
+| Web page | Address | What you see |
+|---|---|---|
+| **Public website** | <http://localhost:3000> | Redirects to your language: `/en`, `/hi`, `/ta`, `/ml` |
+| How ratings work | <http://localhost:3000/en/how-ratings-work> | Public explanation |
+| QR scan link | `http://localhost:3000/q/<code>` | The shop's call page. It offers a call button only for a shop with a number, with the pool on, or in manual test mode |
+| **Shop-owner app** | <http://localhost:3001> | Sign-in, then your shop's inbox and tickets |
+| Design system | <http://localhost:3001/design> | Colours, type, components and icons |
+| Manual test page | <http://localhost:3000/test> | **404 unless enabled** |
+| AI and search files | `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Crawling is blocked by default |
+| App link files | `/.well-known/…` | **404 until the app settings are filled in** |
+| Jaeger | <http://localhost:16686> | Tracing UI; services send no traces yet |
+
+| Service | HTTP | gRPC | Port settings |
+|---|---|---|---|
+| gateway | 8081 | — | `GATEWAY_PORT` |
+| orchestrator | 8082 (typed-call simulator in test mode) | — | `ORCHESTRATOR_PORT` |
+| crm | 8083 (owner API) | 9083 | `CRM_PORT`, `CRM_GRPC_PORT` |
+| reviews | 8084 | 9084 | `REVIEWS_PORT`, `REVIEWS_GRPC_PORT` |
+| catalog-api | 8085 (public catalog) | — | `CATALOG_API_PORT` |
+| notifier | 8086 (owner inbox) | — | `NOTIFIER_PORT` |
+| catalog web | 3000 | — | `CATALOG_WEB_PORT` (also update `SITE_URL`) |
+| vendor web | 3001 | — | `VENDOR_WEB_PORT` |
+| Jaeger | 16686 | — | `JAEGER_UI_PORT` |
+
+Ports are published on this computer only. Postgres and the ML pods are not published. Go services answer
+`/healthz` (process alive) and `/readyz` (ready; for CRM, reviews and notifier the database must answer, and for
+catalog-api the CRM and reviews must answer). Web apps answer `/api/healthz`. A healthy placeholder service only means the
+process is up.
+
+---
+
+## Settings
+
+Defaults work for local use. To change something, copy the example file. Compose reads `.env`, which Git ignores.
+Then run `make up`.
+
+```bash
+cp .env.example .env
+```
+
+> [!NOTE]
+> The default tokens, passwords and keys are **public, for local use only**.
+
+**Modes**
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `CATALOG_API_URL` | empty | Empty shows sample shops. `http://catalog-api:8085` shows the CRM's listed shops |
+| `CALL_POOL_ENABLED` | `false` | Number reservation on the call page. No phone gateway answers these numbers |
+| `CALL_SIM_ENABLED` | `false` | Typed-call simulator. **It has no login. Local testing only** |
+| `NOTIFY_POLL_SECONDS`, `NOTIFY_SUMMARY_SECONDS` | `10`, `3600` | How often the notifier looks for tickets and due summaries |
+| `FEEDBACK_BACKEND` | `fake` | `fake` (keyword rules) or `bedrock` (billed) |
+| `TEST_PAGE_ENABLED`, `TEST_CALL_NUMBER` | `false`, empty | [Manual phone test](#manual-qr-test-with-a-phone). Never in production |
+
+**Secrets**
+
+| Variable | Purpose |
+|---|---|
+| `TOKEN_ADMIN`, `TOKEN_ORCHESTRATOR`, `TOKEN_CATALOG_API`, `TOKEN_REVIEWS`, `TOKEN_NOTIFIER` | Server tokens, one per caller, 32+ characters, all different |
+| `CATALOG_PROXY_TOKEN` | Lets the website pass a visitor's address for rate limits. Needs a proxy that sets `X-Forwarded-For` |
+| `POSTGRES_PASSWORD` | Database owner. Takes effect when the database is first created |
+| `CRM_DB_PASSWORD`, `REVIEWS_DB_PASSWORD`, `NOTIFIER_DB_PASSWORD` | Restricted service logins. Set when each login is first created |
+| `CALLER_HASH_KEY` | Hashes phone numbers. Changing it breaks matching of returning callers and staff |
+| `PHONE_ENC_KEY` | Encrypts stored numbers. Changing it makes them unreadable |
+
+Generate an encryption or hash key (a different one for each) with:
+
+```bash
+openssl rand -base64 32
+```
+
+**Web and apps**
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SITE_URL` | `http://localhost:3000` | Public address, used in links and QR codes |
+| `SITE_INDEXABLE` | `false` | Search indexing. Always blocked while showing sample data |
+| `MAP_TILE_URL` | OpenStreetMap | Use your own provider in production. Must be `https` |
+| `OWNER_COOKIE_SECURE` | `true` | `false` only to test the owner site over plain http from another device |
+| `CATALOG_WEB_BIND` | `127.0.0.1` | `0.0.0.0` lets other devices reach the public website |
+| `ANDROID_CERT_SHA256`, `APPLE_TEAM_ID` | empty | Serve the app link files |
+| `ANDROID_STORE_URL`, `APPLE_STORE_URL` | empty | `https` store pages for "Get the app" |
+| `*_PORT` | [see above](#web-pages-and-ports) | Change a host port if it is taken |
+
+### Rating with Claude Haiku (optional, billed)
+
+**It has never run successfully against AWS.** Region and model default to `BEDROCK_REGION=ap-south-1` and the
+India-only profile `in.anthropic.claude-haiku-4-5-20251001-v1:0` (`BEDROCK_MODEL_ID`).
+
+1. In the Bedrock console, enable access to Claude Haiku 4.5.
+2. Create an identity with [deploy/aws/bedrock-haiku-policy.json](deploy/aws/bedrock-haiku-policy.json), replacing
+   `ACCOUNT_ID`. The policy is untested.
+3. Create a local profile in `ap-south-1`:
+
+```bash
+aws configure --profile voicecrm-haiku
+```
+
+4. Run the 32 made-up samples. **This sends billed requests:**
+
+```bash
+(cd Backend/ml && AWS_PROFILE=voicecrm-haiku uv run python ../scripts/eval_feedback.py --backend bedrock --confirm-billing)
+```
+
+Containers do not read `~/.aws` or `AWS_PROFILE`. To use Haiku in the stack, export `AWS_ACCESS_KEY_ID`,
+`AWS_SECRET_ACCESS_KEY` and, for temporary credentials, `AWS_SESSION_TOKEN` (or `AWS_BEARER_TOKEN_BEDROCK`), set
+`FEEDBACK_BACKEND=bedrock` in `.env`, then run `make up`. Prefer temporary credentials and never commit keys.
+
+---
+
+## Develop
+
+### Websites with live reload
+
+The websites can run outside Docker and use the services in the running stack. First free their ports:
+
+```bash
+docker compose stop web-catalog web-vendor
+```
+
+Public website, with sample shops (<http://localhost:3000>). Put `CATALOG_API_URL=http://localhost:8085` before
+`npm run dev` for live data:
+
+```bash
+cd WebFrontend && nvm use && npm ci && npm run dev -w catalog
+```
+
+Owner website (<http://localhost:3001>), in a second terminal:
+
+```bash
+cd WebFrontend && nvm use && OWNER_CRM_URL=http://localhost:8083 OWNER_NOTIFIER_URL=http://localhost:8086 npm run dev -w vendor
+```
+
+### Phone apps
+
+Android, with the built-in sample shops:
+
+```bash
+cd Android && ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+To read shops from your server in an emulator, add `-PgloveboxApi=http://10.0.2.2:8085`. That path builds and has
+unit tests, but has not been run on a device. The Apple app **has never been built**. Voice messages are not sent by
+either app. See [Android/README.md](Android/README.md) and [Apple/README.md](Apple/README.md).
+
+### Changing code
+
+Edit `Backend/proto/` first if an interface changes, then run `make proto` and commit the generated code. A new
+server method must also be added to that service's `grpcapi/policy.go`, or a test fails. Then write the code and
+tests, run `make lint test`, and update the docs or add a decision record.
+
+### Libraries and cleaning
+
+| Command | Does |
+|---|---|
+| `make outdated` | Show Go, Python and web updates; changes nothing |
+| `make vuln` | Check Go and web libraries for known vulnerabilities |
+| `make update` (or `update-go`, `update-py`, `update-web`) | Update libraries and lock files. Review the diff, then run `make lint test build-web` |
+| `make clean` | Remove build output and caches |
+| `make clean-deps` | Remove installed dependencies and downloaded tools |
+| `make clean-docker` | Stop the stack and remove its images |
+| `make distclean` | All three above. Keeps the database |
+
+None of the clean commands touches `.env` files, `pitch/` or `video/`.
+
+---
+
+## Test
+
+If you use nvm, select Node first (`nvm use 24`). Docker must be running.
+
+```bash
+make lint test build-web
+```
+
+| Command | Covers |
+|---|---|
+| `make test-go` | Go tests with a throwaway Postgres: ratings, fraud rules, tenant isolation, tokens, owner sign-in, delivery, call flow |
+| `make test-ml` | Fake rater, Haiku client against a stand-in (nothing sent to AWS), model registry |
+| `make test-web` | Both websites: languages, SEO, QR flow, live data, sign-in protection, type check |
+| `make smoke-up smoke` | The whole running stack, including refused tokens and one owner not seeing another. Writes demo records |
+| `make vuln` | Known vulnerabilities |
+| `cd Backend/ml && uv run python ../scripts/eval_feedback.py --backend fake` | 32 samples on the keyword fake (expect misses) |
+
+Plain `go test` skips database tests. There are no load tests or automated browser tests. `make test` does not cover
+the phone apps. CI is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml), including Android and the
+smoke test; **its results on GitHub have not been checked**, and it does not build the Apple app.
+
+### Manual QR test with a phone
+
+This checks **scan → call page → phone dialer**. Nothing answers the call.
+
+1. In `.env`, set `TEST_PAGE_ENABLED=true`, `TEST_CALL_NUMBER` to a number **you own** (`+91…`),
+   `SITE_URL=http://<this computer's LAN IP>:3000` and `CATALOG_WEB_BIND=0.0.0.0`.
+2. Run `make up`.
+3. Open `<SITE_URL>/test` and scan a QR code with a phone on the same Wi-Fi. Your firewall must allow port 3000.
+
+Anyone who can reach the page sees your test number. Set the values back afterwards and run `make up` again.
+
+---
+
+## Deploy
+
+> [!WARNING]
+> **Private hosts only.** There is no TLS between services, and no security review has been done. These steps have
+> **not been run against real AWS or a real server**: images were built, and the Compose setup was started from
+> locally built images, with a made-up registry name.
+
+### Push images to Amazon ECR
+
+Needs the AWS CLI with credentials. The tag is the current commit, so uncommitted changes in `Backend/` or
+`WebFrontend/` are refused. `ecr-create` changes your AWS account and makes tags immutable.
+
+```bash
+make ecr-create
+```
+
+```bash
+make ecr-push
+```
+
+Add `S="crm reviews"` for some images. Override `AWS_REGION` (default `ap-south-1`), `AWS_ACCOUNT_ID`,
+`ECR_PREFIX` or `TAG` if needed.
+
+### Run with Docker Compose
+
+On the target host, check out the same commit (Compose mounts config files from it), copy
+`deploy/env.deploy.example` to `.env.deploy`, fill in every secret, then run:
+
+```bash
+make deploy TAG=<pushed tag>
+```
+
+It refuses development secrets, the test page and the call simulator. Ports stay bound to localhost, so the owner
+and public websites need an HTTPS proxy in front. `make deploy-ps`, `deploy-logs` and `deploy-down` manage it.
+
+### Helm
+
+The chart in `deploy/helm/voicecrm` passes lint and schema checks but **has never been installed**. It needs your own
+Postgres, ingress and the Secrets named in `values.yaml`. Its NetworkPolicies only work if your cluster enforces
+them.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Node 22+ is required` | `nvm use 24` |
+| Port already in use | Set the matching `*_PORT` in `.env`, then `make up` |
+| A service is unhealthy or keeps restarting | `make logs S=<service>` |
+| `refusing to start: auth: …` | A server token is missing, shorter than 32 characters or shared. Check `.env` |
+| gRPC `Unauthenticated` | Send a token (see [helpers](#2-define-helpers)). The running stack may use other values than your shell |
+| gRPC `PermissionDenied` | That token may not call that method. See the service's `grpcapi/policy.go` |
+| Website still shows sample shops | Set `CATALOG_API_URL=http://catalog-api:8085` and run `make up`, or use `make smoke-up` |
+| A new shop is not on the website | It must be listed with `SetBranchListing`; wait 15 seconds |
+| `make smoke` says a setting is missing | Run `make smoke-up` first |
+| Owner sign-in refused | Passwords are generated; reset with `SetOwnerAccess` |
+| Owner sign-in does nothing over a LAN address | Use HTTPS, or for a local test set `OWNER_COOKIE_SECURE=false` |
+| `/test` shows 404 | Set `TEST_PAGE_ENABLED=true`, then `make up` |
+| Phone cannot open the QR link | Set `SITE_URL` to the LAN IP and `CATALOG_WEB_BIND=0.0.0.0`; check the firewall |
+| No map | The browser needs WebGL2; the shop list still works |
+| Changed a database password, now login fails | Passwords are set at first creation. Change it in Postgres, or restore the old value |
+| Bedrock `ProfileNotFound` / `NoCredentials` | Check `aws configure list-profiles` |
+| Bedrock `UnrecognizedClientException` / `ExpiredTokenException` | AWS does not accept the credentials; refresh them |
+| Bedrock `AccessDeniedException` / `ThrottlingException` | Check IAM policy and model access / wait and retry |
 
 ---
 
@@ -31,7 +464,7 @@ take voice messages and show rated shops nearby.
 | **Shop owner** | Hears a summary of about 15 seconds on a soundbox: what callers disliked, suggested and liked. **No caller is named.** Follows up by ticket number. |
 | **Public** | Browses shops on a map, with ratings that can only come from calls that reached the shop's line. |
 
-## Why
+### Why
 
 **Who benefits.** India has about 6.3 crore MSMEs, almost all of them micro businesses: kirana stores, mobile and
 electronics repair shops, tailors, pharmacies, small appliance dealers and local service providers. The first market
@@ -53,11 +486,12 @@ town gets the same attention as the main shop.
 - whether owners keep paying after the free period
 
 **Main risks.** Connecting a pool of ordinary mobile SIMs to servers usually needs SIM gateways, which Indian
-telecom rules generally restrict without a licence. Get telecom legal advice before buying numbers or gateways. Speech recognition may fail on noisy phone audio, strong accents and mixed-language speech, and the
-rating model may misread what callers meant. If callers feel misunderstood, trust falls faster than with no system.
-The plan: read back every number and name, offer the keypad, save the raw message after two failed attempts, and
-test on real, consented shop calls in each dialect before launch. The second risk is cost: running models on every
-call must stay near the price of a soundbox rental.
+telecom rules generally restrict without a licence. Get telecom legal advice before buying numbers or gateways.
+Speech recognition may fail on noisy phone audio, strong accents and mixed-language speech, and the rating model may
+misread what callers meant. If callers feel misunderstood, trust falls faster than with no system. The plan: read
+back every number and name, offer the keypad, save the raw message after two failed attempts, and test on real,
+consented shop calls in each dialect before launch. The second risk is cost: running models on every call must stay
+near the price of a soundbox rental.
 
 *The pilot size, locations and 60% target are suggestions. Check the MSME figure against the latest MSME Ministry
 data before quoting it.*
@@ -81,17 +515,14 @@ flowchart LR
 | Repeat callers | One number, one vote per shop. That caller's newer calls weigh more (90-day half-life). |
 | Publication | At least **5 different callers** with an opinion. The rating is pulled toward 3.5 while votes are few. |
 | Fake-review checks | Staff numbers, calls under 20 s and silent calls are excluded. Bursts of new callers, top praise across one owner's branches and flagged numbers lose weight. Nothing flags numbers yet. |
-| Owner summary | Per call and per day. Never a name or number. A small shop may still recognise someone from what they said. |
-| Public view | Planned to show aggregates only. Transcripts and recordings are never public. |
+| Owner delivery | Urgent tickets at once; other tickets and one summary per day at 08:00 India time. The summary needs 3 callers. Never a name or number, and alerts never repeat the caller's words ([ADR 0016](docs/adr/0016-owner-delivery.md)). A small shop may still recognise someone. |
+| Public view | Aggregates only. Transcripts and recordings are never public. |
 
-**Two extractors** sit behind the same interface:
+**Two extractors** sit behind the same interface: `fake`, keyword rules for short sentences in English, Hindi, Tamil
+and Malayalam, which meets 20 of 32 smoke-test samples and is **not fit for real ratings**; and `bedrock`, Claude
+Haiku 4.5 on Amazon Bedrock with an India-only profile, **never run successfully against AWS**.
 
-| `FEEDBACK_BACKEND` | What it is | State |
-|---|---|---|
-| `fake` (default) | Keyword rules for short sentences in English, Hindi, Tamil and Malayalam | Meets 20 of 32 smoke-test samples. **Not fit for real ratings.** |
-| `bedrock` | Claude Haiku 4.5 on Amazon Bedrock, India-only profile | **Never run successfully against AWS.** Tested only with a stand-in. |
-
-## Shared number pool
+### Shared number pool
 
 Shops get no number of their own. The platform plans to hold about 1,000 numbers and lend one for each call
 ([ADR 0014](docs/adr/0014-number-pool.md)).
@@ -102,432 +533,132 @@ Shops get no number of their own. The platform plans to hold about 1,000 numbers
 | Waiting | The customer is asked to start the call within 30 seconds. The link is withdrawn at 35 |
 | Call in progress | The first call holds the line. It ends the link when it ends |
 | Any other call | Calls to an unlinked or busy number are told to scan the shop's QR code and call again |
-| Limits | 5 taps per browser in 10 minutes, 30 per shop per minute. A lost end signal frees the line after 30 minutes |
+| Limits | 5 taps per browser or address in 10 minutes, 30 per shop per minute. A lost end signal frees the line after 30 minutes |
 
-The logic and its gRPC API work in the CRM service. **It is not connected** to the web call page, the apps or a
-telephony gateway, and the spoken prompt is written in English only.
+The phone apps do not reserve numbers, and the spoken prompt is written in English only.
 
 ## Architecture
 
-Solid lines work today. Dotted lines are planned.
+Solid lines work today (calls as typed text, delivery to a fake sender). Dotted lines are not built.
 
 ```mermaid
 flowchart TB
-  S["QR scan"] --> WP["Web call page"]
-  S -.-> APP["Android / Apple app"]
-  C["Customer call"] -.-> GW[gateway] -.-> OR[orchestrator]
-  OR -.-> ML["ML pods: denoise, VAD, LID, ASR, LLM, TTS"]
-  OR -.-> NLU["nlu: ExtractFeedback"]
-  OR -.-> CRM["crm: shops, tickets, FAQ, number pool"]
-  OR -.-> RV["reviews: scoring, fraud checks, summaries"]
+  CU["Customer's browser"] --> WP["Public website"] --> CAT[catalog-api]
+  APP["Android app"] --> CAT
+  CALL["Phone call"] -.-> GW[gateway] -.-> OR[orchestrator]
+  SIM["Typed-call simulator"] --> OR
+  ML["Speech pods: denoise, VAD, LID, ASR, LLM, TTS"] -.-> OR
+  OR --> NLU["nlu: rate the words"]
+  OR --> CRM["crm: shops, tickets, FAQ, number pool, owners"]
+  OR --> RV["reviews: scoring, fraud checks, summaries"]
+  CAT --> CRM
+  CAT --> RV
   RV --> CRM
+  NT[notifier] --> CRM
+  NT --> RV
+  NT -.-> OUT["Soundbox, SMS, WhatsApp"]
+  OW["Owner website"] --> CRM
+  OW --> NT
   CRM --> PG[("Postgres + PostGIS")]
   RV --> PG
-  RV -.-> NT["notifier: soundbox, SMS, WhatsApp"]
-  RV -.-> CA[catalog-api] -.-> WEB["Public website"]
+  NT --> PG
 ```
 
 | Layer | Technology |
 |---|---|
-| Services | Go, gRPC, Protocol Buffers (`buf`) |
-| Language processing | Python gRPC servers. ONNX Runtime is planned; the Haiku rater is a hosted exception. |
-| Data | Postgres 16 with row-level security. Redis, NATS and S3-style storage run locally but **no service uses them yet**. |
-| Web | React 19, Next.js 16, Tailwind CSS 4, MapLibre with OpenStreetMap tiles. Shared theme, components and SVG icons in `WebFrontend/ui` |
+| Services | Go, gRPC with per-service tokens, Protocol Buffers (`buf`) |
+| Language processing | Python gRPC servers. ONNX Runtime is planned; the Haiku rater is a hosted exception |
+| Data | Postgres 16 with row-level security. Redis, NATS and S3-style storage run locally but **no service uses them yet** |
+| Web | React 19, Next.js 16, Tailwind CSS 4, MapLibre with OpenStreetMap tiles |
 | Phone apps | Kotlin with Jetpack Compose (Android), SwiftUI (Apple). App ID `com.bytetale.glovebox` |
-| Deploy | Docker Compose (local), Helm (cloud, not yet installed on a cluster) |
+| Deploy | Docker Compose; Helm (never installed on a cluster) |
 
 ```text
 Backend/        proto/ (gRPC contracts), gen/ (generated Go), libs/go/, services/, ml/ (Python pods),
                 models/, scripts/, eval/
 WebFrontend/    catalog (public site), vendor (shop owner), ui (shared theme and icons)
-Android/        Kotlin + Jetpack Compose app (stub)
-Apple/          SwiftUI app (stub, never built)
+Android/        Kotlin + Jetpack Compose app
+Apple/          SwiftUI app (never built)
 deploy/         Helm, AWS policy, configs      docs/        plan, status, decision records
-device/         soundbox (placeholder)         tests/e2e/   end-to-end calls (placeholder)
+device/         soundbox (placeholder)         tests/e2e/   spoken calls (placeholder)
 ```
 
 ## Project status
 
 | Part | State |
 |---|---|
-| Review scoring, fraud checks, owner summaries | ✅ Working logic. Summaries are English template text; nothing speaks or delivers them. |
-| CRM: shop routing, tickets, FAQ answers, staff numbers | ✅ Working logic over gRPC. No REST API or login. |
-| Number pool | 🟡 Logic and gRPC API work. Not connected to the web page, apps or a phone network |
-| Feedback extractor | 🟡 Keyword fake works. Haiku rater untested on AWS. |
-| Public website | 🟡 Four languages, SEO files, QR call page with app buttons, using **two sample shops** |
-| Shop-owner web app | ⚪ Dashboard preview with made-up data, not connected |
-| Android app | 🟡 Stub: scan, call, record a voice message, shops by distance. **Sample shops; messages are not sent** |
-| Apple app | ⚪ Same stub written, **never built or run** |
-| gateway, orchestrator, notifier, catalog-api | ⚪ Health checks only |
-| Speech models (VAD, denoise, language ID, ASR, TTS, LLM) | ⚪ Health checks only |
-| Soundbox firmware, end-to-end demo calls | ⚪ Not started |
+| CRM: shops, listings, tickets, FAQ answers, staff numbers, owner sign-in | ✅ Works |
+| Review scoring, fraud checks, owner summaries | ✅ Works. Summaries are English template text; nothing speaks them |
+| `catalog-api` and public website | ✅ Works with your listed shops, or two labelled sample shops |
+| Shop-owner website | ✅ Sign-in, inbox and tickets |
+| Number pool | 🟡 Works from the web page. No phone network answers the numbers |
+| Call logic (orchestrator) | 🟡 **Typed text only.** Keyword intent fake, English replies |
+| Owner delivery (notifier) | 🟡 Rules, queue and retries work. **The only sender is fake**; items show in the owner inbox |
+| Feedback extractor | 🟡 Keyword fake works. Haiku rater untested on AWS |
+| Android app | 🟡 Scan, call, record, nearby. Live shops not yet run on a device. **Voice messages are not sent** |
+| Apple app | ⚪ Written, **never built or run** |
+| gateway; speech models | ⚪ Health checks only |
+| Soundbox, SMS, WhatsApp, spoken calls | ⚪ Not started |
 
-Details and test evidence: [docs/STUB_STATUS.md](docs/STUB_STATUS.md). It is a running log, so later sections
-update earlier ones.
-
----
-
-## How we build it
-
-### Method
-1. **Plan first.** [docs/PLAN.md](docs/PLAN.md) turns the brief ([PROMPT.md](PROMPT.md)) into components, data
-   model, tests and milestones.
-2. **Record decisions.** Product and architecture choices go in [docs/adr/](docs/adr/). A changed decision gets a
-   new record that replaces the old one.
-3. **Contracts before code.** Services agree on `Backend/proto/` first. `make proto` generates the Go code, and the Python
-   code for the NLU pod.
-4. **Stub, then replace.** A *stub* has the real interface, a predictable fake backend and passing tests. Real
-   models replace fakes behind the same interface.
-5. **Fail closed.** If the shop directory is down, no rating is produced. If the model fails, no rating is guessed.
-   A service refuses a database login that could bypass tenant isolation.
-6. **Test the tests.** For critical rules we broke the code or schema on purpose and checked that tests failed. The
-   200-call rating sample was also compared with a separate one-off implementation, which is not committed.
-7. **Say what is unproven.** The status log lists what has only been tested against fakes.
-
-### What has been built, in order
-
-| Step | Result |
-|---|---|
-| 1. Plan | Components, data model, rating method, milestones |
-| 2. Scaffold (M0) | Go workspace, gRPC contracts, Python pods, two Next.js apps, Compose, Helm, CI file |
-| 3. QR and test page | Scan → call page → phone dialer; a `/test` page that is off by default |
-| 4. Reviews | Scoring, one vote per caller, fraud rules, anonymous owner summaries |
-| 5. Ratings from text | No rating question; the score comes from the caller's words |
-| 6. CRM and database | Tenant isolation, tickets, exact FAQ answers, durable ratings |
-| 7. Haiku rater | Bedrock India-only extractor and a 32-sample evaluation script |
-| 8. Web redesign | Shared Tailwind theme, components and SVG icons |
-| 9. Number pool | Shared call numbers lent for one call at a time |
-| 10. Folder split | `Backend/` and `WebFrontend/` |
-| 11. Phone apps | App buttons on the call page, Android stub, Apple stub (not built) |
+Details: [docs/STUB_STATUS.md](docs/STUB_STATUS.md), a running log where later sections update earlier ones.
 
 ### What comes next
-The original build order is *models and evaluation → orchestrator → gateway → CRM → notifier → device*. Reviews and
-CRM, the number pool and the app stubs were built early because they need no GPU or phone provider.
 
 | Still to build | Needs |
 |---|---|
-| Speech models, export and parity scripts, accuracy reports | GPU; access to gated Hugging Face models |
-| Call state machine, then phone media gateway | An Exotel or Plivo account for the gateway |
-| Notifier, owner app, soundbox firmware | SMS/WhatsApp provider; ESP32 hardware |
-| `catalog-api` feeding the website and apps, including nearby shops | Nothing external |
-| Number pool on the call page and in the apps | A server route between them and the CRM; for real calls, a legal way to get the numbers |
-| Voice messages from the apps | An upload API. Before one can count toward a rating, a way to verify the sender's phone number ([ADR 0015](docs/adr/0015-layout-and-phone-apps.md)) |
-| First Apple build; testing both apps on real phones | A Mac with Xcode; physical phones |
-| App Links and universal links; store release | A web domain, signing keys, an Apple developer team |
-| Login for APIs, DPDP data erasure, cloud rollout | Legal review; a cloud account |
+| Phone media gateway | A telephony provider account, and telecom legal advice |
+| Speech models, accuracy reports | A GPU; access to gated Hugging Face models |
+| Real rating quality | A successful Bedrock run, then labelled, consented calls |
+| WhatsApp or SMS, then speech and the soundbox | Provider accounts and registration; ESP32 hardware |
+| Voice messages from the apps | Consent and retention rules, and a way to verify the sender's number ([ADR 0015](docs/adr/0015-layout-and-phone-apps.md)) |
+| TLS between services, sign-in limits, a second factor, audit trail | An independent security review |
+| Data erasure and consent records (DPDP), cloud rollout | Legal review; a cloud account |
+| First Apple build; both apps on real phones; store release | A Mac, phones, a web domain and signing keys |
 
-### Key decisions
+### How we build it
 
-| Decision | Reason |
+1. **Plan first.** [docs/PLAN.md](docs/PLAN.md) turns the brief ([PROMPT.md](PROMPT.md)) into components, data model,
+   tests and milestones.
+2. **Record decisions** in [docs/adr/](docs/adr/). A changed decision gets a new record.
+3. **Contracts before code.** Services agree on `Backend/proto/` first.
+4. **Stub, then replace.** A stub has the real interface, a predictable fake and passing tests.
+5. **Fail closed.** If the shop directory is down, no rating is produced. If the model fails, no rating is guessed. A
+   service refuses to start without its tokens, or with a database login that could bypass tenant isolation.
+6. **Test the tests.** For critical rules we broke the code or schema on purpose and checked that tests failed.
+7. **Say what is unproven.**
+
+| Key decision | Reason |
 |---|---|
 | One vote per number per shop | Repeat calls cannot flood a rating |
 | Ratings from the caller's words | Product choice; the extractor's accuracy therefore needs proof before launch |
-| Summaries never name the caller | Lets callers speak honestly |
+| Summaries never name the caller, and are not sent per call | Lets callers speak honestly |
 | QR leads to a normal phone call | A browser call has no caller ID, so one-number-one-vote would fail |
 | Shops share a pool of numbers | No number per shop; the QR tap says which shop a call is for |
-| Native phone apps | Kotlin for Android and Swift for Apple |
 | FAQ answers need an exact match of key words | A near match could give one product's price for another |
 | Haiku 4.5, not 5.5 | When checked on 2026-11-29, AWS listed 5.5 as global routing only from Mumbai ([ADR 0012](docs/adr/0012-bedrock-haiku-rating.md)) |
 | Search rating markup is off | Scores are AI-inferred; search engines' review rules need checking first |
 
-### How a build works
-
-| Command | What happens |
-|---|---|
-| `make proto` | `buf` generates Go code; `grpc_tools` generates the NLU Python code. Commit both. |
-| `make up` | Docker builds one image per Go service from `Backend/services/Dockerfile`, one per Python pod from `Backend/ml/Dockerfile` and one per web app from `WebFrontend/Dockerfile`; runs database migrations; waits for health checks. |
-| `make build-web` | Production build of both Next.js apps |
-| `make lint` | `buf`, `gofmt`, `go vet`, staticcheck, ruff, Helm lint and manifest validation |
-| `make test` | Go tests against a throwaway Postgres, Python tests, web tests and type check |
-
-CI is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml). **Its results on GitHub have not been checked,** and it does not build the Android or Apple app.
-
-**To add a change:** edit `Backend/proto/` if the interface changes → `make proto` → write the code and tests →
-`make lint test` → update the plan, status or a decision record.
-
----
-
-## Run it
-
-### Requirements
-
-| To… | You need |
-|---|---|
-| Run the stack | Linux (tested), Docker with Compose, GNU Make |
-| Also develop and test | Go 1.27, [uv](https://docs.astral.sh/uv/), Node.js 22 or later (24 recommended) |
-| Build the Android app | JDK 21 and an Android SDK with platform 37 |
-| Build the Apple app | A Mac with Xcode and XcodeGen |
-
-`buf`, Helm, kubeconform and staticcheck are downloaded on first use with `go run`.
-
-### Quick start
-**No API keys are needed.** From the project folder:
-
-```bash
-make up
-```
-
-Then open <http://localhost:3000>. The first run downloads and builds many images.
-
-| Command | Does |
-|---|---|
-| `make ps` | Show container status |
-| `docker compose logs -f reviews crm ml-nlu` | Follow logs |
-| `make down` | Stop the stack. Database data is kept in a Docker volume. |
-
-### Web app development with live reload
-Use this instead of the web containers. If the stack is running, stop them first so ports 3000 and 3001 are free:
-`docker compose stop web-catalog web-vendor`.
-
-```bash
-cd WebFrontend && nvm use && npm ci && npm run dev -w catalog
-```
-
-For the owner app, replace `catalog` with `vendor`.
-
-### Phone apps
-The Android app builds with JDK 21 and an Android SDK (platform 37):
-
-```bash
-cd Android && ANDROID_HOME=$HOME/Android/Sdk ./gradlew :app:testDebugUnitTest :app:assembleDebug
-```
-
-The Apple app needs a Mac with Xcode and XcodeGen. It has not been built yet.
-See [Android/README.md](Android/README.md) and [Apple/README.md](Apple/README.md).
-
-Both apps use built-in sample shops and need no running server.
-
----
-
-## Keys and settings
-
-| Scenario | Keys needed |
-|---|---|
-| Local stack and tests with the keyword fake | **None** |
-| Haiku rating | AWS credentials for Amazon Bedrock |
-| Phone calls, SMS, WhatsApp, speech models | Nothing to enter yet: **those integrations are not built** |
-
-To change settings, copy the example file. Compose reads `.env`, which Git ignores.
-
-```bash
-cp .env.example .env
-```
-
-### Settings
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `POSTGRES_PASSWORD` | local value | Database owner password. Takes effect when the database is first created. |
-| `CRM_DB_PASSWORD`, `REVIEWS_DB_PASSWORD` | local values | Restricted service logins. Set when each login is first created. |
-| `CALLER_HASH_KEY` | **local-only** key | Hashes phone numbers. Changing it breaks matching of returning callers and staff. |
-| `PHONE_ENC_KEY` | **local-only** key | Encrypts stored phone numbers. Changing it makes stored numbers unreadable. |
-| `FEEDBACK_BACKEND` | `fake` | `fake` or `bedrock` |
-| `BEDROCK_REGION` | `ap-south-1` | `ap-south-1` or `ap-south-2` |
-| `BEDROCK_MODEL_ID` | empty | Empty means `in.anthropic.claude-haiku-4-5-20251001-v1:0` |
-| `SITE_URL` | `http://localhost:3000` | Public address, used in links and QR codes |
-| `SITE_INDEXABLE` | `false` | Search indexing. Stays blocked while the site shows sample data. |
-| `MAP_TILE_URL` | OpenStreetMap | Use your own tile provider in production |
-| `TEST_PAGE_ENABLED` | `false` | Turns on `/test`. Never in production. |
-| `TEST_CALL_NUMBER` | empty | A number **you own**, as `+91…`, that test call buttons dial |
-| `CATALOG_WEB_BIND` | `127.0.0.1` | `0.0.0.0` lets other devices reach the website |
-| `ANDROID_CERT_SHA256` | empty | Android signing fingerprint. Serves `/.well-known/assetlinks.json` |
-| `APPLE_TEAM_ID` | empty | Apple team ID. Serves `/.well-known/apple-app-site-association` |
-| `ANDROID_STORE_URL`, `APPLE_STORE_URL` | empty | `https` store pages for the "Get the app" link |
-| `*_PORT` | see below | Change a host port if it is taken |
-
-To generate a real encryption or hash key (use a different one for each):
-
-```bash
-openssl rand -base64 32
-```
-
-### AWS setup for Haiku (optional, billed)
-1. In the Bedrock console, enable access to Claude Haiku 4.5.
-2. Create an identity with [deploy/aws/bedrock-haiku-policy.json](deploy/aws/bedrock-haiku-policy.json), replacing
-   `ACCOUNT_ID`. The policy has not been tested against AWS.
-3. Create a local profile, here called `voicecrm-haiku`, with region `ap-south-1`:
-
-```bash
-aws configure --profile voicecrm-haiku
-```
-
-4. Run the 32 made-up samples. This sends billed requests:
-
-```bash
-(cd Backend/ml && AWS_PROFILE=voicecrm-haiku uv run python ../scripts/eval_feedback.py --backend bedrock --confirm-billing)
-```
-
-**To use Haiku inside the Compose stack:** containers do not read `~/.aws` or `AWS_PROFILE`. Export
-`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and, for temporary credentials, `AWS_SESSION_TOKEN` (or
-`AWS_BEARER_TOKEN_BEDROCK`) in your shell, set `FEEDBACK_BACKEND=bedrock` in `.env`, then run `make up`. Prefer
-temporary credentials. Never commit keys. In the cloud, use an IAM role.
-
----
-
-## Web interfaces and ports
-
-| Web page | Address | What you see |
-|---|---|---|
-| **Public website** | <http://localhost:3000> | Redirects to your language: `/en`, `/hi`, `/ta`, `/ml` |
-| Sample shop | <http://localhost:3000/en/s/sample-appliance-care-kochi> | A fictional shop with sample ratings |
-| How ratings work | <http://localhost:3000/en/how-ratings-work> | Public explanation |
-| QR scan link | <http://localhost:3000/q/demo2kc> | Redirects to the call page, with a call button and a button for the app on your phone (both apps on a computer) |
-| App link files | `/.well-known/…` | **404 until the app settings are filled in** |
-| Manual test page | <http://localhost:3000/test> | **404 unless enabled** |
-| AI and search files | `/llms.txt`, `/robots.txt`, `/sitemap.xml` | Crawling is blocked by default |
-| **Shop-owner app** | <http://localhost:3001> | Dashboard preview with made-up sample data; not connected |
-| Design system | <http://localhost:3001/design> | Colours, gradients, type, components and all icons |
-| Jaeger | <http://localhost:16686> | Tracing UI; services send no traces yet |
-
-| Service | HTTP health | gRPC | `.env` port variables |
-|---|---|---|---|
-| gateway | 8081 | — | `GATEWAY_PORT` |
-| orchestrator | 8082 | — | `ORCHESTRATOR_PORT` |
-| crm | 8083 | 9083 | `CRM_PORT`, `CRM_GRPC_PORT` |
-| reviews | 8084 | 9084 | `REVIEWS_PORT`, `REVIEWS_GRPC_PORT` |
-| catalog-api | 8085 | — | `CATALOG_API_PORT` |
-| notifier | 8086 | — | `NOTIFIER_PORT` |
-| catalog web | 3000 | — | `CATALOG_WEB_PORT` (also update `SITE_URL`) |
-| vendor web | 3001 | — | `VENDOR_WEB_PORT` |
-| Jaeger | 16686 | — | `JAEGER_UI_PORT` |
-
-Go services answer `/healthz` and `/readyz`; web apps answer `/api/healthz`. A healthy status on the placeholder
-services only means the process is up. Postgres and the ML pods are not published to your computer.
-
----
-
-## Test it
-
-### 1. Automated checks
-If you use nvm, select Node first (`nvm use 24`). Docker must be running.
-
-```bash
-make lint test build-web
-```
-
-| Target | Covers |
-|---|---|
-| `make test-go` | Go tests with a throwaway Postgres: scoring properties, fraud rules, tenant isolation, CRM, storage |
-| `make test-ml` | Pod health, fake extractor, Haiku client against a stand-in (nothing sent to AWS), model registry |
-| `make test-web` | SEO output, language selection, QR flow, app links, test-page gate, type check |
-| `cd Backend/ml && uv run python ../scripts/eval_feedback.py --backend fake` | 32 samples on the keyword fake (expect misses) |
-
-Plain `go test` skips database tests; use `make test-go`. There are no browser (Playwright) or load tests yet. `make test` does not cover the phone apps. Android has its own
-command under [Phone apps](#phone-apps); for Apple, see [Apple/README.md](Apple/README.md).
-
-### 2. Manual QR test with a phone
-This checks **scan → call page → phone dialer**. The platform does not answer the call, and the number pool is not
-used. The app buttons on the page need the matching app already installed.
-
-1. In `.env`, set:
-
-| Setting | Value |
-|---|---|
-| `TEST_PAGE_ENABLED` | `true` |
-| `TEST_CALL_NUMBER` | a number you own, such as `+91XXXXXXXXXX` |
-| `SITE_URL` | `http://<this computer's LAN IP>:3000` |
-| `CATALOG_WEB_BIND` | `0.0.0.0` |
-
-2. Run `make up`.
-3. Open `<SITE_URL>/test`, then scan a QR code with a phone on the same Wi-Fi. Your firewall must allow port 3000.
-
-Anyone who can reach the page sees your test number. Set the values back afterwards and run `make up` again.
-Testing from outside your network needs your own HTTPS tunnel or staging server.
-
-### 3. API walkthrough: words → rating → shop score
-With the stack running on default ports and `FEEDBACK_BACKEND=fake`, run these blocks **in order in one Bash
-terminal** from the project folder. Needs Go and Python 3; uses GNU `date`. Each run creates new demo records in
-your local database.
-
-**Define helpers:**
-
-```bash
-grpc() { go run github.com/fullstorydev/grpcurl/cmd/grpcurl@v1.9.3 -plaintext -import-path Backend/proto -proto "voicecrm/v1/$1.proto" -d "$4" "127.0.0.1:$2" "voicecrm.v1.$3"; }
-field() { python3 -c "import sys,json; print(json.load(sys.stdin)['$1'])"; }
-```
-
-**Create a shop, an FAQ and a complaint ticket:**
-
-```bash
-VENDOR=$(grpc crm 9083 CrmAdminService/CreateVendor '{"name":"Demo Stores","default_lang":"en"}' | field vendorId)
-BRANCH=$(grpc crm 9083 CrmAdminService/CreateBranch "{\"vendor_id\":\"$VENDOR\",\"name\":\"Main\"}" | field branchId)
-grpc crm 9083 CrmAdminService/CreateFaq "{\"vendor_id\":\"$VENDOR\",\"lang\":\"en\",\"questions\":[\"What is the price of a mixer?\"],\"answer\":\"The mixer is 2500 rupees.\"}"
-grpc crm 9083 CrmService/CreateTicket "{\"vendor_id\":\"$VENDOR\",\"branch_id\":\"$BRANCH\",\"call_id\":\"demo-$VENDOR\",\"kind\":\"complaint\",\"product\":\"mixer\",\"issue\":\"not working\"}"
-```
-
-**Ask about a saved product, then an unsaved one.** The second returns `{}`, meaning "I'll check with the owner":
-
-```bash
-grpc crm 9083 CrmService/AnswerFromKnowledgeBase "{\"vendor_id\":\"$VENDOR\",\"lang\":\"en\",\"question\":\"what is the price of the mixer\"}"
-grpc crm 9083 CrmService/AnswerFromKnowledgeBase "{\"vendor_id\":\"$VENDOR\",\"lang\":\"en\",\"question\":\"what is the price of the grinder\"}"
-```
-
-**Send five callers' words through the extractor into reviews:**
-
-```bash
-i=0
-for TEXT in "The staff were very helpful." "आपकी सेवा बहुत अच्छी है।" "உங்கள் சேவை ரொம்ப நல்ல." "നിങ്ങളുടെ സേവനം വളരെ നല്ലതാണ്." "The price is too expensive."; do
-  i=$((i+1))
-  FEEDBACK=$(docker compose exec -T -w /app ml-nlu python -c '
-import json, sys, grpc, common
-from google.protobuf.json_format import MessageToDict
-from voicecrm.v1 import nlu_pb2, nlu_pb2_grpc
-stub = nlu_pb2_grpc.NluServiceStub(grpc.insecure_channel("127.0.0.1:50051"))
-reply = stub.ExtractFeedback(nlu_pb2.ExtractFeedbackRequest(transcript=sys.argv[1]), timeout=20)
-print(json.dumps(MessageToDict(reply, preserving_proto_field_name=True)))' "$TEXT")
-  REQUEST=$(python3 -c '
-import json, sys, time
-f = json.loads(sys.argv[1])
-keep = ("opinions", "rating", "rating_confidence", "rated_by")
-print(json.dumps({**{k: f[k] for k in keep if k in f}, "call_id": f"{sys.argv[2]}-{sys.argv[3]}",
-  "branch_id": sys.argv[2], "caller_hash": "demo-caller-" + sys.argv[3], "call_seconds": 60,
-  "had_speech": True, "at_ms": int(time.time() * 1000) - 60000}))' "$FEEDBACK" "$BRANCH" "$i")
-  grpc reviews 9084 ReviewsService/SubmitSignal "$REQUEST"
-done
-```
-
-Each reply shows whether the call counted and what the owner would hear.
-
-**See the public rating and today's owner summary:**
-
-```bash
-grpc reviews 9084 ReviewsService/GetBranchRating "{\"branch_id\":\"$BRANCH\"}"
-grpc reviews 9084 ReviewsService/GetDailyDigest "{\"branch_id\":\"$BRANCH\",\"date\":\"$(TZ=Asia/Kolkata date +%F)\"}"
-```
-
-With the keyword fake, expect 5 votes and a rating of about 3.7. These ratings do not appear on the website yet.
-
----
-
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `Node 22+ is required` | `nvm use 24` |
-| Port already in use | Set the matching `*_PORT` in `.env`, then `make up` |
-| `/test` shows 404 | Set `TEST_PAGE_ENABLED=true` in `.env`, then `make up` |
-| Phone cannot open the QR link | Set `SITE_URL` to the LAN IP and `CATALOG_WEB_BIND=0.0.0.0`; check the firewall |
-| No map | The browser needs WebGL2; the shop list still works |
-| A service is unhealthy | `docker compose logs <service>` |
-| Changed a database password, now login fails | Passwords are set at first creation. Change it in Postgres, or restore the old value. |
-| Bedrock `ProfileNotFound` / `NoCredentials` | Create the profile on this machine and user; check `aws configure list-profiles` |
-| Bedrock `UnrecognizedClientException` | AWS does not recognise the credentials |
-| Bedrock `ExpiredTokenException` | Refresh temporary credentials |
-| Bedrock `AccessDeniedException` | Check the IAM policy and Bedrock model access |
-| Bedrock `ThrottlingException` | Wait and retry |
-
 ## Security and privacy
 
 > [!WARNING]
-> **Do not expose this stack to the internet.** The CRM and reviews gRPC ports have no login: anyone who reaches
-> them can choose any shop, submit ratings, list caller hashes, or add and reserve pool numbers. Compose uses development passwords and keys.
+> **Do not expose this stack to the internet.** Server calls need tokens, but **there is no TLS**, the default tokens,
+> passwords and keys are public in this repository, and no independent security review has been done.
 
-- Postgres row-level security separates shops' CRM data. It does not protect against a client of the open gRPC port.
-- Stored caller numbers are encrypted, and vendor ticket lists contain no caller name or number.
-- With Bedrock, phone-like digit runs are hidden before sending. **Names and spoken-out numbers are not.** The
-  model is told not to repeat them in summaries, which is untested.
-- Before real calls: legal review (DPDP Act, call-recording notice, AWS processing), native-speaker review of
-  Hindi, Tamil and Malayalam text, and accuracy testing on consented calls.
+- Each gRPC caller has its own token and only the methods it needs; only the call flow's token can add a vote
+  ([ADR 0017](docs/adr/0017-service-and-owner-auth.md)). Tokens travel in clear text, so keep gRPC private.
+- Shop owners sign in with a server-generated password and see only their own shop. There is no second factor and no
+  sign-in rate limit. The owner site needs HTTPS anywhere but `localhost`.
+- The call simulator has no login and can create tickets and votes for any number. Local use only.
+- `catalog-api` is read-only apart from number reservation, and returns no caller, vote or ticket data.
+- Both websites send security headers, including a Content-Security-Policy. It still allows inline scripts.
+- Postgres row-level security separates shops' data. A service allowed to name a shop is trusted to name the right
+  one.
+- Stored caller numbers are encrypted. Owners see no caller name or number, and not a ticket's description, which is
+  the caller's own words. The operator's ticket list does include it.
+- With Bedrock, phone-like digit runs are hidden before sending. **Names and spoken-out numbers are not.** The model
+  is told not to repeat them in summaries, which is untested.
+- Before real calls: legal review (DPDP Act, call-recording notice, AWS processing), native-speaker review of Hindi,
+  Tamil and Malayalam text, and accuracy testing on consented calls.
 - Data erasure, consent records and retention jobs are not built.
 - `Backend/models/registry.yaml` lists planned models; no licence there is verified.
 
@@ -535,11 +666,11 @@ With the keyword fake, expect 5 votes and a rating of about 3.7. These ratings d
 
 | Document | Contents |
 |---|---|
-| [PROMPT.md](PROMPT.md) | Original product brief. Later decision records override parts of it. |
+| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Developer notes: APIs, tokens, delivery, database |
 | [docs/PLAN.md](docs/PLAN.md) | Design, tests and milestones, including parts not yet built |
 | [docs/STUB_STATUS.md](docs/STUB_STATUS.md) | What is built and how it was checked |
-| [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Developer notes |
-| [docs/adr/](docs/adr/) | Decision records. 0011 replaces 0002 and 0010; 0012 changes how 0011 computes the score. 0014 covers the number pool, 0015 the folders and apps. |
+| [docs/adr/](docs/adr/) | Decision records. 0011 replaces 0002 and 0010; 0012 changes how 0011 computes the score; 0016 changes delivery timing; 0017 covers sign-in |
+| [PROMPT.md](PROMPT.md) | Original product brief. Later decision records override parts of it |
 | [Backend/proto/voicecrm/v1/](Backend/proto/voicecrm/v1/) | API contracts |
 | [Android/](Android/README.md), [Apple/](Apple/README.md) | Phone apps |
 

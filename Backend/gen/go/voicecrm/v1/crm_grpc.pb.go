@@ -23,6 +23,10 @@ const (
 	CrmService_AnswerFromKnowledgeBase_FullMethodName = "/voicecrm.v1.CrmService/AnswerFromKnowledgeBase"
 	CrmService_CreateTicket_FullMethodName            = "/voicecrm.v1.CrmService/CreateTicket"
 	CrmService_GetReviewDirectory_FullMethodName      = "/voicecrm.v1.CrmService/GetReviewDirectory"
+	CrmService_ListPublicShops_FullMethodName         = "/voicecrm.v1.CrmService/ListPublicShops"
+	CrmService_ListTicketAlerts_FullMethodName        = "/voicecrm.v1.CrmService/ListTicketAlerts"
+	CrmService_AckTicketAlerts_FullMethodName         = "/voicecrm.v1.CrmService/AckTicketAlerts"
+	CrmService_VerifyOwnerSession_FullMethodName      = "/voicecrm.v1.CrmService/VerifyOwnerSession"
 )
 
 // CrmServiceClient is the client API for CrmService service.
@@ -35,6 +39,14 @@ type CrmServiceClient interface {
 	CreateTicket(ctx context.Context, in *CreateTicketRequest, opts ...grpc.CallOption) (*CreateTicketResponse, error)
 	// For the reviews service only: crosses all vendors.
 	GetReviewDirectory(ctx context.Context, in *GetReviewDirectoryRequest, opts ...grpc.CallOption) (*GetReviewDirectoryResponse, error)
+	// Shops their vendor has listed publicly. Only public fields, across vendors.
+	ListPublicShops(ctx context.Context, in *ListPublicShopsRequest, opts ...grpc.CallOption) (*ListPublicShopsResponse, error)
+	// New tickets the notifier has not yet taken, oldest first. Anonymous.
+	ListTicketAlerts(ctx context.Context, in *ListTicketAlertsRequest, opts ...grpc.CallOption) (*ListTicketAlertsResponse, error)
+	// Drops alerts the notifier has stored.
+	AckTicketAlerts(ctx context.Context, in *AckTicketAlertsRequest, opts ...grpc.CallOption) (*AckTicketAlertsResponse, error)
+	// Which vendor an owner's session token belongs to.
+	VerifyOwnerSession(ctx context.Context, in *VerifyOwnerSessionRequest, opts ...grpc.CallOption) (*VerifyOwnerSessionResponse, error)
 }
 
 type crmServiceClient struct {
@@ -85,6 +97,46 @@ func (c *crmServiceClient) GetReviewDirectory(ctx context.Context, in *GetReview
 	return out, nil
 }
 
+func (c *crmServiceClient) ListPublicShops(ctx context.Context, in *ListPublicShopsRequest, opts ...grpc.CallOption) (*ListPublicShopsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPublicShopsResponse)
+	err := c.cc.Invoke(ctx, CrmService_ListPublicShops_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *crmServiceClient) ListTicketAlerts(ctx context.Context, in *ListTicketAlertsRequest, opts ...grpc.CallOption) (*ListTicketAlertsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListTicketAlertsResponse)
+	err := c.cc.Invoke(ctx, CrmService_ListTicketAlerts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *crmServiceClient) AckTicketAlerts(ctx context.Context, in *AckTicketAlertsRequest, opts ...grpc.CallOption) (*AckTicketAlertsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AckTicketAlertsResponse)
+	err := c.cc.Invoke(ctx, CrmService_AckTicketAlerts_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *crmServiceClient) VerifyOwnerSession(ctx context.Context, in *VerifyOwnerSessionRequest, opts ...grpc.CallOption) (*VerifyOwnerSessionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VerifyOwnerSessionResponse)
+	err := c.cc.Invoke(ctx, CrmService_VerifyOwnerSession_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CrmServiceServer is the server API for CrmService service.
 // All implementations must embed UnimplementedCrmServiceServer
 // for forward compatibility.
@@ -95,6 +147,14 @@ type CrmServiceServer interface {
 	CreateTicket(context.Context, *CreateTicketRequest) (*CreateTicketResponse, error)
 	// For the reviews service only: crosses all vendors.
 	GetReviewDirectory(context.Context, *GetReviewDirectoryRequest) (*GetReviewDirectoryResponse, error)
+	// Shops their vendor has listed publicly. Only public fields, across vendors.
+	ListPublicShops(context.Context, *ListPublicShopsRequest) (*ListPublicShopsResponse, error)
+	// New tickets the notifier has not yet taken, oldest first. Anonymous.
+	ListTicketAlerts(context.Context, *ListTicketAlertsRequest) (*ListTicketAlertsResponse, error)
+	// Drops alerts the notifier has stored.
+	AckTicketAlerts(context.Context, *AckTicketAlertsRequest) (*AckTicketAlertsResponse, error)
+	// Which vendor an owner's session token belongs to.
+	VerifyOwnerSession(context.Context, *VerifyOwnerSessionRequest) (*VerifyOwnerSessionResponse, error)
 	mustEmbedUnimplementedCrmServiceServer()
 }
 
@@ -116,6 +176,18 @@ func (UnimplementedCrmServiceServer) CreateTicket(context.Context, *CreateTicket
 }
 func (UnimplementedCrmServiceServer) GetReviewDirectory(context.Context, *GetReviewDirectoryRequest) (*GetReviewDirectoryResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetReviewDirectory not implemented")
+}
+func (UnimplementedCrmServiceServer) ListPublicShops(context.Context, *ListPublicShopsRequest) (*ListPublicShopsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListPublicShops not implemented")
+}
+func (UnimplementedCrmServiceServer) ListTicketAlerts(context.Context, *ListTicketAlertsRequest) (*ListTicketAlertsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListTicketAlerts not implemented")
+}
+func (UnimplementedCrmServiceServer) AckTicketAlerts(context.Context, *AckTicketAlertsRequest) (*AckTicketAlertsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AckTicketAlerts not implemented")
+}
+func (UnimplementedCrmServiceServer) VerifyOwnerSession(context.Context, *VerifyOwnerSessionRequest) (*VerifyOwnerSessionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method VerifyOwnerSession not implemented")
 }
 func (UnimplementedCrmServiceServer) mustEmbedUnimplementedCrmServiceServer() {}
 func (UnimplementedCrmServiceServer) testEmbeddedByValue()                    {}
@@ -210,6 +282,78 @@ func _CrmService_GetReviewDirectory_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CrmService_ListPublicShops_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPublicShopsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmServiceServer).ListPublicShops(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmService_ListPublicShops_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmServiceServer).ListPublicShops(ctx, req.(*ListPublicShopsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CrmService_ListTicketAlerts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTicketAlertsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmServiceServer).ListTicketAlerts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmService_ListTicketAlerts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmServiceServer).ListTicketAlerts(ctx, req.(*ListTicketAlertsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CrmService_AckTicketAlerts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AckTicketAlertsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmServiceServer).AckTicketAlerts(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmService_AckTicketAlerts_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmServiceServer).AckTicketAlerts(ctx, req.(*AckTicketAlertsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CrmService_VerifyOwnerSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VerifyOwnerSessionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmServiceServer).VerifyOwnerSession(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmService_VerifyOwnerSession_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmServiceServer).VerifyOwnerSession(ctx, req.(*VerifyOwnerSessionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CrmService_ServiceDesc is the grpc.ServiceDesc for CrmService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -233,6 +377,22 @@ var CrmService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "GetReviewDirectory",
 			Handler:    _CrmService_GetReviewDirectory_Handler,
 		},
+		{
+			MethodName: "ListPublicShops",
+			Handler:    _CrmService_ListPublicShops_Handler,
+		},
+		{
+			MethodName: "ListTicketAlerts",
+			Handler:    _CrmService_ListTicketAlerts_Handler,
+		},
+		{
+			MethodName: "AckTicketAlerts",
+			Handler:    _CrmService_AckTicketAlerts_Handler,
+		},
+		{
+			MethodName: "VerifyOwnerSession",
+			Handler:    _CrmService_VerifyOwnerSession_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
 	Metadata: "voicecrm/v1/crm.proto",
@@ -246,14 +406,17 @@ const (
 	CrmAdminService_CreateFaq_FullMethodName          = "/voicecrm.v1.CrmAdminService/CreateFaq"
 	CrmAdminService_ListTickets_FullMethodName        = "/voicecrm.v1.CrmAdminService/ListTickets"
 	CrmAdminService_UpdateTicketStatus_FullMethodName = "/voicecrm.v1.CrmAdminService/UpdateTicketStatus"
+	CrmAdminService_SetBranchListing_FullMethodName   = "/voicecrm.v1.CrmAdminService/SetBranchListing"
+	CrmAdminService_SetOwnerAccess_FullMethodName     = "/voicecrm.v1.CrmAdminService/SetOwnerAccess"
 )
 
 // CrmAdminServiceClient is the client API for CrmAdminService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Setup and ticket handling. It has no authentication yet, so the caller picks
-// the vendor: keep it on the private network.
+// Setup and ticket handling, for the operator's token only. The caller names the
+// vendor, so shop owners never use it (they have the HTTP owner API). No TLS:
+// keep it on the private network.
 type CrmAdminServiceClient interface {
 	CreateVendor(ctx context.Context, in *CreateVendorRequest, opts ...grpc.CallOption) (*CreateVendorResponse, error)
 	CreateBranch(ctx context.Context, in *CreateBranchRequest, opts ...grpc.CallOption) (*CreateBranchResponse, error)
@@ -262,6 +425,10 @@ type CrmAdminServiceClient interface {
 	CreateFaq(ctx context.Context, in *CreateFaqRequest, opts ...grpc.CallOption) (*CreateFaqResponse, error)
 	ListTickets(ctx context.Context, in *ListTicketsRequest, opts ...grpc.CallOption) (*ListTicketsResponse, error)
 	UpdateTicketStatus(ctx context.Context, in *UpdateTicketStatusRequest, opts ...grpc.CallOption) (*UpdateTicketStatusResponse, error)
+	// Sets what the public sees about a branch, and whether it is shown at all.
+	SetBranchListing(ctx context.Context, in *SetBranchListingRequest, opts ...grpc.CallOption) (*SetBranchListingResponse, error)
+	// Creates or resets an owner's sign-in, or removes it. Ends their sessions.
+	SetOwnerAccess(ctx context.Context, in *SetOwnerAccessRequest, opts ...grpc.CallOption) (*SetOwnerAccessResponse, error)
 }
 
 type crmAdminServiceClient struct {
@@ -342,12 +509,33 @@ func (c *crmAdminServiceClient) UpdateTicketStatus(ctx context.Context, in *Upda
 	return out, nil
 }
 
+func (c *crmAdminServiceClient) SetBranchListing(ctx context.Context, in *SetBranchListingRequest, opts ...grpc.CallOption) (*SetBranchListingResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetBranchListingResponse)
+	err := c.cc.Invoke(ctx, CrmAdminService_SetBranchListing_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *crmAdminServiceClient) SetOwnerAccess(ctx context.Context, in *SetOwnerAccessRequest, opts ...grpc.CallOption) (*SetOwnerAccessResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetOwnerAccessResponse)
+	err := c.cc.Invoke(ctx, CrmAdminService_SetOwnerAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CrmAdminServiceServer is the server API for CrmAdminService service.
 // All implementations must embed UnimplementedCrmAdminServiceServer
 // for forward compatibility.
 //
-// Setup and ticket handling. It has no authentication yet, so the caller picks
-// the vendor: keep it on the private network.
+// Setup and ticket handling, for the operator's token only. The caller names the
+// vendor, so shop owners never use it (they have the HTTP owner API). No TLS:
+// keep it on the private network.
 type CrmAdminServiceServer interface {
 	CreateVendor(context.Context, *CreateVendorRequest) (*CreateVendorResponse, error)
 	CreateBranch(context.Context, *CreateBranchRequest) (*CreateBranchResponse, error)
@@ -356,6 +544,10 @@ type CrmAdminServiceServer interface {
 	CreateFaq(context.Context, *CreateFaqRequest) (*CreateFaqResponse, error)
 	ListTickets(context.Context, *ListTicketsRequest) (*ListTicketsResponse, error)
 	UpdateTicketStatus(context.Context, *UpdateTicketStatusRequest) (*UpdateTicketStatusResponse, error)
+	// Sets what the public sees about a branch, and whether it is shown at all.
+	SetBranchListing(context.Context, *SetBranchListingRequest) (*SetBranchListingResponse, error)
+	// Creates or resets an owner's sign-in, or removes it. Ends their sessions.
+	SetOwnerAccess(context.Context, *SetOwnerAccessRequest) (*SetOwnerAccessResponse, error)
 	mustEmbedUnimplementedCrmAdminServiceServer()
 }
 
@@ -386,6 +578,12 @@ func (UnimplementedCrmAdminServiceServer) ListTickets(context.Context, *ListTick
 }
 func (UnimplementedCrmAdminServiceServer) UpdateTicketStatus(context.Context, *UpdateTicketStatusRequest) (*UpdateTicketStatusResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateTicketStatus not implemented")
+}
+func (UnimplementedCrmAdminServiceServer) SetBranchListing(context.Context, *SetBranchListingRequest) (*SetBranchListingResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetBranchListing not implemented")
+}
+func (UnimplementedCrmAdminServiceServer) SetOwnerAccess(context.Context, *SetOwnerAccessRequest) (*SetOwnerAccessResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetOwnerAccess not implemented")
 }
 func (UnimplementedCrmAdminServiceServer) mustEmbedUnimplementedCrmAdminServiceServer() {}
 func (UnimplementedCrmAdminServiceServer) testEmbeddedByValue()                         {}
@@ -534,6 +732,42 @@ func _CrmAdminService_UpdateTicketStatus_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CrmAdminService_SetBranchListing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetBranchListingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmAdminServiceServer).SetBranchListing(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmAdminService_SetBranchListing_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmAdminServiceServer).SetBranchListing(ctx, req.(*SetBranchListingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _CrmAdminService_SetOwnerAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetOwnerAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CrmAdminServiceServer).SetOwnerAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CrmAdminService_SetOwnerAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CrmAdminServiceServer).SetOwnerAccess(ctx, req.(*SetOwnerAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CrmAdminService_ServiceDesc is the grpc.ServiceDesc for CrmAdminService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -568,6 +802,14 @@ var CrmAdminService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateTicketStatus",
 			Handler:    _CrmAdminService_UpdateTicketStatus_Handler,
+		},
+		{
+			MethodName: "SetBranchListing",
+			Handler:    _CrmAdminService_SetBranchListing_Handler,
+		},
+		{
+			MethodName: "SetOwnerAccess",
+			Handler:    _CrmAdminService_SetOwnerAccess_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

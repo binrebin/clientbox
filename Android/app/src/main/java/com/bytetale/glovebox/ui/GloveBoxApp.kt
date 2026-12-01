@@ -85,6 +85,17 @@ fun GloveBoxApp(
     }
 }
 
+/** Shown until the live catalog has loaded. */
+@Composable
+fun LoadingScreen(failed: Boolean, onRetry: () -> Unit) {
+    Scaffold { padding ->
+        Column(Modifier.fillMaxSize().padding(padding).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(stringResource(if (failed) R.string.shops_failed else R.string.shops_loading))
+            if (failed) Button(onClick = onRetry) { Text(stringResource(R.string.retry)) }
+        }
+    }
+}
+
 @Composable
 private fun ScanScreen(shops: ShopRepository, linkError: Boolean, onOpenCode: (String) -> Unit) {
     val context = LocalContext.current

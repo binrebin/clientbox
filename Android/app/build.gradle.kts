@@ -17,9 +17,17 @@ android {
         // The default can never resolve, so no real site is claimed by accident.
         manifestPlaceholders["gloveboxHost"] =
             providers.gradleProperty("gloveboxHost").getOrElse("glovebox.invalid")
+        // The catalog-api address, set with -PgloveboxApi=https://api.your.domain
+        // Empty builds an app with the sample shops. Release builds need https.
+        val api = providers.gradleProperty("gloveboxApi").getOrElse("")
+        require(api.isEmpty() || Regex("https?://[A-Za-z0-9.:/_-]+").matches(api)) { "bad gloveboxApi" }
+        buildConfigField("String", "CATALOG_URL", "\"$api\"")
     }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -34,4 +42,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.code.scanner)
     testImplementation(libs.junit)
+    // Android's org.json is only a stub in local tests; this is the same API.
+    testImplementation(libs.json)
 }

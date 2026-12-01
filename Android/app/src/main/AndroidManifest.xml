@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Reads the public shop catalog, when a catalog address is built in. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Asked only when the user records a voice message. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Asked only when the user sorts shops by distance. Approximate location is enough. -->

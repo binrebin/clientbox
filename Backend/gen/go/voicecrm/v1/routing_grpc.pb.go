@@ -30,8 +30,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// Lends pool numbers to shops one call at a time (ADR 0014). No authentication
-// yet: keep it on the private network. The public call page reaches it only
+// Lends pool numbers to shops one call at a time (ADR 0014). Callers need a
+// service token (ADR 0017). No TLS: keep it on the private network. The public call page reaches it only
 // through a server.
 type CallRoutingServiceClient interface {
 	// A customer tapped Call on a shop's QR page.
@@ -105,8 +105,8 @@ func (c *callRoutingServiceClient) GetPoolStats(ctx context.Context, in *GetPool
 // All implementations must embed UnimplementedCallRoutingServiceServer
 // for forward compatibility.
 //
-// Lends pool numbers to shops one call at a time (ADR 0014). No authentication
-// yet: keep it on the private network. The public call page reaches it only
+// Lends pool numbers to shops one call at a time (ADR 0014). Callers need a
+// service token (ADR 0017). No TLS: keep it on the private network. The public call page reaches it only
 // through a server.
 type CallRoutingServiceServer interface {
 	// A customer tapped Call on a shop's QR page.

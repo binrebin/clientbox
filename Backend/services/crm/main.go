@@ -1,5 +1,7 @@
 // Command crm owns vendors, branches, tickets and FAQs. It serves health over
-// HTTP and CrmService and CrmAdminService over gRPC.
+// HTTP, the owner API under /v1/owner/ and, over gRPC, CrmService,
+// CrmAdminService and CallRoutingService. Every gRPC call needs a service token
+// (TOKEN_<CALLER>, see grpcapi.Policy).
 //
 //	crm            run the service as the restricted database user
 //	crm -migrate   apply the schema as the database owner, then exit
@@ -19,6 +21,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/grpc"
 
+	"github.com/voicecrm/voicecrm/libs/go/auth"
 	"github.com/voicecrm/voicecrm/libs/go/config"
 	"github.com/voicecrm/voicecrm/libs/go/db"
 	"github.com/voicecrm/voicecrm/libs/go/health"
@@ -27,6 +30,7 @@ import (
 	"github.com/voicecrm/voicecrm/services/crm/internal/pii"
 	"github.com/voicecrm/voicecrm/services/crm/internal/store"
 	"github.com/voicecrm/voicecrm/services/crm/migrations"
+	"github.com/voicecrm/voicecrm/services/crm/ownerapi"
 )
 
 var migrate = flag.Bool("migrate", false, "apply database migrations and exit")
@@ -75,14 +79,19 @@ func run() error {
 	}
 
 	api := &grpcapi.Server{Store: store.New(pool, box), HashKey: hashKey}
+	guard, err := auth.NewGuard(grpcapi.Policy(), os.Getenv)
+	if err != nil {
+		return fmt.Errorf("refusing to start: %w", err)
+	}
+	owners := &ownerapi.Server{Store: api.Store, Now: time.Now}
 	numbers := &numberpool.Pool{DB: pool, Config: numberpool.DefaultConfig()}
 	routing := &grpcapi.Routing{Pool: numbers, HashKey: hashKey, Now: time.Now}
-	health.MainReady("crm", "8083", pool.Ping, func(ctx context.Context) error {
+	health.MainHandler("crm", "8083", pool.Ping, owners.Handler(), func(ctx context.Context) error {
 		ln, err := net.Listen("tcp", ":"+config.String("GRPC_PORT", "9083"))
 		if err != nil {
 			return err
 		}
-		srv := grpc.NewServer()
+		srv := grpc.NewServer(guard.ServerOptions()...)
 		api.Register(srv)
 		routing.Register(srv)
 		go func() {
@@ -101,6 +110,9 @@ func run() error {
 			case <-t.C:
 				if err := numbers.Cleanup(ctx, time.Now(), 30*24*time.Hour); err != nil {
 					slog.Warn("number pool cleanup", "err", err)
+				}
+				if err := api.Store.DropExpiredSessions(ctx, time.Now()); err != nil {
+					slog.Warn("session cleanup", "err", err)
 				}
 			}
 		}

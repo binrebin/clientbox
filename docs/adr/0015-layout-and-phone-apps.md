@@ -16,3 +16,7 @@
   a voice message must not change any rating.
 - Consent wording, how long audio is kept, and erasure need legal review (DPDP Act).
 - Upload limits and abuse checks do not exist, because there is no upload API.
+
+## Update, 2026-12-01
+The call page shows the dialer button, app buttons and call notice only when there is a number to call. A shop
+without one shows that calling is not available.

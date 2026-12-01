@@ -109,9 +109,10 @@ type Item struct {
 
 // Digest is one day's combined conclusion.
 type Digest struct {
-	Calls  int // calls with feedback
-	Items  []Item
-	Spoken string
+	Callers int // distinct callers with feedback
+	Calls   int // calls with feedback
+	Items   []Item
+	Spoken  string
 }
 
 // Daily combines a branch's calls on one day in India. Each caller counts once
@@ -123,6 +124,7 @@ func Daily(signals []scoring.Signal, branch string, day time.Time, d fraud.Direc
 		aspect string
 	}
 	who := map[key]map[string]bool{}
+	all := map[string]bool{}
 	var out Digest
 	for _, s := range signals {
 		if s.BranchID != branch || s.At.In(IST).Format(time.DateOnly) != want || Call(s, d, c) == "" {
@@ -133,6 +135,7 @@ func Daily(signals []scoring.Signal, branch string, day time.Time, d fraud.Direc
 		if caller == "" { // withheld numbers cannot be matched to each other
 			caller = "call:" + s.CallID
 		}
+		all[caller] = true
 		for _, o := range s.Opinions {
 			if !usable(o, c) {
 				continue
@@ -144,6 +147,7 @@ func Daily(signals []scoring.Signal, branch string, day time.Time, d fraud.Direc
 			who[k][caller] = true
 		}
 	}
+	out.Callers = len(all)
 	for k, callers := range who {
 		out.Items = append(out.Items, Item{k.kind, k.aspect, len(callers)})
 	}
@@ -158,7 +162,7 @@ func Daily(signals []scoring.Signal, branch string, day time.Time, d fraud.Direc
 		phrases[it.Kind] = append(phrases[it.Kind], fmt.Sprintf("%s %d", it.Aspect, it.Callers))
 	}
 	if out.Calls > 0 {
-		out.Spoken = speak(fmt.Sprintf("Today, feedback calls: %d.", out.Calls), phrases)
+		out.Spoken = speak(fmt.Sprintf("Feedback calls on %s: %d.", day.In(IST).Format("2 Jan"), out.Calls), phrases)
 	}
 	return out
 }

@@ -40,9 +40,9 @@ xcrun simctl openurl booted glovebox://q/demo2kc
 | Voice message | Records up to 60 s. **Sending is a stub**: nothing leaves the phone |
 | Shops near you | Sorts the two **sample shops** by distance, on the phone |
 
-To connect a server, implement `ShopRepository` and `VoiceMessageSender` in `GloveBoxCore`.
-Neither server API exists yet: `catalog-api` only answers health checks, and no service
-accepts a voice message.
+To read the shops listed in the CRM, set `GLOVEBOX_API` in `project.yml` to the `https` address of
+`catalog-api`; empty keeps the sample shops. **This code, like the rest of the Apple app, has never
+been built.** Voice messages still have no server, and the app does not reserve pool numbers.
 
 ## Universal links
 

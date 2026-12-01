@@ -13,10 +13,12 @@ export function ShopMap({ pins, tileUrl, label }: { pins: Pin[]; tileUrl: string
   useEffect(() => {
     let disposed = false;
     let remove = () => {};
-    void import("maplibre-gl").then(({ Map, Marker, Popup, NavigationControl }) => {
+    void import("maplibre-gl").then(({ Map, Marker, Popup, NavigationControl, getVersion, setWorkerUrl }) => {
       if (disposed || !el.current) return;
       // Phones without WebGL2 cannot draw the map; hide it and leave the list.
       if (!document.createElement("canvas").getContext("webgl2")) return setFailed(true);
+      // Served from public/ (see scripts/copy-maplibre-worker.mjs).
+      setWorkerUrl(`/maplibre/${getVersion()}/maplibre-gl-worker.mjs`);
       const map = new Map({
         container: el.current,
         center: [78.5, 11.5],

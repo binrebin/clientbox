@@ -19,11 +19,12 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ReviewsService_SubmitSignal_FullMethodName    = "/voicecrm.v1.ReviewsService/SubmitSignal"
-	ReviewsService_GetBranchRating_FullMethodName = "/voicecrm.v1.ReviewsService/GetBranchRating"
-	ReviewsService_ListVotes_FullMethodName       = "/voicecrm.v1.ReviewsService/ListVotes"
-	ReviewsService_Recompute_FullMethodName       = "/voicecrm.v1.ReviewsService/Recompute"
-	ReviewsService_GetDailyDigest_FullMethodName  = "/voicecrm.v1.ReviewsService/GetDailyDigest"
+	ReviewsService_SubmitSignal_FullMethodName     = "/voicecrm.v1.ReviewsService/SubmitSignal"
+	ReviewsService_GetBranchRating_FullMethodName  = "/voicecrm.v1.ReviewsService/GetBranchRating"
+	ReviewsService_GetBranchRatings_FullMethodName = "/voicecrm.v1.ReviewsService/GetBranchRatings"
+	ReviewsService_ListVotes_FullMethodName        = "/voicecrm.v1.ReviewsService/ListVotes"
+	ReviewsService_Recompute_FullMethodName        = "/voicecrm.v1.ReviewsService/Recompute"
+	ReviewsService_GetDailyDigest_FullMethodName   = "/voicecrm.v1.ReviewsService/GetDailyDigest"
 )
 
 // ReviewsServiceClient is the client API for ReviewsService service.
@@ -32,6 +33,8 @@ const (
 type ReviewsServiceClient interface {
 	SubmitSignal(ctx context.Context, in *SubmitSignalRequest, opts ...grpc.CallOption) (*SubmitSignalResponse, error)
 	GetBranchRating(ctx context.Context, in *GetBranchRatingRequest, opts ...grpc.CallOption) (*GetBranchRatingResponse, error)
+	// Many ratings from one evaluation, for the public catalog.
+	GetBranchRatings(ctx context.Context, in *GetBranchRatingsRequest, opts ...grpc.CallOption) (*GetBranchRatingsResponse, error)
 	// Internal moderation only: returns caller hashes. Never expose publicly.
 	ListVotes(ctx context.Context, in *ListVotesRequest, opts ...grpc.CallOption) (*ListVotesResponse, error)
 	Recompute(ctx context.Context, in *RecomputeRequest, opts ...grpc.CallOption) (*RecomputeResponse, error)
@@ -61,6 +64,16 @@ func (c *reviewsServiceClient) GetBranchRating(ctx context.Context, in *GetBranc
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetBranchRatingResponse)
 	err := c.cc.Invoke(ctx, ReviewsService_GetBranchRating_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *reviewsServiceClient) GetBranchRatings(ctx context.Context, in *GetBranchRatingsRequest, opts ...grpc.CallOption) (*GetBranchRatingsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBranchRatingsResponse)
+	err := c.cc.Invoke(ctx, ReviewsService_GetBranchRatings_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -103,6 +116,8 @@ func (c *reviewsServiceClient) GetDailyDigest(ctx context.Context, in *GetDailyD
 type ReviewsServiceServer interface {
 	SubmitSignal(context.Context, *SubmitSignalRequest) (*SubmitSignalResponse, error)
 	GetBranchRating(context.Context, *GetBranchRatingRequest) (*GetBranchRatingResponse, error)
+	// Many ratings from one evaluation, for the public catalog.
+	GetBranchRatings(context.Context, *GetBranchRatingsRequest) (*GetBranchRatingsResponse, error)
 	// Internal moderation only: returns caller hashes. Never expose publicly.
 	ListVotes(context.Context, *ListVotesRequest) (*ListVotesResponse, error)
 	Recompute(context.Context, *RecomputeRequest) (*RecomputeResponse, error)
@@ -123,6 +138,9 @@ func (UnimplementedReviewsServiceServer) SubmitSignal(context.Context, *SubmitSi
 }
 func (UnimplementedReviewsServiceServer) GetBranchRating(context.Context, *GetBranchRatingRequest) (*GetBranchRatingResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBranchRating not implemented")
+}
+func (UnimplementedReviewsServiceServer) GetBranchRatings(context.Context, *GetBranchRatingsRequest) (*GetBranchRatingsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBranchRatings not implemented")
 }
 func (UnimplementedReviewsServiceServer) ListVotes(context.Context, *ListVotesRequest) (*ListVotesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListVotes not implemented")
@@ -186,6 +204,24 @@ func _ReviewsService_GetBranchRating_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ReviewsServiceServer).GetBranchRating(ctx, req.(*GetBranchRatingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ReviewsService_GetBranchRatings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBranchRatingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ReviewsServiceServer).GetBranchRatings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ReviewsService_GetBranchRatings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ReviewsServiceServer).GetBranchRatings(ctx, req.(*GetBranchRatingsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -258,6 +294,10 @@ var ReviewsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetBranchRating",
 			Handler:    _ReviewsService_GetBranchRating_Handler,
+		},
+		{
+			MethodName: "GetBranchRatings",
+			Handler:    _ReviewsService_GetBranchRatings_Handler,
 		},
 		{
 			MethodName: "ListVotes",

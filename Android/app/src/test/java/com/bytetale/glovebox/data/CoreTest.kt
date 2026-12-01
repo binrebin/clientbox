@@ -25,6 +25,24 @@ class CoreTest {
     }
 
     @Test
+    fun readsTheCatalogReply() {
+        val body = """{"shops":[{"slug":"a","qrCode":"abcd2345","name":"A","category":"","locality":"Kochi",
+            "lat":9.9,"lng":76.2,"phone":null,"rating":null,"votes":2,"sample":false,"region":"Kerala"},
+            {"slug":"b","qrCode":"efgh6789","name":"B","category":"Repair","locality":"Kochi",
+            "lat":9.8,"lng":76.1,"phone":"+910000000000","rating":3.72,"votes":5,"sample":false}]}"""
+        val live = LoadedShopRepository(parseShops(body))
+        assertNull(live.byQrCode("abcd2345")!!.phone)
+        assertNull(live.byQrCode("abcd2345")!!.rating)
+        assertEquals("tel:+910000000000", telUri(live.byQrCode("EFGH6789")!!))
+        assertEquals(3.72, live.byQrCode("efgh6789")!!.rating!!, 1e-9)
+    }
+
+    @Test(expected = org.json.JSONException::class)
+    fun refusesAnUnexpectedReply() {
+        parseShops("""{"error":"the catalog is unavailable"}""")
+    }
+
+    @Test
     fun listsNearestFirst() {
         val nearChennai = GeoPoint(13.0, 80.2)
         assertEquals("demo3mp", shops.list(nearChennai).first().qrCode)

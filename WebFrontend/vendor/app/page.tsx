@@ -1,85 +1,131 @@
-import { Alert, Avatar, Badge, ButtonLink, Card, Icon, IconBadge, Progress, RatingStars, SectionHeading, Stat, Table } from "@glovebox/ui/components";
+import { cookies } from "next/headers";
+import { Alert, Badge, Button, Card, EmptyState, Field, IconBadge, Input, SectionHeading, Table } from "@glovebox/ui/components";
+import { configured, COOKIE, dashboard, SignedOut, type Dashboard, type Ticket } from "@/lib/owner";
 
-// Preview only: every name and number on this page is made up. The owner app is planned for milestone M6.
-const SUMMARIES = [
-  { when: "10:42", kind: "Not liked", tone: "danger" as const, text: "Repair was late. Suggested: SMS when ready." },
-  { when: "09:15", kind: "Liked", tone: "success" as const, text: "Friendly staff, quick mixer service." },
-  { when: "Yesterday", kind: "Suggested", tone: "info" as const, text: "Open on Sunday evenings." },
-];
-const TICKETS = [
-  ["4071", "Complaint", "Mixer not working", "Open", "warning"],
-  ["5281", "Service request", "Fan regulator", "In progress", "info"],
-  ["6309", "Callback", "Price of 750 W mixer", "Closed", "success"],
-] as const;
+export const dynamic = "force-dynamic";
 
-export default function Dashboard() {
+const ERRORS: Record<string, string> = {
+  refused: "That username and password do not match.",
+  unavailable: "The service is unavailable. Try again in a minute.",
+  failed: "That change was not saved. Try again.",
+  logout: "This browser is signed out, but the server could not be told. The session ends within 12 hours.",
+};
+
+const KINDS: Record<string, string> = {
+  complaint: "Complaint", service_request: "Service request", callback: "Callback", message: "Message",
+};
+const STATUS = {
+  open: { label: "Open", tone: "warning", next: [["in_progress", "Start"], ["closed", "Close"]] },
+  in_progress: { label: "In progress", tone: "info", next: [["closed", "Close"]] },
+  closed: { label: "Closed", tone: "success", next: [["open", "Reopen"]] },
+} as const;
+
+// Shop owners are in India.
+const when = (iso: string) =>
+  new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+export default async function Page({ searchParams }: PageProps<"/">) {
+  const error = ERRORS[String((await searchParams).error ?? "")];
+  const notice = error && <Alert tone="danger">{error}</Alert>;
+  if (!configured()) {
+    return <Alert tone="warning" title="Not connected">Set OWNER_CRM_URL and OWNER_NOTIFIER_URL to connect this site to your server.</Alert>;
+  }
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return <>{notice}<SignIn /></>;
+  let data: Dashboard;
+  try {
+    data = await dashboard(token);
+  } catch (e) {
+    if (e instanceof SignedOut) return <><Alert>Please sign in again.</Alert><SignIn /></>;
+    return <Alert tone="danger" title="Unavailable">Your shop could not be loaded. Nothing is shown until it can be. Try again in a minute.</Alert>;
+  }
+  return <>{notice}<Home data={data} /></>;
+}
+
+function SignIn() {
+  return (
+    <Card tone="glass" className="mx-auto max-w-md space-y-5 p-7">
+      <h1 className="text-3xl text-gradient-indigo">Sign in</h1>
+      <form method="post" action="/api/login" className="space-y-4">
+        <Field label="Username" htmlFor="username">
+          <Input id="username" name="username" autoComplete="username" autoCapitalize="none" required maxLength={64} />
+        </Field>
+        <Field label="Password" htmlFor="password">
+          <Input id="password" name="password" type="password" autoComplete="current-password" required maxLength={64} />
+        </Field>
+        <Button type="submit" block size="lg">Sign in</Button>
+      </form>
+      <p className="text-sm text-ink-soft">GloveBox gives you the password when your shop is set up.</p>
+    </Card>
+  );
+}
+
+function Home({ data }: { data: Dashboard }) {
+  const branch = (id: string) => data.branches.find((b) => b.id === id)?.name ?? "";
   return (
     <>
-      <Alert tone="warning" title="Preview with sample data">
-        This screen is not connected to any shop yet. Names, numbers and feedback are made up to show the design.
-      </Alert>
-
       <Card tone="aurora" className="flex flex-wrap items-center justify-between gap-6 p-8">
-        <div className="space-y-2">
-          <p className="text-sm font-bold tracking-wider text-ink-soft uppercase">Good morning</p>
-          <h1 className="text-4xl text-gradient-indigo">Sample Appliance Care</h1>
-          <p className="inline-flex items-center gap-1.5 text-ink-soft"><Icon name="map-pin" className="size-4.5" />Kochi · Appliance repair</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <ButtonLink href="#feedback" icon="play">Play today&apos;s summary</ButtonLink>
-          <ButtonLink href="#tickets" variant="outline" icon="ticket">Open tickets</ButtonLink>
-        </div>
+        <h1 className="text-4xl text-gradient-indigo">{data.name}</h1>
+        <form method="post" action="/api/logout"><Button type="submit" variant="outline">Sign out</Button></form>
       </Card>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Today">
-        <Stat icon="phone-wave" label="Calls today" value="12" hint="3 needed you" />
-        <Stat icon="star" tone="sunrise" label="Public rating" value="4.3" hint="27 callers with opinions" />
-        <Stat icon="ticket" tone="plum" label="Open tickets" value="2" hint="Oldest: 18 hours" />
-        <Stat icon="check-circle" tone="mint" label="Resolved in 48 h" value="82%" hint="Last 30 days" />
-      </section>
-
-      <section className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <div className="space-y-4" id="feedback">
-          <SectionHeading title="What customers said" lead="Anonymous: callers are never named." />
+      <section className="space-y-4" id="inbox">
+        <SectionHeading title="Feedback inbox" lead="Urgent tickets arrive at once. Everything else arrives in the morning. Callers are never named." />
+        {data.items.length === 0 ? <EmptyState icon="inbox" title="Nothing yet" /> : (
           <ul className="space-y-3">
-            {SUMMARIES.map((s) => (
-              <Card as="li" key={s.text} className="flex items-start gap-4 p-5">
-                <IconBadge name={s.tone === "danger" ? "thumbs-down" : s.tone === "success" ? "thumbs-up" : "lightbulb"} tone={s.tone === "danger" ? "plum" : s.tone === "success" ? "mint" : "sky"} size="sm" />
+            {data.items.map((it) => (
+              <Card as="li" key={it.id} className="flex flex-wrap items-start gap-4 p-5">
+                <IconBadge name={it.kind === "ticket" ? "ticket" : "bar-chart"} tone={it.urgent ? "plum" : "indigo"} size="sm" />
                 <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2"><Badge tone={s.tone}>{s.kind}</Badge><span className="text-xs text-ink-soft">{s.when}</span></div>
-                  <p className="font-semibold">{s.text}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {it.urgent && <Badge tone="danger">Urgent</Badge>}
+                    {!it.heard && <Badge tone="info">New</Badge>}
+                    <span className="text-xs text-ink-soft">{when(it.at)} · {branch(it.branchId)}</span>
+                  </div>
+                  <p className="font-semibold">{it.body}</p>
                 </div>
-                <button type="button" aria-label="Play summary" className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full bg-ember text-white shadow-glow">
-                  <Icon name="play" className="size-5" />
-                </button>
+                {!it.heard && (
+                  <form method="post" action="/api/heard">
+                    <input type="hidden" name="id" value={it.id} />
+                    <Button type="submit" size="sm" variant="outline">Mark as read</Button>
+                  </form>
+                )}
               </Card>
             ))}
           </ul>
-        </div>
-        <Card className="space-y-5">
-          <div className="flex items-center gap-3"><IconBadge name="bar-chart" tone="indigo" size="sm" /><h2 className="text-xl">This month</h2></div>
-          <div className="flex items-center gap-3"><span className="font-display text-5xl font-black text-gradient-sunrise">4.3</span><RatingStars value={4.3} label="Rating 4.3 out of 5" /></div>
-          <Progress value={0.82} label="Complaints resolved" />
-          <Progress value={0.64} label="Calls answered without you" />
-          <Progress value={0.4} label="Owner replies sent" />
-          <div className="flex -space-x-2 pt-2" aria-hidden>
-            {["Anu", "Ravi K", "Meera S", "Joseph"].map((n, i) => <Avatar key={n} name={n} tone={i % 2 ? "sunrise" : "indigo"} />)}
-          </div>
-          <p className="text-xs text-ink-soft">Staff who can hear summaries</p>
-        </Card>
+        )}
       </section>
 
       <section className="space-y-4" id="tickets">
         <SectionHeading title="Tickets" lead="Follow up by ticket number. Caller details stay hidden." />
-        <Table
-          caption="Sample tickets"
-          head={["Number", "Type", "About", "Status", ""]}
-          rows={TICKETS.map(([n, t, a, s, tone]) => [
-            <span key="n" className="font-mono font-bold">{n}</span>, t, a, <Badge key="s" tone={tone}>{s}</Badge>,
-            <span key="a" className="inline-flex items-center gap-1 font-bold text-link"><Icon name="phone" className="size-4" />Call back</span>,
-          ])}
-        />
+        {data.tickets.length === 0 ? <EmptyState icon="ticket" title="No tickets" /> : (
+          <Table
+            caption="Your tickets"
+            head={["Number", "Type", "Product", "Opened", "Status", ""]}
+            rows={data.tickets.map((t) => ticketRow(t))}
+          />
+        )}
       </section>
     </>
   );
+}
+
+function ticketRow(t: Ticket) {
+  const s = STATUS[t.status as keyof typeof STATUS] ?? STATUS.open;
+  return [
+    <span key="n" className="font-mono font-bold">{t.number}</span>,
+    <span key="k" className="inline-flex flex-wrap items-center gap-2">{KINDS[t.kind] ?? t.kind}{t.urgent && <Badge tone="danger">Urgent</Badge>}</span>,
+    t.product || "—",
+    when(t.createdAt),
+    <Badge key="s" tone={s.tone}>{s.label}</Badge>,
+    <div key="a" className="flex gap-2">
+      {s.next.map(([status, label]) => (
+        <form key={status} method="post" action="/api/ticket">
+          <input type="hidden" name="number" value={t.number} />
+          <input type="hidden" name="status" value={status} />
+          <Button type="submit" size="sm" variant="outline">{label}</Button>
+        </form>
+      ))}
+    </div>,
+  ];
 }

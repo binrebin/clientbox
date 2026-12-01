@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { isLocale, LOCALES } from "@/lib/i18n";
 import { website } from "@/lib/jsonld";
 import { MESSAGES } from "@/lib/messages";
-import { USING_SAMPLE_DATA } from "@/lib/shops";
+import { usingSampleData } from "@/lib/shops";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
@@ -49,7 +49,7 @@ export default async function Layout({ children, params }: LayoutProps<"/[lang]"
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-          {USING_SAMPLE_DATA && <Alert tone="warning">{m.sampleNotice}</Alert>}
+          {usingSampleData() && <Alert tone="warning">{m.sampleNotice}</Alert>}
           {children}
         </main>
         <footer className="border-t border-line bg-surface/60">
